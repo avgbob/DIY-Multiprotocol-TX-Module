@@ -67,3 +67,9 @@ Line numbers below refer to Multiprotocol/ at the tested firmware commit.
 5. Cancellation can produce the same end indication: Multiprotocol.ino:766–775 requests early termination for SGF22 by lowering bind_counter to 2 when above 2. SGF22_nrf24l01.ino:443–446 detects a counter mismatch; F35_cancel_bind (239–245) disables RF and sets BIND_DONE without installing the flight address. A request at an already matching count of 2 cannot be distinguished this way.
 
 There is no verification that the aircraft received or accepted any A1, changed to the selected address, or responded to the first control. A0 response, local completion, and working surface control are separate observations. Both normal completion and cancellation can account for the end indication; no receiver trace establishes which happened in the reported RX 03 run.
+
+## Completed 00 → 03 → 00 repeat
+
+December 9, operator report on Aircraft 1: “00 works 03 does not 00 works”. Both flanking baseline attempts worked, and the RX 03 failure recurred. This repeat reports overall operation; the bind display, receiver power-cycle reconnect, and individual RF phases were not separately reported for these three attempts. Do not repeat the same sequence solely to establish reproducibility.
+
+Next discriminator: expose the last phase reached on the module. The MULTI status payload already has an eight-byte current-subtype name in Multiprotocol/Telemetry.ino. A diagnostic-only build could use this field to distinguish acquisition, confirmation, flight and cancellation and retain whether an A0 response was accepted across cancellation. Check the display on a working baseline before interpreting RX 03. A flight marker would establish local submission of all A1 packets and installation of the flight address; receiver acceptance remains unknown. This repeat does not test cross-identity isolation.
