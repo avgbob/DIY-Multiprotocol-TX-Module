@@ -47,3 +47,11 @@ Prefer a phase indicator in the proposed image, or a short targeted bind-channel
 ## Upstream scope
 
 On Aircraft 1 both stock configurations and both generated zero-middle configurations support bind, controls and reconnect. This supports a two-byte generator with fixed middle 00 as the narrow upstream candidate. Keep capture observations, mathematical coverage and hardware coverage distinct. Nothing here establishes the cause of 03, general receiver compatibility, or validity of every pair. No firmware changes are part of this investigation.
+
+## Operator follow-up — bind indication and identity isolation
+
+On RX 03 the operator sees binding stop when the aircraft powers on, with no subsequent control. Treat this as a power-correlated indication, without assuming an observed A1 or flight frame. In the ordinary driver path, a CRC-valid empty response on the common bind address starts 14 A1 sends. The module marks bind done locally and installs the selected flight address without awaiting receiver confirmation of A1 or a working flight link. The cancellation path can also clear the bind flag. The original FAIL records an unsuccessful usable bind; control was subsequently reported absent.
+
+Apparent cross-control between slots is an unverified observation. Selecting another diagnostic slot reinitializes the driver into A0 acquisition, even without pressing Bind. Ordinary slot changes therefore conflate fresh pairing with flight-address isolation. Receiver-only power cycling on a continuously transmitting slot establishes same-slot reconnect only. Slots 00–04 use distinct flight addresses; numbers 05–63 fall back to 00 in this binary.
+
+Prioritize phase visibility before further address permutations. A module-side latch for empty-response accepted, A1 burst complete, flight sends started, or cancelled would separate the paths. To test isolation on one aircraft, use a diagnostic flight-only switch with both bind packet types suppressed during the comparison. Establish control at 00, keep aircraft power continuous, switch only the flight address to 02 (same hop row), then restore 00. Use a distinctive repeated stick movement in each interval. Record recovery, and separately verify the diagnostic sent zero bind frames during both switches. This is a proposed experiment; the tested binary cannot perform that clean comparison.
