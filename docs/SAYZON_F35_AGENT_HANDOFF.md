@@ -1,4 +1,5 @@
 # Agent handoff — SAYZON 40 mm EDF F35
+Current implementation review: [dynamic zero-middle candidate, test commands, build and open questions](SAYZON_F35_CANDIDATE.md). Review the changes independently before upstream submission. Only one aircraft is currently available. The older inventory below is historical.
 [Stock flight scheduler reconstruction](f35-math/SCHEDULER.md): October Auto timing favors 24→39→55→71. December PID and conditional timer evidence have different strengths. Use the stock-driven regression before changing flight scheduling.
 Offline reconstruction: [mathematical results, stock sequence discrepancy, historical carry evidence and full-domain row tables](f35-math/README.md). RX 03 is not a negative row label. The completed 00/03/00 repeat need not be repeated. No diagnostic image is published on this research branch.
 Latest hardware evidence: [Aircraft 1 results and RX 03 decision matrix](SAYZON_F35_RX03.md). Four configurations passed bind, controls and reconnect. The bracketed repeat is complete; 05/06 were proposed only.

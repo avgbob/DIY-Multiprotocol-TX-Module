@@ -1,5 +1,6 @@
 // Build from repo root: c++ -std=c++11 tools/sayzon/test_identity.cpp -o /tmp/test_identity
 #include <cassert>
+#include <cstdio>
 #include <initializer_list>
 #include <cstdint>
 #include <cstring>
@@ -98,4 +99,29 @@ int main(){
     assert(SGF22_callback()==3970-600);
     SGF22_set_hops(0x6e,0x92);
     assert(!memcmp(hopping_frequency,rows[1],4));
+    // Align one stock observation, then advance solely from recorded time gaps.
+    rx_tx_addr[2]=8;
+    rx_tx_addr[3]=0xb1;
+    SGF22_init();
+    F35_start_flight();
+    CH6_SW=false;
+    tx_complete=true;
+    FILE *scan=fopen("docs/captures/2026-12-09/scan.txt","r");
+    assert(scan);
+    int next=0, target=32;
+    char line[256];
+    for(int i=0;i<20;++i){
+        unsigned gap, observed_channel, sequence;
+        assert(fgets(line,sizeof(line),scan));
+        assert(sscanf(line,"RX: %uus C=%u Enhanced pid=%*u S=Y A= 55 08 00 B1 FD P(9)= %x",
+                      &gap,&observed_channel,&sequence)==3);
+        if(i) target+=(gap+1988)/3977;
+        while(next<=target){
+            assert(SGF22_callback()==125);
+            assert(SGF22_callback()==700 && SGF22_callback()==3145);
+            ++next;
+        }
+        assert(channel==observed_channel && sent[0]==sequence);
+    }
+    fclose(scan);
 }

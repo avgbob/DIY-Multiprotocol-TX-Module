@@ -12,4 +12,4 @@ for bits in product(range(2),repeat=4):
     def predict(a,z):
         return (sum(x*y for x,y in zip(bits,(1,*features(a,z)))))%2
     if [predict(*i) for i in ids]==[0,1]:
-        print(bits,'prediction at 0D 00 92:',predict(13,146))
+        print(bits,'prediction at 09 00 92:',predict(9,146))
