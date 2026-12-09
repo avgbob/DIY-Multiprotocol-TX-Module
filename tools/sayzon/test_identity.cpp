@@ -139,6 +139,14 @@ int main(){
         }
         assert(channel==stock[i][1] && sent[0]==stock[i][2]);
     }
+    // Exhaustively compare simplified wrapped sum to upstream packed/carry rule.
+    const uint8_t all_rows[5][4]={{12,42,27,57},{15,45,30,61},{18,49,33,65},{21,52,36,68},{24,55,39,71}};
+    for(unsigned a=0;a<256;++a) for(unsigned z=0;z<256;++z){
+        unsigned packed=(a<<8)|z;
+        if(a>255-z) --packed;
+        SGF22_set_hops(a,z);
+        assert(!memcmp(hopping_frequency,all_rows[packed%5],4));
+    }
     // Legacy SGF22 subtype bind channels, shared hop rows and CX10 overrides.
     const uint8_t bind_channels[]={78,10,28,48,28};
     for(uint8_t subtype=0;subtype<5;++subtype){
