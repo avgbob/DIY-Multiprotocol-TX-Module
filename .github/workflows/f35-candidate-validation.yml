@@ -1,0 +1,75 @@
+name: F35 candidate validation artifacts
+on:
+  push:
+    branches: [sayzon-f35-candidate-build]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: research-candidate
+            ref: cac628697a4935f563d587900c8ae41d4c31b6e6
+          - label: clean-upstream
+            ref: d655607b356efdc34ad5e81bb8b0a671e98a7201
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+      - name: Run host checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -std=c++11 -Wall -Wextra -Werror tools/sayzon/test_identity.cpp -o /tmp/f35-test
+          /tmp/f35-test
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "0.32.2"
+      - name: Install pinned STM32 core
+        run: |
+          arduino-cli config init --additional-urls https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/master/package_multi_4in1_board_index.json
+          arduino-cli core update-index
+          arduino-cli core install multi4in1:STM32F1@1.3.1
+      - name: Configure AETR serial AIR build
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("Multiprotocol/_Config.h")
+          s = p.read_text()
+          s,n = re.subn(r"(?m)^#define (AETR|RETA|TAER|ETAR)\s*$", "#define AETR", s)
+          assert n == 1
+          s,n = re.subn(r"(?m)^\s*(?://\s*)?#define USE_MY_CONFIG\b[^\n]*", "#define USE_MY_CONFIG", s)
+          assert n == 1
+          assert re.search(r"(?m)^#define CHECK_FOR_BOOTLOADER\b",s)
+          p.write_text(s)
+          Path("Multiprotocol/_MyConfig.h").write_text("#define MULTI_AIR\n#undef ENABLE_PPM\n")
+          PY
+      - name: Build and record provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          arduino-cli compile --fqbn multi4in1:STM32F1:multistm32f103cb:debug_option=none --build-path /tmp/f35obj --output-dir /tmp/f35export Multiprotocol
+          test -s /tmp/f35export/Multiprotocol.ino.bin
+          cp /tmp/f35export/Multiprotocol.ino.bin dist/F35_AETR.bin
+          cp Multiprotocol/_Config.h Multiprotocol/_MyConfig.h dist/
+          git rev-parse HEAD > dist/SOURCE_COMMIT.txt
+          arduino-cli version > dist/BUILD_INFO.txt
+          arduino-cli core list >> dist/BUILD_INFO.txt
+          echo 'Target: multi4in1:STM32F1:multistm32f103cb:debug_option=none; AIR; serial; AETR; experimental; not hardware validated' >> dist/BUILD_INFO.txt
+          (cd dist && sha256sum F35_AETR.bin > SHA256SUMS)
+          cat dist/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f35-${{ matrix.label }}-stm32-aetr
+          path: dist/
+          if-no-files-found: error
+          retention-days: 90
