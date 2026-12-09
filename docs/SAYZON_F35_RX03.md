@@ -1,0 +1,49 @@
+# Aircraft 1 identity validation and RX 03 investigation
+
+December 9, 2026. Operator-reported bench results, FrSky Q X7 / external iRangeX IRX4 Plus. Tested commit f192b16258fbab0b4455826c43a0eb38d99c3ca1. Addresses below are driver outputs checked on the host. No instrumented trace of this bench run was supplied. One aircraft is available.
+
+| RX | Identity | Address suffix | Row | Bind | Controls | Receiver power-cycle reconnect |
+|---|---|---|---:|---|---|---|
+|00|08 00 92|14|4|PASS|PASS|PASS|
+|01|08 00 B1|FD|0|PASS|PASS|PASS|
+|02|0D 00 92|D4|4|PASS|PASS|PASS|
+|03|08 01 92|01|4|FAIL|Untested|Untested|
+|04|09 00 92|7F|0|PASS|PASS|PASS|
+
+## What changed
+
+In Multiprotocol/SGF22_nrf24l01.ino, F35_select_identity indexes by RX_num at init. F35_build_bind_packet copies all three bytes into offsets 5–7 in both packets. Relative to 00, only offset 6 changes in A0 and A1 (00 to 01). The bind RF address C7 95 3C BB A5, C=28, response width, callback schedule and confirmation count stay identical. Full flight address changes from 55 08 00 92 14 to 55 08 01 92 01. F35_start_flight installs it for TX and RX after the 14th A1. SGF22_set_hops uses only the two outer bytes, so both slots use 24,55,39,71. Flight payload construction has no identity input. The serial model selector recognizes the change between slots 00 and 03. Host regressions and the committed binary checksum passed again. These checks cover the intended bytes and states; operator-observed bind failure does not locate the state in which contact was lost.
+
+If A0 repeats without a valid empty response, investigate A0 acceptance or the return path first: the flight suffix has not yet been used over RF. If the module sends A1 and enters flight, investigate A1 interpretation, flight address and receiver acceptance. An A1 burst proves the module advanced, not that the aircraft accepted A1. Scope for an incidental failure remains because trial count, LED sequence and an RF trace were not supplied.
+
+## Existing evidence
+
+Re-ran tools/sayzon/audit.py against the pinned full October archive and tools/sayzon/december.py against the December originals. October has one complete enhanced bind identity across 10165 A0, 64 A1 and one 51. December has three complete A0 with 08 00 B1 and no complete A1. Both observed stock flight addresses have middle 00. Repeated packets do not add independent identities. No captured stock exchange supplies a nonzero-middle rule or a compensating bind field.
+
+The non-F35 SGF22 path sends two identity bytes in offsets 2–3 and uses them for the shared five-row calculation; CX10 has a subtype-specific forced-ID override. Neither supplies an F35 middle-byte rule. XK2 uses a different address layout with a fixed CC tail. The generic SGF22 row calculation accepts every pair, including 00/FF and sums above 255; no F35 code filters those endpoints. Physical evidence spans first bytes 08,09,0D, last bytes 92,B1, and rows 0/4 only. No endpoint, overflow-case, or rows 1–3 hardware validation follows from enumeration.
+
+In Multiprotocol/XN297_EMU.ino, SetTXAddr bounds length to 3–5 and copies all bytes. The nRF emulation programs a fixed preamble into the hardware TX address. WriteEnhancedPayload reverses the logical address and XORs the scramble sequence, then generates the separate enhanced frame CRC16 over encoded data and PCF bits. SetRXAddr applies the matching reverse-index scramble. XN297Dump checks enhanced frame CRC independently, unscrambles and reverses the address for display. The inspected code has no content rejection for repeated bytes or 01. The encoded address changes from F7 23 4B E2 D0 to E2 23 4A E2 D0: the printed suffix 01 is transmitted here as E2. An undocumented receiver rule remains possible. This path does not turn the candidate address CRC-8 into a native radio address check.
+
+## Minimal decision matrix
+
+First repeat 00 → 03 → 00 on the **existing binary**, aircraft power off between slots, EDF disconnected. Record acquisition, actual controls and reconnect separately. If 03 succeeds on independent cold starts, record variability before changing the protocol. If baseline fails, stop interpreting other slots.
+
+If 03 fails consistently, reserve the following two additional receiver numbers in **one proposed build** retaining 00–04. The f192b162 binary maps 05 and 06 to baseline; it cannot run these proposed slots.
+
+| Proposed RX | Identity / address suffix | Row | Discriminator |
+|---|---|---:|---|
+|05|0D 01 92 / C1|4|Compare with passing 02. Same outer bytes and row, nonzero middle without suffix 01 or duplicate logical bytes.|
+|06|20 00 93 / 01|4|Conventional zero middle and suffix 01, all five logical address bytes distinct. New outer pair is a residual confound if it fails.|
+
+Run `python3 tools/sayzon/rx03.py` from the repo root. Across 65536 zero-middle pairs, exactly 256 yield suffix 01, including 51 on row 4 and 49 on row 4 with five distinct bytes. The script selects 06 by minimum outer-bit distance from 00 among those 49 (numeric tie break). Another untested nonzero-middle vector is 09 01 92 / 6A on row 0.
+
+* 05 fails, 06 passes: prioritize middle-byte interpretation. Suffix 01 alone is compatible on this receiver.
+* 05 passes, 06 fails: middle 01 can work. Investigate a suffix-dependent failure versus an outer-ID constraint. A failed 06 alone cannot establish a suffix ban.
+* Both pass: neither single condition is sufficient. Prioritize the specific combination, duplicate-byte pattern, or intermittent acquisition in 03.
+* Both fail: neither variable is isolated by the outcomes. Localize the failed stage before adding permutations.
+
+Prefer a phase indicator in the proposed image, or a short targeted bind-channel observation only if phase remains unknown. If 03 reliably reaches A1, a conditional split test can hold A0/A1 at 08 01 92 but transmit the known 00 flight address (middle and CRC reset together). Success supports a difference between advertised bind fields and flight-address construction; failure is ambiguous. If acquisition fails before A1, keep the known 00 A0 and vary only the A1 middle on a subsequent trial with the baseline flight address. Compare against a passing 00 run. These are contingency tests, not initial matrix slots.
+
+## Upstream scope
+
+On Aircraft 1 both stock configurations and both generated zero-middle configurations support bind, controls and reconnect. This supports a two-byte generator with fixed middle 00 as the narrow upstream candidate. Keep capture observations, mathematical coverage and hardware coverage distinct. Nothing here establishes the cause of 03, general receiver compatibility, or validity of every pair. No firmware changes are part of this investigation.
