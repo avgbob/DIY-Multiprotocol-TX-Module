@@ -1,0 +1,101 @@
+name: Publish F35 channel-order variants on prerelease
+
+on:
+  release:
+    types:
+      - published
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-attach:
+    if: ${{ github.event.release.prerelease && startsWith(github.event.release.tag_name, 'sayzon-f35-v') }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Identify release version and verify F35 source
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^sayzon-f35-(v[0-9]+)-exp\.[0-9]+$ ]]; then
+            echo "Skipping unsupported F35 tag format $RELEASE_TAG" >&2
+            exit 1
+          fi
+          echo "F35_VERSION=${BASH_REMATCH[1]}" >> "$GITHUB_ENV"
+          grep -q F35_build_control_packet Multiprotocol/SGF22_nrf24l01.ino
+          test -f Multiprotocol/_Config.h
+
+      - name: Set up validated Arduino CLI toolchain
+        uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "0.32.2"
+
+      - name: Install MULTI STM32 board support
+        shell: bash
+        run: |
+          set -euo pipefail
+          arduino-cli config init --additional-urls https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/master/package_multi_4in1_board_index.json,https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/devel/source/package_multi_4in1_board_devel_index.json
+          arduino-cli core update-index
+          arduino-cli core install multi4in1:STM32F1
+
+      - name: Build AETR RETA TAER binaries from release tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cp Multiprotocol/_Config.h "$RUNNER_TEMP/original-config.h"
+          for order in AETR RETA TAER; do
+            cp "$RUNNER_TEMP/original-config.h" Multiprotocol/_Config.h
+            ORDER="$order" python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          p = Path("Multiprotocol/_Config.h")
+          updated, found = re.subn(
+              r"(?m)^#define (?:AETR|RETA|TAER)\s*$",
+              "#define " + os.environ["ORDER"],
+              p.read_text()
+          )
+          if found != 1:
+              raise SystemExit("Expected exactly one channel order, found " + str(found))
+          p.write_text(updated)
+          PY
+            arduino-cli compile \
+              -b multi4in1:STM32F1:multistm32f103cb:debug_option=none \
+              --build-path "$RUNNER_TEMP/build-$order" \
+              --output-dir "$RUNNER_TEMP/export-$order" \
+              Multiprotocol/Multiprotocol.ino
+            mapfile -t bins < <(find "$RUNNER_TEMP/export-$order" -maxdepth 1 -type f -name '*.bin')
+            test "${#bins[@]}" -eq 1
+            cp "${bins[0]}" "dist/f35${F35_VERSION}_$order.bin"
+            test -s "dist/f35${F35_VERSION}_$order.bin"
+          done
+          (cd dist && sha256sum ./*.bin > SHA256SUMS.txt)
+          printf '%s\n' "Release tag: ${{ github.event.release.tag_name }}" "Source SHA: $(git rev-parse HEAD)" "Target: multi4in1:STM32F1:multistm32f103cb:debug_option=none" "Experimental, not flight-validated" > dist/BUILD_INFO.txt
+          ls -lh dist/
+
+      - name: Attach binaries and checksums to prerelease
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          gh release view "$RELEASE_TAG" --json isPrerelease --jq '.isPrerelease' | grep -Fx true
+          for asset in dist/*; do
+            name=$(basename "$asset")
+            if gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' | grep -Fxq "$name"; then
+              echo "Refusing to overwrite existing release asset $name" >&2
+              exit 1
+            fi
+          done
+          gh release upload "$RELEASE_TAG" dist/* --repo "$GITHUB_REPOSITORY"
+          gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name'
