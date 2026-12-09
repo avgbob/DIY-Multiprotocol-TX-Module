@@ -145,7 +145,7 @@ CFlie|AIR|38|CFlie||||||||NRF24L01|
 [Redpine](Protocols_Details.md#Redpine---50)||50|FAST|SLOW|||||||NRF24L01|XN297
 [Scanner](Protocols_Details.md#Scanner---54)||54|||||||||CC2500|
 [Scorpio](Protocols_Details.md#Scorpio---94)||94|||||||||CYRF6936|
-[SGF22](Protocols_Details.md#SGF22---97)||97|F22|F22S|J20|CX10|T28||||NRF24L01|XN297
+[SGF22](Protocols_Details.md#SGF22---97)||97|F22|F22S|J20|CX10|T28|F35|||NRF24L01|XN297
 [Shenqi](Protocols_Details.md#Shenqi---19)||19|Shenqi||||||||NRF24L01|LT8900
 [Shenqi2](Protocols_Details.md#Shenqi2---105)||105|Shenqi2||||||||NRF24L01|XN297
 [Skyartec](Protocols_Details.md#Skyartec---68)||68|||||||||CC2500|CC2500
@@ -2514,6 +2514,17 @@ Mode: -100% = Gyro off, 0% = Stabilized, 100% = Optimized
 Notes:
  - CH6/CH9/CH13 (STUNT, RTH, RTH Set) are NOT required to be bound, or used to fly the plane.
  - CH9 (RTH) WILL function without CH13 (RTH Set) bound/used.
+
+### Sub_protocol F35
+Model: SAYZON 40 mm EDF F-35 (experimental)
+
+CH1|CH2|CH3|CH4|CH5|CH6
+---|---|---|---|---|---
+A|E|T|R|MODE|AUX
+
+CH5 selects three modes; exact stabilization behavior varies with receiver revision. CH6 sends the observed auxiliary command; its full semantics are not established.
+
+Uses a model-derived two-byte identity, a fixed zero middle byte, CRC-8 address generation and the SGF22 hopping table. Earlier diagnostic firmware bound, controlled and reconnected on one aircraft using four identities across two hop rows. This combined implementation still requires hardware validation. Telemetry status is uncalibrated; do not use the reported voltage or RSSI for battery or link safety. Disconnect the EDF for initial bench testing. See [issue #1196](https://github.com/pascallanger/DIY-Multiprotocol-TX-Module/issues/1196) for supporting evidence.
 
 ## Shenqi - *19*
 Autobind protocol
