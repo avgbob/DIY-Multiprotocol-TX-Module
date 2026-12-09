@@ -1,6 +1,7 @@
 # Agent handoff — SAYZON 40 mm EDF F35
+[Stock flight scheduler reconstruction](f35-math/SCHEDULER.md): October Auto timing favors 24→39→55→71. December PID and conditional timer evidence have different strengths. Use the stock-driven regression before changing flight scheduling.
 Offline reconstruction: [mathematical results, stock sequence discrepancy, historical carry evidence and full-domain row tables](f35-math/README.md). RX 03 is not a negative row label. The completed 00/03/00 repeat need not be repeated. No diagnostic image is published on this research branch.
-Latest hardware evidence: [Aircraft 1 results and RX 03 decision matrix](SAYZON_F35_RX03.md). Four configurations passed bind, controls and reconnect. Begin with the existing-binary repeat in that report; 05/06 are proposed only.
+Latest hardware evidence: [Aircraft 1 results and RX 03 decision matrix](SAYZON_F35_RX03.md). Four configurations passed bind, controls and reconnect. The bracketed repeat is complete; 05/06 were proposed only.
 Current evidence: [December second stock identity and CRC-8 suffix candidate](SAYZON_F35_DECEMBER.md). The one-identity statements below describe the earlier October evidence.
 As of 2026-12-09. Repository avgbob/DIY-Multiprotocol-TX-Module. Owner avgbob (Mister Gassy). Goal: upstreamable SGF22-family subtype, not simply a working fixed-ID demo.
 ## Read first

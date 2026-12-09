@@ -1,0 +1,47 @@
+October same-dwell {'eligible': 96228, 'cycle': 96225, 'driver': 44221, 'wrap': 3811}
+October reference 24 to 24 n/min/median/max 12 3960 3965.5 3975
+October reference 24 to 39 n/min/median/max 12 3984 7953.0 39766
+October reference 24 to 55 n/min/median/max 12 11938 15906.0 47746
+October reference 24 to 71 n/min/median/max 12 19910 23870.5 27827
+December bind-file flight projection {}
+December scan same-dwell {'eligible': 292, 'cycle': 292, 'driver': 93, 'wrap': 13}
+absolute-counter anchors (line,dwell,us,ch,seq,pid)
+138 0 803158285 12 24 1
+147 0 803412860 12 56 1
+284 28 816543313 42 25 2
+288 28 817143968 42 40 1
+291 28 817589515 42 36 1
+294 28 818007189 42 29 2
+299 28 818420885 42 21 2
+303 28 818766964 42 4 1
+307 28 819212522 42 0 1
+309 28 819371641 42 20 1
+312 28 819852968 42 21 2
+320 28 821125849 42 1 2
+327 28 822904010 42 44 1
+334 28 823990020 42 1 2
+420 68 836564480 27 24 3
+425 68 836695739 27 41 0
+541 68 840228128 27 5 0
+553 68 840574212 27 48 3
+656 68 844265802 27 32 3
+668 68 844715271 27 29 0
+749 94 855260446 57 32 3
+777 94 884470695 57 44 3
+same-dwell anchor period estimates 17 3977.5454545454545 3977.9155405405404 3978.1964285714284
+Conditional bridges: line pair, ch pair, elapsed us, rounded slots, residual slots, observed mod120
+147 284 12 42 13130453 3301 -0.162 61 range 3301 3301
+334 420 42 27 12574460 3161 0.068 41 range 3161 3161
+668 749 27 57 10545175 2651 -0.07 11 range 2651 2651
+order (12, 27, 42, 57) counter ticks at 12 predictions [61, 45, 11] conditional matches 2
+order (12, 27, 42, 57) counter ticks at 27 predictions [53, 45, 11] conditional matches 1
+order (12, 27, 42, 57) counter ticks at 42 predictions [53, 53, 3] conditional matches 0
+order (12, 27, 42, 57) counter ticks at 57 predictions [61, 45, 3] conditional matches 1
+order (12, 57, 42, 27) counter ticks at 12 predictions [61, 49, 3] conditional matches 1
+order (12, 57, 42, 27) counter ticks at 57 predictions [53, 49, 3] conditional matches 0
+order (12, 57, 42, 27) counter ticks at 42 predictions [53, 49, 11] conditional matches 1
+order (12, 57, 42, 27) counter ticks at 27 predictions [61, 41, 11] conditional matches 3
+long same-channel continuity check 749 777 23 24
+PID projection (12, 27, 42, 57) 480 480
+PID projection (12, 57, 42, 27) 480 480
+PID projection (12, 42, 27, 57) 257 480
