@@ -39,13 +39,15 @@ void XN297_Configure(bool,bool,bool){}
 
 int main(){
     const uint8_t addresses[][5]={{0x55,8,0,0x92,0x14},{0x55,8,0,0xb1,0xfd},
-        {0x55,13,0,0x92,0xd4},{0x55,8,1,0x92,1},{0x55,9,0,0x92,0x7f}};
+        {0x55,13,0,0x92,0xd4},{0x55,0x6e,0,0x92,0xac},{0x55,9,0,0x92,0x7f}};
     const uint8_t rows[][4]={{24,55,39,71},{12,42,27,57}};
     const uint8_t bind[]={0xc7,0x95,0x3c,0xbb,0xa5};
     for(int slot: {0,1,2,3,4,5,63}){
         RX_num=slot;
         const uint8_t *addr=addresses[slot<5?slot:0];
-        const uint8_t *row=rows[slot==1 || slot==4];
+        const uint8_t *row=rows[slot==1 || slot==3 || slot==4];
+        rx_tx_addr[2]=addr[1];
+        rx_tx_addr[3]=addr[3];
         SGF22_init();
         assert(binding && channel==28 && !memcmp(tx_addr,bind,5));
         assert(rx_width==0 && !memcmp(rx_addr,bind,5));

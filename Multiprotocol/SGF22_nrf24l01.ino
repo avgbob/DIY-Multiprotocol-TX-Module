@@ -395,17 +395,13 @@ static void __attribute__((unused)) SGF22_RF_init()
 	XN297_RFChannel(bind_chan[sub_protocol]);	// Set bind channel
 }
 
-// Diagnostic slots 0..4: October, December, generated A/B/C.
-static void F35_select_identity(uint8_t receiver)
+// Framework model ID low word, in the same byte order as SGF22.
+static void F35_initialize_identity()
 {
-    static const uint8_t identity[][3] = {
-        {0x08, 0x00, 0x92}, {0x08, 0x00, 0xB1}, {0x0D, 0x00, 0x92},
-        {0x08, 0x01, 0x92}, {0x09, 0x00, 0x92}
-    };
-    if(receiver >= sizeof(identity) / sizeof(identity[0]))
-        receiver = 0;
     F35_flight_addr[0] = 0x55;
-    memcpy(F35_flight_addr + 1, identity[receiver], 3);
+    F35_flight_addr[1] = rx_tx_addr[2];
+    F35_flight_addr[2] = 0;
+    F35_flight_addr[3] = rx_tx_addr[3];
     uint8_t crc = 0;
     for(uint8_t i = 0; i < 4; ++i)
     {
@@ -419,7 +415,7 @@ static void F35_select_identity(uint8_t receiver)
 
 static void __attribute__((unused)) F35_init()
 {
-    F35_select_identity(RX_num);
+    F35_initialize_identity();
     SGF22_RF_init();  // keep upstream SGF22 PHY + subtype bind channel
     F35_state = F35_ACQUIRE_SEND_A0;
     F35_confirm_remaining = 0;
