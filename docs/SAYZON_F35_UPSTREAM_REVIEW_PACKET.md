@@ -22,6 +22,10 @@ This is a **review/evidence summary**, not a general compatibility claim or a re
 
 **Best review entry point today:** inspect [PR #4 code](https://github.com/avgbob/DIY-Multiprotocol-TX-Module/pull/4) for framework lifecycle/ACK turnarounds; use exact v7 source and the raw stock-transmitter captures as the control. Priority questions remain (1) whether the software-emulated zero-length XN297 ACK and direct TX→RX handoff are electrically/protocol-correct, and (2) how to signal cancellation to a protocol whose A0 wait is intentionally indefinite. Repeated bench success **does not** resolve pairing generality, radio cloning, loss-of-link failsafe, or flight safety.
 
+## Independent community field evidence — December 9, 2026
+
+See [TJ.RC.UK's firsthand stock-versus-beta report](https://github.com/avgbob/DIY-Multiprotocol-TX-Module/blob/sayzon-f35-v7-clean-refactor/docs/SAYZON_F35_COMMUNITY_VIDEO_LEADS.md#independent-field-report--tjrcuk-2026-12-09). Pilot reports Zorro internal 4-in-1, AETR, EdgeTX 2.8.4-RM-Build, MULTI V1.3.4.74 Bind, and essentially stock-equivalent primary controls and three flight modes. On his aircraft: manual/no gyro, 6G high rates self-leveling, 6G low rates self-leveling. He corrected his earlier AS3X expectation after flying; CH5 weight reversal was intentional. Manual aileron travel matches stock even with extended Zorro endpoints; do not infer a protocol scaling defect. CH6 activates hover on multiple switch types; automatic stunt functionality remains unresolved. Repeated RSSI telemetry-lost alerts were disabled, not resolved. Two receiver revisions are reported but not independently identified. Exact binary/hash and on-air mode mapping remain unverified. This is independent pilot-reported beta flight evidence on a second module platform, not validation of v8, failsafe, pairing generality or ACK mechanism. No protocol changes are justified by this report alone.
+
 ## 1. Entry points — read in this order
 
 1. **[PR #4: the current clean F-35 driver](https://github.com/avgbob/DIY-Multiprotocol-TX-Module/pull/4)** — [design + hardware status](https://github.com/avgbob/DIY-Multiprotocol-TX-Module/blob/sayzon-f35-v7-clean-refactor/docs/SAYZON_F35_V7_CLEAN_REFACTOR.md), explicitly separated from unvalidated feature experiments.
@@ -78,11 +82,11 @@ The following are **values derived from recovered XN297Dump serial captures and 
 | Flight address | `55 08 00 92 14` | Hard-coded from one stock pair |
 | Flight hop sequence | 24 → 55 → 39 → 71 (`18 37 27 47` hex) | Matches SGF22 upstream hop table row 4; general derivation unknown |
 | Flight packet | 9 bytes: `SEQ THR RUD ELE AIL MODE AUX TRIM? TRIM?` | The v7 implementation currently sends constant `10 42` as bytes 7–8, but stock capture sessions show changes in those fields during separate trim-related actions. Do **not** treat them as permanently constant or attribute byte-5 mode changes to trim |
-| Mode byte | `10` / `14` / `18` (hex) | **Confirmed mode-switch-associated values** in the isolated October 3 capture. Mirrors existing SGF22's CH5 three-position *mode selection*, though SGF22 encodes mode flags in packet byte 8 while this F-35 variant uses byte 5. Physical mode labels still unverified |
+| Mode byte | `10` / `14` / `18` (hex) | **Confirmed mode-switch-associated values** in the isolated October 3 capture. Mirrors existing SGF22's CH5 three-position *mode selection*, though SGF22 encodes mode flags in packet byte 8 while this F-35 variant uses byte 5. Physical behavior reported for TJ's receiver; exact byte-to-mode mapping and cross-revision labels remain unverified |
 | Channel floors/centers | throttle floor `01`; rudder/aileron center `7F`; elevator center `80` | Exact end-point and trim behavior not completely characterized |
 | Flight transmission interval | Approximately **3.96–3.98 ms** between captured packets at the relevant observed sequence; implementation uses 3970 µs | Same-channel pair / inter-pair timing and precise hop relationship not fully resolved |
 | Byte 0 sequence | `80 81`, `84 85`, ... through `B8 B9` observed during a startup/session | v7 source also implements a lower sequence count and a high-bit flag that CH6 activation clears; full state interpretation still uncertain |
-| CH6/aux | v7 sends byte 6 `0x20` when CH6 active; high sequence bit clears on first activation | Raw-capture-inspired implementation, exact user-facing function still unproven |
+| CH6/aux | v7 sends byte 6 `0x20` when CH6 active; high sequence bit clears on first activation | Raw-capture-inspired implementation, TJ reports hover activation; stunt mapping and individual flag semantics remain unproven |
 | Enhanced 1-byte response | `E0/F0` reported in original stock capture interpretation | v7 *probes* for 1-byte replies; reliable reception and battery semantics NOT bench-verified |
 
 ### October 3 stock control bytes — source evidence, not claimed feature mappings
