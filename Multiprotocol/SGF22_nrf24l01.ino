@@ -47,16 +47,13 @@ Multiprotocol is distributed in the hope that it will be useful,
 // Listen immediately after TX completion for a zero-payload enhanced ACK,
 // while preserving the captured 15.91ms A0 cadence and the timed fallback.
 #define F35_FIRST_POLL_US 125 // 1 Mbps: start checking near the end of the encoded frame
-#define SGF22_F35_ACK_POLL_US			25
-#define SGF22_F35_ACK_TX_TIMEOUT_US	600
-#define SGF22_F35_ACK_WINDOW_US			700
+#define F35_POLL_US			25
+#define F35_TX_TIMEOUT_US	600
+#define F35_RX_WINDOW_US			700
 
 // F35 flight telemetry probe.
 // Captures the observed one-byte enhanced response (E0/F0 in stock captures)
 // without changing the 3.970ms application-packet cadence.
-#define SGF22_F35_TELEM_POLL_US			25
-#define SGF22_F35_TELEM_TX_TIMEOUT_US	600
-#define SGF22_F35_TELEM_RX_WINDOW_US	700
 
 //packet[8]
 #define SGF22_FLAG_3D					0x00
@@ -109,8 +106,7 @@ static uint8_t F35_seq;          // low sequence 00..38 in increments of 4
 static bool F35_seq_high;        // stock session flag initially 0x80
 static uint8_t F35_hop;
 static bool F35_second;
-static uint16_t F35_bind_elapsed;
-static uint16_t F35_data_elapsed;
+static uint16_t F35_elapsed;
 static uint8_t F35_telem_status; // raw; NOT known battery voltage
 
 static uint8_t F35_flight_addr[5];
@@ -212,7 +208,7 @@ static void __attribute__((unused)) F35_start_flight()
     F35_hop = 0;
     F35_second = false;
     F35_state = F35_FLIGHT_SEND;
-    F35_data_elapsed = 0;
+    F35_elapsed = 0;
     F35_telem_status = 0;
     #ifdef SGF22_HUB_TELEMETRY
         RX_RSSI = 100; // v7 dummy link value
@@ -427,8 +423,7 @@ static void __attribute__((unused)) F35_init()
     F35_seq_high = true;
     F35_hop = 0;
     F35_second = false;
-    F35_bind_elapsed = 0;
-    F35_data_elapsed = 0;
+    F35_elapsed = 0;
     F35_telem_status = 0;
     BIND_IN_PROGRESS;
     bind_counter = 0xFFFF;
@@ -449,25 +444,29 @@ static uint16_t __attribute__((unused)) F35_callback()
     {
         case F35_ACQUIRE_SEND_A0:
             F35_send_bind(0xA0);
-            F35_bind_elapsed = F35_FIRST_POLL_US;
+            F35_elapsed = F35_FIRST_POLL_US;
             F35_state = F35_ACQUIRE_WAIT_TX;
             return F35_FIRST_POLL_US;
 
         case F35_ACQUIRE_WAIT_TX:
+        case F35_FLIGHT_WAIT_TX:
+        {
+            const bool acquiring = F35_state == F35_ACQUIRE_WAIT_TX;
             if(!XN297_IsPacketSent())
             {
-                if(F35_bind_elapsed < SGF22_F35_ACK_TX_TIMEOUT_US)
+                if(F35_elapsed < F35_TX_TIMEOUT_US)
                 {
-                    F35_bind_elapsed += SGF22_F35_ACK_POLL_US;
-                    return SGF22_F35_ACK_POLL_US;
+                    F35_elapsed += F35_POLL_US;
+                    return F35_POLL_US;
                 }
-                F35_state = F35_ACQUIRE_SEND_A0;
-                return SGF22_F35_BIND_PERIOD - F35_bind_elapsed;
+                F35_state = acquiring ? F35_ACQUIRE_SEND_A0 : F35_FLIGHT_SEND;
+                return (acquiring ? SGF22_F35_BIND_PERIOD : SGF22_F35_DATA_PERIOD) - F35_elapsed;
             }
-            XN297_SetTxRxMode(RX_EN); // preserve v7 direct TX→RX turnaround
-            F35_bind_elapsed += SGF22_F35_ACK_WINDOW_US;
-            F35_state = F35_ACQUIRE_LISTEN;
-            return SGF22_F35_ACK_WINDOW_US;
+            XN297_SetTxRxMode(RX_EN);
+            F35_elapsed += F35_RX_WINDOW_US;
+            F35_state = acquiring ? F35_ACQUIRE_LISTEN : F35_FLIGHT_LISTEN;
+            return F35_RX_WINDOW_US;
+        }
 
         case F35_ACQUIRE_LISTEN:
         {
@@ -484,9 +483,9 @@ static uint16_t __attribute__((unused)) F35_callback()
                 return 100; // exact v7 immediate confirmation scheduling
             }
             F35_state = F35_ACQUIRE_SEND_A0;
-            if(F35_bind_elapsed >= SGF22_F35_BIND_PERIOD)
-                return SGF22_F35_ACK_POLL_US;
-            return SGF22_F35_BIND_PERIOD - F35_bind_elapsed;
+            if(F35_elapsed >= SGF22_F35_BIND_PERIOD)
+                return F35_POLL_US;
+            return SGF22_F35_BIND_PERIOD - F35_elapsed;
         }
 
         case F35_CONFIRM_A1:
@@ -499,33 +498,17 @@ static uint16_t __attribute__((unused)) F35_callback()
 
         case F35_FLIGHT_SEND:
             F35_send_control();
-            F35_data_elapsed = F35_FIRST_POLL_US;
+            F35_elapsed = F35_FIRST_POLL_US;
             F35_state = F35_FLIGHT_WAIT_TX;
             return F35_FIRST_POLL_US;
-
-        case F35_FLIGHT_WAIT_TX:
-            if(!XN297_IsPacketSent())
-            {
-                if(F35_data_elapsed < SGF22_F35_TELEM_TX_TIMEOUT_US)
-                {
-                    F35_data_elapsed += SGF22_F35_TELEM_POLL_US;
-                    return SGF22_F35_TELEM_POLL_US;
-                }
-                F35_state = F35_FLIGHT_SEND;
-                return SGF22_F35_DATA_PERIOD - F35_data_elapsed;
-            }
-            XN297_SetTxRxMode(RX_EN);
-            F35_data_elapsed += SGF22_F35_TELEM_RX_WINDOW_US;
-            F35_state = F35_FLIGHT_LISTEN;
-            return SGF22_F35_TELEM_RX_WINDOW_US;
 
         case F35_FLIGHT_LISTEN:
             F35_process_status();
             XN297_SetTxRxMode(TXRX_OFF);
             F35_state = F35_FLIGHT_SEND;
-            if(F35_data_elapsed >= SGF22_F35_DATA_PERIOD)
-                return SGF22_F35_TELEM_POLL_US;
-            return SGF22_F35_DATA_PERIOD - F35_data_elapsed;
+            if(F35_elapsed >= SGF22_F35_DATA_PERIOD)
+                return F35_POLL_US;
+            return SGF22_F35_DATA_PERIOD - F35_elapsed;
 
         case F35_CANCELLED:
         default:
