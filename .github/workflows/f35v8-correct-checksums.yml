@@ -1,0 +1,50 @@
+name: Correct F35v8 release checksums
+
+on:
+  push:
+    branches:
+      - sayzon-f35-v7-clean-refactor
+    paths:
+      - .github/workflows/f35v8-correct-checksums.yml
+
+permissions:
+  contents: write
+
+jobs:
+  correct-checksums:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Download the three published Arduino firmware binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir dist
+          gh release view sayzon-f35-v8-exp.1 --repo "$GITHUB_REPOSITORY" --json isPrerelease --jq '.isPrerelease' | grep -Fx true
+          for name in f35v8_AETR.bin f35v8_RETA.bin f35v8_TAER.bin; do
+            gh release download sayzon-f35-v8-exp.1 --repo "$GITHUB_REPOSITORY" --pattern "$name" --dir dist
+          done
+          test "$(wc -c < dist/f35v8_AETR.bin)" -eq 116608
+          test "$(wc -c < dist/f35v8_RETA.bin)" -eq 116608
+          test "$(wc -c < dist/f35v8_TAER.bin)" -eq 116624
+          printf '%s\n' \
+            '75c16b30692b6c357ed89cc534754917cf2215ad6705ebdedd253fba47d64f33  f35v8_AETR.bin' \
+            'ef6919b8b9abd7dbc4320903ffa762a2c8a6151d8f2d3f1d82243114b2797598  f35v8_RETA.bin' \
+            '4fd8dbdd6d6e7cbdd069d434d6902828ecf6278d97f78fae15098f7c0526e549  f35v8_TAER.bin' > dist/SHA256SUMS.txt
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          printf '%s\n' \
+            'SAYZON F35 v8 Arduino IDE local builds (STM32F103CB, bootloader, AIR/serial only).' \
+            'Original f35v8.bin remains unchanged; AETR matches it byte for byte.' \
+            'AETR: 116608 bytes; RETA: 116608 bytes; TAER: 116624 bytes.' \
+            'RETA and TAER remain experimental and need motor-disconnected hardware validation.' > dist/BUILD_INFO.txt
+
+      - name: Replace stale metadata only, preserve all firmware binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release upload sayzon-f35-v8-exp.1 dist/SHA256SUMS.txt dist/BUILD_INFO.txt --repo "$GITHUB_REPOSITORY" --clobber
+          echo "Published checksum manifest:"
+          cat dist/SHA256SUMS.txt

@@ -1,0 +1,88 @@
+name: F35v8 channel-order binaries
+
+on:
+  push:
+    branches:
+      - sayzon-f35-v7-clean-refactor
+    paths:
+      - .github/workflows/f35-channel-order-build.yml
+      - Multiprotocol/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-f35v8:
+    name: IRX4 Plus STM32 - AETR, RETA, TAER
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact source revision
+        uses: actions/checkout@v4
+
+      - name: Install Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "0.32.2"
+
+      - name: Install project's STM32 board package
+        shell: bash
+        run: |
+          set -euo pipefail
+          arduino-cli config init --additional-urls https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/master/package_multi_4in1_board_index.json,https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/devel/source/package_multi_4in1_board_devel_index.json
+          arduino-cli core update-index
+          arduino-cli core install multi4in1:STM32F1
+
+      - name: Compile each channel order without changing RF or protocol code
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cp Multiprotocol/_Config.h "$RUNNER_TEMP/f35-original-Config.h"
+          test -f Multiprotocol/SGF22_nrf24l01.ino
+          grep -q 'F35_build_control_packet' Multiprotocol/SGF22_nrf24l01.ino
+          for order in AETR RETA TAER; do
+            echo "::group::Compile F35v8 $order"
+            cp "$RUNNER_TEMP/f35-original-Config.h" Multiprotocol/_Config.h
+            ORDER="$order" python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          p = Path("Multiprotocol/_Config.h")
+          text = p.read_text()
+          pattern = r"(?m)^#define (?:AETR|RETA|TAER)\s*$"
+          modified, count = re.subn(pattern, "#define " + os.environ["ORDER"], text)
+          if count != 1:
+              raise SystemExit("Expected exactly one active AETR/RETA/TAER definition; found " + str(count))
+          p.write_text(modified)
+          PY
+            grep -n "^#define $order$" Multiprotocol/_Config.h
+            arduino-cli compile \
+              -b multi4in1:STM32F1:multistm32f103cb:debug_option=none \
+              --build-path "$RUNNER_TEMP/f35-build-$order" \
+              --output-dir "$RUNNER_TEMP/f35-export-$order" \
+              Multiprotocol/Multiprotocol.ino
+            mapfile -t bins < <(find "$RUNNER_TEMP/f35-export-$order" -maxdepth 1 -type f -name '*.bin')
+            if [ "${#bins[@]}" -ne 1 ]; then
+              printf 'Expected exactly one .bin for %s, found %s\n' "$order" "${#bins[@]}" >&2
+              exit 1
+            fi
+            cp "${bins[0]}" "dist/f35v8_$order.bin"
+            test -s "dist/f35v8_$order.bin"
+            echo "::endgroup::"
+          done
+          cp "$RUNNER_TEMP/f35-original-Config.h" Multiprotocol/_Config.h
+          (cd dist && sha256sum f35v8_AETR.bin f35v8_RETA.bin f35v8_TAER.bin > SHA256SUMS.txt)
+          printf '%s\n' "Source commit: $GITHUB_SHA" "Target: multi4in1:STM32F1:multistm32f103cb:debug_option=none" "Bootloader setting: CHECK_FOR_BOOTLOADER enabled" "Firmware: experimental SAYZON F-35 v8 clean refactor, not flight validated" > dist/BUILD_INFO.txt
+          ls -lh dist
+
+      - name: Upload separately labeled binaries and checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: f35v8-stm32-irx4plus-channel-orders
+          path: dist/
+          if-no-files-found: error
+          retention-days: 90
+
