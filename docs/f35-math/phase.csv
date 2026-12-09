@@ -1,0 +1,17 @@
+set,channel,slots,sequence_delta_mod60,pid_delta_mod4,count
+October,24,7,48,0,1
+October,24,8,4,0,40398
+October,24,16,8,0,5595
+October,24,16,32,0,2
+October,28,8,4,0,475
+October,28,16,8,0,333
+scan,12,8,4,0,74
+scan,12,16,8,0,19
+scan,25,8,4,0,1
+scan,27,8,4,0,12
+scan,27,16,8,0,3
+scan,28,8,4,0,1
+scan,42,8,4,0,1
+scan,42,16,8,0,8
+scan,59,8,4,0,1
+scan,59,16,8,0,1
