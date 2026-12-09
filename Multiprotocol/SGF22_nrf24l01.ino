@@ -46,6 +46,7 @@ Multiprotocol is distributed in the hope that it will be useful,
 // The stock XN297 appears to leave A0 only after receiver participation.
 // Listen immediately after TX completion for a zero-payload enhanced ACK,
 // while preserving the captured 15.91ms A0 cadence and the timed fallback.
+#define F35_FIRST_POLL_US 125 // 1 Mbps: start checking near the end of the encoded frame
 #define SGF22_F35_ACK_POLL_US			25
 #define SGF22_F35_ACK_TX_TIMEOUT_US	600
 #define SGF22_F35_ACK_WINDOW_US			700
@@ -448,9 +449,9 @@ static uint16_t __attribute__((unused)) F35_callback()
     {
         case F35_ACQUIRE_SEND_A0:
             F35_send_bind(0xA0);
-            F35_bind_elapsed = SGF22_F35_ACK_POLL_US;
+            F35_bind_elapsed = F35_FIRST_POLL_US;
             F35_state = F35_ACQUIRE_WAIT_TX;
-            return SGF22_F35_ACK_POLL_US;
+            return F35_FIRST_POLL_US;
 
         case F35_ACQUIRE_WAIT_TX:
             if(!XN297_IsPacketSent())
@@ -498,9 +499,9 @@ static uint16_t __attribute__((unused)) F35_callback()
 
         case F35_FLIGHT_SEND:
             F35_send_control();
-            F35_data_elapsed = SGF22_F35_TELEM_POLL_US;
+            F35_data_elapsed = F35_FIRST_POLL_US;
             F35_state = F35_FLIGHT_WAIT_TX;
-            return SGF22_F35_TELEM_POLL_US;
+            return F35_FIRST_POLL_US;
 
         case F35_FLIGHT_WAIT_TX:
             if(!XN297_IsPacketSent())

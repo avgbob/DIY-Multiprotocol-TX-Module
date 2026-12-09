@@ -53,10 +53,10 @@ int main(){
         assert(rx_width==0 && !memcmp(rx_addr,bind,5));
         for(int attempt=0;attempt<2;++attempt){
             ack=attempt;
-            assert(SGF22_callback()==25 && sent_len==8);
+            assert(SGF22_callback()==125 && sent_len==8);
             assert(!memcmp(sent,"\xA0\x09\x0B\x81\x00",5) && !memcmp(sent+5,addr+1,3));
             assert(SGF22_callback()==700);
-            assert(SGF22_callback()==(ack?100:15185));
+            assert(SGF22_callback()==(ack?100:15085));
         }
         for(int n=0;n<14;++n){
             assert(SGF22_callback()==15910 && sent_len==8);
@@ -68,11 +68,11 @@ int main(){
             CH6_SW=n==10;
             Channel_data[CH5]=(n%3)*100;
             Channel_data[AILERON]=255;
-            assert(SGF22_callback()==25 && channel==row[(n/2)%4] && sent_len==9);
+            assert(SGF22_callback()==125 && channel==row[(n/2)%4] && sent_len==9);
             const uint8_t expected[]={uint8_t((n<10?128:0)+4*((n/8)%15)+n%2),
                 1,1,1,255,uint8_t(0x10+4*(n%3)),uint8_t(CH6_SW?32:0),16,66};
             assert(!memcmp(sent,expected,9));
-            assert(SGF22_callback()==700 && SGF22_callback()==3245);
+            assert(SGF22_callback()==700 && SGF22_callback()==3145);
         }
     }
     SGF22_set_hops(0x6e,0x92);
