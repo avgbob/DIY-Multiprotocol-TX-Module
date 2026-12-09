@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-f35v8:
@@ -85,3 +85,30 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 90
+
+      # One-time publication of the already-validated build matrix to the
+      # existing prerelease; ordinary pushes never touch release assets.
+      - name: Publish variants to the existing F35v8 prerelease
+        if: ${{ github.event_name == 'push' && github.event.head_commit.message == 'ci(f35): publish three channel-order builds to existing prerelease' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG=sayzon-f35-v8-exp.1
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isPrerelease,assets > "$RUNNER_TEMP/f35-release.json"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          info = json.loads(Path(__import__('os').environ['RUNNER_TEMP'], 'f35-release.json').read_text())
+          if not info['isPrerelease']:
+              raise SystemExit("Refusing to publish: target is not a prerelease")
+          existing = {asset['name'] for asset in info['assets']}
+          if "f35v8.bin" not in existing:
+              raise SystemExit("Refusing to publish: original f35v8.bin missing")
+          additions = {"f35v8_AETR.bin", "f35v8_RETA.bin", "f35v8_TAER.bin", "SHA256SUMS.txt", "BUILD_INFO.txt"}
+          if existing & additions:
+              raise SystemExit("Refusing to overwrite existing release assets: " + str(sorted(existing & additions)))
+          PY
+          gh release upload "$TAG" dist/f35v8_AETR.bin dist/f35v8_RETA.bin dist/f35v8_TAER.bin dist/SHA256SUMS.txt dist/BUILD_INFO.txt --repo "$GITHUB_REPOSITORY"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'
