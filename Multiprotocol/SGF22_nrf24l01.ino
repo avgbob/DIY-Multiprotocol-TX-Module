@@ -179,10 +179,13 @@ static void __attribute__((unused)) F35_advance_control_sequence()
 {
     if(F35_second)
     {
-        F35_seq += 4;
-        if(F35_seq > 0x38)
-            F35_seq = 0x00;
         F35_hop = (F35_hop + 1) & 0x03;
+        if(F35_hop == 0)
+        {
+            F35_seq += 4;
+            if(F35_seq > 0x38)
+                F35_seq = 0;
+        }
     }
     F35_second = !F35_second;
 }
