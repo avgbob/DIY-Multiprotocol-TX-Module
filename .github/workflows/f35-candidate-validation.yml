@@ -16,7 +16,7 @@ jobs:
           - label: research-candidate
             ref: cac628697a4935f563d587900c8ae41d4c31b6e6
           - label: clean-upstream
-            ref: d655607b356efdc34ad5e81bb8b0a671e98a7201
+            ref: fc2e2c9db11d9bf6c745455d4f355633fcf9a7af
     steps:
       - uses: actions/checkout@v4
         with:
