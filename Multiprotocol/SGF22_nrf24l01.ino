@@ -34,18 +34,16 @@ Multiprotocol is distributed in the hope that it will be useful,
 #define SGF22_F35_BIND_RF_CHANNEL		28
 
 // SAYZON/Park10-style F-35 reverse-engineering values.
-// Experimental: fixed-time A0 -> A1 -> flight transition.
+// A0 acquisition, A1 confirmation and flight timing.
 #define SGF22_F35_BIND_PERIOD			15910
 #define SGF22_F35_DATA_PERIOD			3970
-#define SGF22_F35_A0_COUNT				320		// ~5.09s at 15.91ms
 #define SGF22_F35_A1_COUNT				14		// ~222.7ms confirmation burst
-#define SGF22_F35_BIND_COUNT			(SGF22_F35_A0_COUNT + SGF22_F35_A1_COUNT)
 #define SGF22_F35_PAYLOAD_SIZE			9
 
 // F35 bind ACK probe.
 // The stock XN297 appears to leave A0 only after receiver participation.
 // Listen immediately after TX completion for a zero-payload enhanced ACK,
-// while preserving the captured 15.91ms A0 cadence and the timed fallback.
+// while preserving the captured 15.91ms A0 cadence until acquisition or framework bind termination.
 #define F35_FIRST_POLL_US 125 // 1 Mbps: start checking near the end of the encoded frame
 #define F35_POLL_US			25
 #define F35_TX_TIMEOUT_US	600
@@ -87,7 +85,7 @@ enum {
 };
 
 // ----- F35 subtype driver (same protocol ID/subtype, independent state machine) -----
-// Preserve the two-aircraft-tested v7 RF payloads, RF timing for the baseline identity.
+// Control mapping follows the v7 baseline.
 // Do not enable speculative modes, trim encoding, telemetry semantics or 0x51.
 enum F35_State {
     F35_ACQUIRE_SEND_A0 = 0,
@@ -96,12 +94,10 @@ enum F35_State {
     F35_CONFIRM_A1,
     F35_FLIGHT_SEND,
     F35_FLIGHT_WAIT_TX,
-    F35_FLIGHT_LISTEN,
-    F35_CANCELLED
+    F35_FLIGHT_LISTEN
 };
 
 static F35_State F35_state;
-static uint8_t F35_confirm_remaining;
 static uint8_t F35_seq;          // low sequence 00..38 in increments of 4
 static bool F35_seq_high;        // stock session flag initially 0x80
 static uint8_t F35_hop;
@@ -232,16 +228,6 @@ static void __attribute__((unused)) F35_process_status()
         telemetry_lost = 0;
     #endif
     debugln("F35 telem %02X", F35_telem_status);
-}
-
-// Hardware-independent bind lifecycle; global End_Bind() modifies its
-// shared counter to 2, but only a valid receiver response enters CONFIRM.
-static void __attribute__((unused)) F35_cancel_bind()
-{
-    XN297_SetTxRxMode(TXRX_OFF);
-    F35_state = F35_CANCELLED;
-    BIND_DONE;
-    bind_counter = 0;
 }
 
 static void __attribute__((unused)) SGF22_send_packet()
@@ -418,7 +404,6 @@ static void __attribute__((unused)) F35_init()
     F35_initialize_identity();
     SGF22_RF_init();  // keep upstream SGF22 PHY + subtype bind channel
     F35_state = F35_ACQUIRE_SEND_A0;
-    F35_confirm_remaining = 0;
     F35_seq = 0;
     F35_seq_high = true;
     F35_hop = 0;
@@ -432,13 +417,20 @@ static void __attribute__((unused)) F35_init()
 
 static uint16_t __attribute__((unused)) F35_callback()
 {
-    // The legacy module framework signals manual cancellation by changing
-    // bind_counter from the 0xFFFF acquire sentinel to 2. A pending A1 uses
-    // a separate local counter, so cancellation cannot counterfeit an ACK.
+    // End_Bind shortens bind_counter to two. Before acquisition, finish
+    // locally without manufacturing an ACK or sending an unearned A1.
     if(F35_state <= F35_ACQUIRE_LISTEN && bind_counter != 0xFFFF)
-        F35_cancel_bind();
-    if(F35_state == F35_CONFIRM_A1 && bind_counter != F35_confirm_remaining)
-        F35_cancel_bind();
+    {
+        XN297_SetTxRxMode(TXRX_OFF);
+        if(bind_counter <= 1)
+        {
+            bind_counter = 0;
+            F35_start_flight();
+        }
+        else
+            --bind_counter;
+        return SGF22_F35_BIND_PERIOD;
+    }
 
     switch(F35_state)
     {
@@ -478,8 +470,7 @@ static uint16_t __attribute__((unused)) F35_callback()
             {
                 debugln("F35 bind ACK detected");
                 F35_state = F35_CONFIRM_A1;
-                F35_confirm_remaining = SGF22_F35_A1_COUNT;
-                bind_counter = F35_confirm_remaining;
+                bind_counter = SGF22_F35_A1_COUNT;
                 return 100; // exact v7 immediate confirmation scheduling
             }
             F35_state = F35_ACQUIRE_SEND_A0;
@@ -490,10 +481,9 @@ static uint16_t __attribute__((unused)) F35_callback()
 
         case F35_CONFIRM_A1:
             F35_send_bind(0xA1);
-            if(--F35_confirm_remaining == 0)
+            if(--bind_counter == 0)
                 F35_start_flight();
-            else
-                bind_counter = F35_confirm_remaining;
+
             return SGF22_F35_BIND_PERIOD;
 
         case F35_FLIGHT_SEND:
@@ -510,12 +500,9 @@ static uint16_t __attribute__((unused)) F35_callback()
                 return F35_POLL_US;
             return SGF22_F35_DATA_PERIOD - F35_elapsed;
 
-        case F35_CANCELLED:
-        default:
-            // No RF transmissions after user cancels before acquisition.
-            // Relaunch the F35 subtype/bind workflow to reinitialize it.
-            return SGF22_F35_BIND_PERIOD;
     }
+    return SGF22_F35_DATA_PERIOD;
+
 }
 
 uint16_t SGF22_callback()

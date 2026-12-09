@@ -26,7 +26,8 @@ void XN297_RFChannel(uint8_t c){channel=c;}
 void XN297_SetTXAddr(const uint8_t *p,uint8_t n){assert(n==5);memcpy(tx_addr,p,5);}
 void XN297_SetRXAddr(const uint8_t *p,uint8_t n){memcpy(rx_addr,p,5);rx_width=n;}
 void XN297_WriteEnhancedPayload(uint8_t *p,uint8_t n,uint8_t){memcpy(sent,p,n);sent_len=n;}
-bool XN297_IsPacketSent(){return true;}
+bool tx_complete=true;
+bool XN297_IsPacketSent(){return tx_complete;}
 bool XN297_IsRX(){return ack;}
 uint8_t XN297_ReadEnhancedPayload(uint8_t*,uint8_t){return 0;}
 void XN297_SetPower(){}
@@ -75,6 +76,26 @@ int main(){
             assert(SGF22_callback()==700 && SGF22_callback()==3145);
         }
     }
+    // Manual termination during each acquisition phase and confirmation.
+    for(int phase_index=0;phase_index<4;++phase_index){
+        SGF22_init();
+        ack=true;
+        for(int step=0;step<phase_index;++step) SGF22_callback();
+        bind_counter=2; // actual framework End_Bind effect
+        assert(SGF22_callback()==15910 && bind_counter==1 && binding);
+        assert(SGF22_callback()==15910 && bind_counter==0 && !binding);
+        assert(SGF22_callback()==125 && sent_len==9);
+    }
+    SGF22_init();
+    tx_complete=false;
+    assert(SGF22_callback()==125);
+    for(int us=125;us<600;us+=25) assert(SGF22_callback()==25);
+    assert(SGF22_callback()==15910-600);
+    bind_counter=2;
+    SGF22_callback(); SGF22_callback();
+    assert(SGF22_callback()==125 && sent_len==9);
+    for(int us=125;us<600;us+=25) assert(SGF22_callback()==25);
+    assert(SGF22_callback()==3970-600);
     SGF22_set_hops(0x6e,0x92);
     assert(!memcmp(hopping_frequency,rows[1],4));
 }
