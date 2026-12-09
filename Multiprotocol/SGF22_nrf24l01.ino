@@ -89,7 +89,7 @@ enum {
 };
 
 // ----- F35 subtype driver (same protocol ID/subtype, independent state machine) -----
-// Preserve the two-aircraft-tested v7 RF payloads, RF timing and static pair ID.
+// Preserve the two-aircraft-tested v7 RF payloads, RF timing for the baseline identity.
 // Do not enable speculative modes, trim encoding, telemetry semantics or 0x51.
 enum F35_State {
     F35_ACQUIRE_SEND_A0 = 0,
@@ -112,8 +112,7 @@ static uint16_t F35_bind_elapsed;
 static uint16_t F35_data_elapsed;
 static uint8_t F35_telem_status; // raw; NOT known battery voltage
 
-static const uint8_t F35_flight_addr[5] = { 0x55, 0x08, 0x00, 0x92, 0x14 };
-static const uint8_t F35_hops[4] = { 0x18, 0x37, 0x27, 0x47 }; // 24 55 39 71
+static uint8_t F35_flight_addr[5];
 
 static uint8_t __attribute__((unused)) F35_convert_channel(uint8_t ch)
 {
@@ -130,9 +129,6 @@ static void __attribute__((unused)) F35_build_bind_packet(uint8_t type)
         packet[2] = 0x0B;
         packet[3] = 0x81;
         packet[4] = 0x00;
-        packet[5] = 0x08;
-        packet[6] = 0x00;
-        packet[7] = 0x92;
     }
     else
     {
@@ -141,10 +137,8 @@ static void __attribute__((unused)) F35_build_bind_packet(uint8_t type)
         packet[2] = 0x00;
         packet[3] = 0x00;
         packet[4] = 0x00;
-        packet[5] = 0x08;
-        packet[6] = 0x00;
-        packet[7] = 0x92;
     }
+    memcpy(packet + 5, F35_flight_addr + 1, 3);
 }
 
 static void __attribute__((unused)) F35_send_bind(uint8_t type)
@@ -196,7 +190,7 @@ static void __attribute__((unused)) F35_advance_control_sequence()
 static void __attribute__((unused)) F35_send_control()
 {
     if(!F35_second)
-        XN297_RFChannel(F35_hops[F35_hop]);
+        XN297_RFChannel(hopping_frequency[F35_hop]);
     F35_build_control_packet();
     XN297_SetPower();
     XN297_SetTxRxMode(TX_EN);
@@ -207,8 +201,8 @@ static void __attribute__((unused)) F35_send_control()
 static void __attribute__((unused)) F35_start_flight()
 {
     BIND_DONE;
-    XN297_SetTXAddr((uint8_t*)F35_flight_addr, 5);
-    XN297_SetRXAddr((uint8_t*)F35_flight_addr, 1); // v7 flight receive width
+    XN297_SetTXAddr(F35_flight_addr, 5);
+    XN297_SetRXAddr(F35_flight_addr, 1); // v7 flight receive width
     F35_seq = 0x00;
     F35_seq_high = true;
     F35_hop = 0;
@@ -331,10 +325,10 @@ static void __attribute__((unused)) SGF22_send_packet()
 	#endif
 }
 
-static void __attribute__((unused)) SGF22_initialize_txid()
+static void __attribute__((unused)) SGF22_set_hops(uint8_t high, uint8_t low)
 {
-	uint16_t val = ( rx_tx_addr[2] << 8 ) | rx_tx_addr[3];
-	if ( rx_tx_addr[2] > ( 0xFF - rx_tx_addr[3]) )
+	uint16_t val = (uint16_t(high) << 8) | low;
+	if ( high > (0xFF - low) )
 		val--;
 	val %= 5;
 
@@ -354,6 +348,11 @@ static void __attribute__((unused)) SGF22_initialize_txid()
 	hopping_frequency[3] = hopping_frequency[1] + 0x0F;
 	if(val    ) hopping_frequency[3]++;*/
 	
+}
+
+static void __attribute__((unused)) SGF22_initialize_txid()
+{
+    SGF22_set_hops(rx_tx_addr[2], rx_tx_addr[3]);
 	#ifdef FORCE_SGF22_ORIGINAL_ID
 		rx_tx_addr[2] = 0x1F;	// TX2:27 TX3:2B
 		rx_tx_addr[3] = 0x61;	// TX2:51 TX3:0C
@@ -396,8 +395,31 @@ static void __attribute__((unused)) SGF22_RF_init()
 	XN297_RFChannel(bind_chan[sub_protocol]);	// Set bind channel
 }
 
+// Diagnostic slots 0..4: October, December, generated A/B/C.
+static void F35_select_identity(uint8_t receiver)
+{
+    static const uint8_t identity[][3] = {
+        {0x08, 0x00, 0x92}, {0x08, 0x00, 0xB1}, {0x0D, 0x00, 0x92},
+        {0x08, 0x01, 0x92}, {0x09, 0x00, 0x92}
+    };
+    if(receiver >= sizeof(identity) / sizeof(identity[0]))
+        receiver = 0;
+    F35_flight_addr[0] = 0x55;
+    memcpy(F35_flight_addr + 1, identity[receiver], 3);
+    uint8_t crc = 0;
+    for(uint8_t i = 0; i < 4; ++i)
+    {
+        crc ^= F35_flight_addr[i];
+        for(uint8_t bit = 0; bit < 8; ++bit)
+            crc = (crc << 1) ^ ((crc & 0x80) ? 0x07 : 0);
+    }
+    F35_flight_addr[4] = crc;
+    SGF22_set_hops(F35_flight_addr[1], F35_flight_addr[3]);
+}
+
 static void __attribute__((unused)) F35_init()
 {
+    F35_select_identity(RX_num);
     SGF22_RF_init();  // keep upstream SGF22 PHY + subtype bind channel
     F35_state = F35_ACQUIRE_SEND_A0;
     F35_confirm_remaining = 0;
