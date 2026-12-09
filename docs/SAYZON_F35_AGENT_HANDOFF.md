@@ -1,4 +1,5 @@
 # Agent handoff — SAYZON 40 mm EDF F35
+Current evidence: [December second stock identity and CRC-8 suffix candidate](SAYZON_F35_DECEMBER.md). The one-identity statements below describe the earlier October evidence.
 As of 2026-12-09. Repository avgbob/DIY-Multiprotocol-TX-Module. Owner avgbob (Mister Gassy). Goal: upstreamable SGF22-family subtype, not simply a working fixed-ID demo.
 ## Read first
 1. [Roadmap](SAYZON_F35_ROADMAP.md)

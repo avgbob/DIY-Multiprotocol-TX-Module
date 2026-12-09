@@ -1,0 +1,1455 @@
+RX: 27856us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX:  3968us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 27857us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX:  3973us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 95 01 84 80 7F 14 00 10 42
+RX: 27848us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX:  3974us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 27855us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 9C 01 84 80 7F 14 00 10 42
+RX: 31822us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX:  3969us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 27854us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A4 01 84 80 7F 14 00 10 42
+RX:  3967us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 27852us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A8 01 84 80 7F 14 00 10 42
+RX: 31824us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX:  3972us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= AD 01 84 80 7F 14 00 10 42
+RX: 27855us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+RX: 31827us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX: 31847us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B8 01 84 80 7F 14 00 10 42
+RX:  3951us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B9 01 84 80 7F 14 00 10 42
+RX: 31835us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 59670us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+RX:  3976us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 89 01 84 80 7F 14 00 10 42
+RX: 31819us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 27860us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX:  3971us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 27864us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX:  3955us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 95 01 84 80 7F 14 00 10 42
+RX: 27856us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX:  3972us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 31825us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 27852us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX:  3971us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 27853us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A4 01 84 80 7F 14 00 10 42
+RX:  3962us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 27857us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A8 01 84 80 7F 14 00 10 42
+RX:  3963us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A9 01 84 80 7F 14 00 10 42
+RX: 27847us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX:  3972us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= AD 01 84 80 7F 14 00 10 42
+RX: 27856us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+RX:  3965us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 27860us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX:  3964us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B5 01 84 80 7F 14 00 10 42
+RX: 59688us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX:  3970us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 31817us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 85 01 84 80 7F 14 00 10 42
+RX: 27860us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+RX: 31819us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX:  3976us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 27844us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX: 31826us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX:  3968us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 95 01 84 80 7F 14 00 10 42
+RX: 31823us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 27853us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 9C 01 84 80 7F 14 00 10 42
+RX:  3969us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 27851us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX: 31819us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A4 01 84 80 7F 14 00 10 42
+RX: 35790us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A9 01 84 80 7F 14 00 10 42
+RX: 27857us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 63649us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX: 31814us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B8 01 84 80 7F 14 00 10 42
+RX:  3961us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B9 01 84 80 7F 14 00 10 42
+RX: 63646us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 85 01 84 80 7F 14 00 10 42
+RX: 27874us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+RX:  3951us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 89 01 84 80 7F 14 00 10 42
+RX: 27859us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX:  3966us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 27868us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX: 31810us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX:  3967us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 95 01 84 80 7F 14 00 10 42
+RX: 31817us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 59681us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX:  3966us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 27852us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A4 01 84 80 7F 14 00 10 42
+RX:  3969us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 27858us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A8 01 84 80 7F 14 00 10 42
+RX:  3964us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A9 01 84 80 7F 14 00 10 42
+RX: 27859us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 31816us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+RX:  3969us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 27849us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX: 31824us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B8 01 84 80 7F 14 00 10 42
+RX:  3970us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B9 01 84 80 7F 14 00 10 42
+RX: 27849us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX:  3969us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 59685us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+RX: 31816us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX: 31820us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX:  3973us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 27851us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX: 31821us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX: 35796us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 27858us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX:  3966us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 27852us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A4 01 84 80 7F 14 00 10 42
+RX:  3965us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 27861us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A8 01 84 80 7F 14 00 10 42
+RX: 31822us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX:  3963us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= AD 01 84 80 7F 14 00 10 42
+RX: 31824us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 27856us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX:  3968us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B5 01 84 80 7F 14 00 10 42
+RX: 59692us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX:  3955us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 27866us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX:  3957us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 85 01 84 80 7F 14 00 10 42
+RX: 27871us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+RX:  3957us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 89 01 84 80 7F 14 00 10 42
+RX: 27864us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX:  3949us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 27850us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX:  3972us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 27864us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX: 31807us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX:  3974us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 27868us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 9C 01 84 80 7F 14 00 10 42
+RX:  3947us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 31833us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 31816us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 27857us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A8 01 84 80 7F 14 00 10 42
+RX:  3967us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A9 01 84 80 7F 14 00 10 42
+RX: 27858us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX:  3961us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= AD 01 84 80 7F 14 00 10 42
+RX: 31824us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 27857us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX:  3969us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B5 01 84 80 7F 14 00 10 42
+RX: 27853us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B8 01 84 80 7F 14 00 10 42
+RX:  3961us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B9 01 84 80 7F 14 00 10 42
+RX: 27862us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX: 31828us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX:  3965us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 85 01 84 80 7F 14 00 10 42
+RX: 27849us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+RX:  3969us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 89 01 84 80 7F 14 00 10 42
+RX: 27857us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX:  3965us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 27851us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX:  3964us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 27855us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX:  3974us C=12 Bad CRC
+RX: 803154311us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX: 63648us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX:  3968us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 31822us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 27858us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A8 01 84 80 7F 14 00 10 42
+RX:  3958us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A9 01 84 80 7F 14 00 10 42
+RX: 27855us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 35788us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 31822us C=12 Bad CRC
+RX: 803381038us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B8 01 84 80 7F 14 00 10 42
+RX: 31835us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX:  3955us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 27871us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX:  3955us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 85 01 84 80 7F 14 00 10 42
+RX: 27865us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+RX:  3961us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 89 01 84 80 7F 14 00 10 42
+RX: 27838us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX:  3973us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 27862us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX:  3951us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 27851us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX:  3965us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 95 01 84 80 7F 14 00 10 42
+RX: 27872us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX:  3953us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 27849us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 9C 01 84 80 7F 14 00 10 42
+RX: 35783us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 27855us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A4 01 84 80 7F 14 00 10 42
+RX:  3966us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 27854us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A8 01 84 80 7F 14 00 10 42
+RX:  3968us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A9 01 84 80 7F 14 00 10 42
+RX: 27850us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX:  3965us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= AD 01 84 80 7F 14 00 10 42
+RX: 27853us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+RX:  3964us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 27853us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX:  3973us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B5 01 84 80 7F 14 00 10 42
+RX: 31818us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B9 01 84 80 7F 14 00 10 42
+RX: 27855us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX: 35783us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 85 01 84 80 7F 14 00 10 42
+RX: 27851us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+RX:  3965us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 89 01 84 80 7F 14 00 10 42
+RX: 27848us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX:  3970us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 27852us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX:  3964us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 27849us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX:  3971us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 95 01 84 80 7F 14 00 10 42
+RX: 27842us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX: 31822us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 9C 01 84 80 7F 14 00 10 42
+RX:  3970us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 31812us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+Channel=13,0x0D
+Channel=14,0x0E
+Channel=15,0x0F
+Channel=16,0x10
+Channel=17,0x11
+Channel=18,0x12
+Channel=19,0x13
+Channel=20,0x14
+Channel=21,0x15
+Channel=22,0x16
+Channel=23,0x17
+Channel=28,0x1C
+Channel=29,0x1D
+Channel=30,0x1E
+Channel=31,0x1F
+Channel=32,0x20
+Channel=33,0x21
+Channel=34,0x22
+RX:     0us C=34 Bad CRC
+Channel=35,0x23
+Channel=36,0x24
+Channel=37,0x25
+RX:     0us C=37 Bad CRC
+Channel=38,0x26
+Channel=39,0x27
+Channel=40,0x28
+Channel=41,0x29
+RX:     0us C=41 Bad CRC
+RX: 806956999us C=41 Bad CRC
+RX: 282438us C=41 Bad CRC
+Channel=42,0x2A
+Channel=43,0x2B
+RX:     0us C=43 Bad CRC
+RX: 807732685us C=43 Bad CRC
+RX: 95456us C=43 Bad CRC
+RX: 807923608us C=43 Bad CRC
+Channel=42,0x2A
+RX:     0us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A9 01 84 80 7F 14 00 10 42
+RX: 31820us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= AD 01 84 80 7F 14 00 10 42
+RX: 127289us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 190927us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 186960us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+RX:  3962us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 59686us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B8 01 84 80 7F 14 00 10 42
+RX: 35792us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 286403us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 155140us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B8 01 84 80 7F 14 00 10 42
+RX: 63644us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX: 35792us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 89 01 84 80 7F 14 00 10 42
+RX: 413716us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 218814us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 9C 01 84 80 7F 14 00 10 42
+RX: 67611us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 123328us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX: 322188us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 123324us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+RX:  3969us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 123319us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX: 63631us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX: 163053us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 222749us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 27857us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX: 67619us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 155139us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX: 417653us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 31822us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 123313us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 95464us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B8 01 84 80 7F 14 00 10 42
+RX: 385840us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= AD 01 84 80 7F 14 00 10 42
+RX: 664300us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+RX: 194903us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 127278us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 282401us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX: 576757us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 59681us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX:  3966us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= AD 01 84 80 7F 14 00 10 42
+RX: 95466us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B9 01 84 80 7F 14 00 10 42
+RX: 155147us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX: 35790us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 95 01 84 80 7F 14 00 10 42
+RX: 63615us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 381784us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 159117us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 59683us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 35786us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 27859us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX: 159121us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX: 63644us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX: 95477us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX: 99446us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= AD 01 84 80 7F 14 00 10 42
+RX: 31829us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 250627us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX:  3972us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 95 01 84 80 7F 14 00 10 42
+RX: 91493us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX: 95456us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 67611us C=42 Bad CRC
+RX: 816231490us C=42 Bad CRC
+RX: 311823us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 63642us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 250602us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX: 63644us C=42 Bad CRC
+RX: 817080324us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A8 01 84 80 7F 14 00 10 42
+RX: 163081us C=42 Bad CRC
+RX: 817207613us C=42 Bad CRC
+RX: 381902us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A4 01 84 80 7F 14 00 10 42
+RX: 127296us C=42 Bad CRC
+RX: 817688953us C=42 Bad CRC
+RX: 318236us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 59687us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A4 01 84 80 7F 14 00 10 42
+RX:  3965us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 59676us C=42 Bad CRC
+RX: 818170271us C=42 Bad CRC
+RX: 250614us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 95 01 84 80 7F 14 00 10 42
+RX: 31821us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 155142us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 131257us C=42 Bad CRC
+RX: 818635707us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX: 194914us C=42 Bad CRC
+RX: 818953950us C=42 Bad CRC
+RX: 198881us C=42 Bad CRC
+RX: 819013641us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX: 67617us C=42 Bad CRC
+RX: 819304024us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX: 35791us C=42 Bad CRC
+RX: 819753527us C=42 Bad CRC
+RX: 99441us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 95 01 84 80 7F 14 00 10 42
+RX: 568856us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX: 385821us C=42 Bad CRC
+RX: 820453644us C=42 Bad CRC
+RX: 417637us C=42 Bad CRC
+RX: 820576963us C=42 Bad CRC
+RX: 421604us C=42 Bad CRC
+RX: 820604818us C=42 Bad CRC
+RX: 521031us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 572822us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 541016us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 95 01 84 80 7F 14 00 10 42
+RX: 27861us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX: 35793us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 91504us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A8 01 84 80 7F 14 00 10 42
+RX: 35793us C=42 Bad CRC
+RX: 822868217us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 31846us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+RX: 449501us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= AD 01 84 80 7F 14 00 10 42
+RX: 31819us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 247231us C=42 Bad CRC
+RX: 823611528us C=42 Bad CRC
+RX: 374528us C=42 Bad CRC
+RX: 823615492us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 27861us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX: 63649us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX: 159130us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX: 63636us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A8 01 84 80 7F 14 00 10 42
+RX: 258557us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 282452us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+RX: 604688us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX: 127307us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX: 63655us C=42 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 9C 01 84 80 7F 14 00 10 42
+RX:  3969us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 572868us C=42 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A9 01 84 80 7F 14 00 10 42
+Channel=41,0x29
+Channel=40,0x28
+Channel=39,0x27
+Channel=38,0x26
+Channel=37,0x25
+RX:     0us C=37 Bad CRC
+RX: 826886113us C=37 Bad CRC
+Channel=36,0x24
+Channel=35,0x23
+Channel=34,0x22
+Channel=33,0x21
+Channel=32,0x20
+Channel=0,0x00
+Channel=1,0x01
+Channel=0,0x00
+Channel=1,0x01
+Channel=2,0x02
+Channel=3,0x03
+Channel=4,0x04
+Channel=5,0x05
+Channel=6,0x06
+Channel=7,0x07
+Channel=8,0x08
+Channel=9,0x09
+Channel=10,0x0A
+RX:     0us C=10 Bad CRC
+Channel=11,0x0B
+Channel=12,0x0C
+RX:     0us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX:  3962us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B5 01 84 80 7F 14 00 10 42
+RX: 59686us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX:  3969us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+Channel=13,0x0D
+Channel=14,0x0E
+Channel=15,0x0F
+Channel=16,0x10
+Channel=17,0x11
+Channel=18,0x12
+Channel=19,0x13
+Channel=20,0x14
+Channel=21,0x15
+Channel=22,0x16
+Channel=23,0x17
+Channel=24,0x18
+Channel=25,0x19
+Channel=26,0x1A
+RX:     0us C=26 Bad CRC
+RX: 834806290us C=26 Bad CRC
+RX:  3970us C=26 Bad CRC
+RX: 835279662us C=26 Bad CRC
+RX: 67615us C=26 Bad CRC
+RX: 835343307us C=26 Bad CRC
+RX: 163080us C=26 Bad CRC
+RX: 835438772us C=26 Bad CRC
+RX: 167051us C=26 Bad CRC
+RX: 835852467us C=26 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+Channel=27,0x1B
+RX:     0us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3487us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 95 01 84 80 7F 14 00 10 42
+RX: 28326us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3979us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27840us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 35801us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31819us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27842us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31814us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 35318us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 27846us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX: 64141us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 98959us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 27838us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX:  3985us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 32299us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 22657us C=27 Bad CRC
+RX: 836541823us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX:  4453us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 59672us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(0)=
+RX:  3961us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31841us C=27 Bad CRC
+RX: 836663898us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A9 01 84 80 7F 14 00 10 42
+RX: 27840us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX:  4471us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27833us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31335us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX:  4470us C=27 Bad CRC
+RX: 836819051us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27355us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX: 63635us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+RX:  3986us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 89 01 84 80 7F 14 00 10 42
+RX: 28333us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31825us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3975us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 59666us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 63642us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 126792us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+RX:  4469us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 59183us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B8 01 84 80 7F 14 00 10 42
+RX:  4466us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27838us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31828us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31333us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+RX:  3976us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 89 01 84 80 7F 14 00 10 42
+RX: 28333us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 67628us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31316us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 32319us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 27360us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX: 32311us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31824us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 63647us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3986us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27837us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3484us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B5 01 84 80 7F 14 00 10 42
+RX: 32322us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27846us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3985us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27353us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX:  4462us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31821us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 59660us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3982us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27836us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 35786us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31348us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 59671us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A4 01 84 80 7F 14 00 10 42
+RX: 95465us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+RX:  4452us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27371us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX: 63648us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX: 31830us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX: 68111us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27365us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX: 31826us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX: 32310us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(0)=
+RX:  3973us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 63155us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 31839us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 28331us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31832us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 63636us C=27 Bad CRC
+RX: 838665278us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31829us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 35806us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31331us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 89 01 84 80 7F 14 00 10 42
+RX: 31829us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 27835us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX: 159127us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A4 01 84 80 7F 14 00 10 42
+RX:  4479us C=27 Bad CRC
+RX: 839074511us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31826us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31823us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3979us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31824us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31825us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 59665us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 35789us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27850us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31822us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(0)=
+RX:  3477us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 31813us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 95 01 84 80 7F 14 00 10 42
+RX: 31828us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 28338us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(0)=
+RX:  3969us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 59676us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3981us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31826us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 59669us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3978us C=27 Bad CRC
+RX: 839647818us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3981us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27848us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3982us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27355us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX:  3982us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 60152us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3986us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27842us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 35314us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 28341us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3979us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27347us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX:  4455us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31356us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 31814us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 28335us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31824us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3497us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A9 01 84 80 7F 14 00 10 42
+RX: 28331us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3979us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31331us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 32311us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27351us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B8 01 84 80 7F 14 00 10 42
+RX:  4467us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31337us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 28339us C=27 Bad CRC
+RX: 840199789us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 85 01 84 80 7F 14 00 10 42
+RX: 28327us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 35309us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 28338us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3489us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 27843us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX: 35793us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 27865us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 9C 01 84 80 7F 14 00 10 42
+RX: 31823us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX: 64134us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3981us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31823us C=27 Bad CRC
+RX: 840542389us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+RX:  4463us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31332us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B5 01 84 80 7F 14 00 10 42
+RX: 59667us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX: 31820us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX: 36291us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31336us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 59659us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX:  4471us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27354us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX: 32307us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3980us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27844us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3486us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 59669us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A8 01 84 80 7F 14 00 10 42
+RX: 67634us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 28329us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 131281us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27853us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3492us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 27843us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX: 32308us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 35306us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 27852us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 9C 01 84 80 7F 14 00 10 42
+RX: 35797us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 28328us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3494us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 28328us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31323us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 32309us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31829us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 67121us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 28343us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 63155us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX: 31824us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX: 31829us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX: 36279us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27857us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 67624us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 59675us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 63649us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31828us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3976us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27353us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX: 36283us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 63651us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 27855us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(0)=
+RX:  3987us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 27354us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX:  4456us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 27367us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX: 36298us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27844us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31336us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A4 01 84 80 7F 14 00 10 42
+RX: 32317us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31333us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 31825us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+RX: 35806us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B5 01 84 80 7F 14 00 10 42
+RX: 28332us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3982us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27844us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3983us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27357us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX: 67627us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 59669us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX: 32313us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 35320us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 60154us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 35315us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A9 01 84 80 7F 14 00 10 42
+RX: 28328us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31825us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 35321us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B5 01 84 80 7F 14 00 10 42
+RX: 28328us C=27 Bad CRC
+RX: 843060459us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 35797us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27349us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX: 36277us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 63155us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 27854us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 9C 01 84 80 7F 14 00 10 42
+RX: 36293us C=27 Bad CRC
+RX: 843307065us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 63161us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 31831us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+RX:  3983us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 32311us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31341us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B9 01 84 80 7F 14 00 10 42
+RX: 32310us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27356us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX: 36295us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27846us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 35801us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 95484us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31831us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27834us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3497us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 95943us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27359us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX: 31822us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B8 01 84 80 7F 14 00 10 42
+RX: 32317us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 94986us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX:  4452us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 95486us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31834us C=27 Bad CRC
+RX: 844233968us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX: 32314us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 35805us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27844us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 63645us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 98948us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 85 01 84 80 7F 14 00 10 42
+RX: 28327us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3986us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27344us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX: 32305us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3983us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 63646us C=27 Bad CRC
+RX: 844651625us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 59679us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A4 01 84 80 7F 14 00 10 42
+RX: 35793us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A9 01 84 80 7F 14 00 10 42
+RX: 95968us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31826us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 20814us C=27 Bad CRC
+RX: 844977391us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 35794us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27385us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX:  3963us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 60164us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(0)=
+RX:  3966us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 63172us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 63650us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 60148us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 63657us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 35807us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 90995us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+RX:  4465us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 63639us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 27852us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX:  3482us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 95 01 84 80 7F 14 00 10 42
+RX: 28345us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 163081us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 27856us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 63652us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX:  3963us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 59185us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX:  4460us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31330us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 89 01 84 80 7F 14 00 10 42
+RX: 60160us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX:  3971us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 59659us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 35786us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 63647us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27354us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A8 01 84 80 7F 14 00 10 42
+RX: 95451us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX:  4469us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(0)=
+Channel=28,0x1C
+Channel=29,0x1D
+Channel=30,0x1E
+RX:     0us C=30 Bad CRC
+Channel=31,0x1F
+Channel=32,0x20
+Channel=33,0x21
+Channel=34,0x22
+Channel=35,0x23
+Channel=36,0x24
+Channel=41,0x29
+RX:     0us C=41 Bad CRC
+RX: 847050230us C=41 Bad CRC
+RX:  3973us C=41 Bad CRC
+Channel=42,0x2A
+Channel=43,0x2B
+Channel=44,0x2C
+Channel=45,0x2D
+RX:     0us C=45 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX: 99427us C=45 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 85 01 84 80 7F 14 00 10 42
+Channel=46,0x2E
+RX:     0us C=46 Bad CRC
+Channel=47,0x2F
+RX:     0us C=47 Bad CRC
+Channel=48,0x30
+Channel=49,0x31
+Channel=50,0x32
+RX:     0us C=50 Bad CRC
+Channel=51,0x33
+Channel=52,0x34
+Channel=53,0x35
+RX:     0us C=53 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX: 190916us C=53 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+RX: 99433us C=53 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+Channel=54,0x36
+Channel=55,0x37
+Channel=56,0x38
+Channel=57,0x39
+RX:     0us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX: 481298us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 85 01 84 80 7F 14 00 10 42
+RX: 445517us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 727980us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX: 430097us C=57 Bad CRC
+RX: 854830349us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX: 95470us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 194885us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 89 01 84 80 7F 14 00 10 42
+RX: 218803us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A4 01 84 80 7F 14 00 10 42
+RX: 1718458us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX: 4872496us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 1463713us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 982371us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX: 350039us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX: 194880us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A9 01 84 80 7F 14 00 10 42
+RX: 3177912us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX: 349998us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX: 3532030us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 9C 01 84 80 7F 14 00 10 42
+RX: 704013us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B9 01 84 80 7F 14 00 10 42
+RX: 540887us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 85 01 84 80 7F 14 00 10 42
+RX: 536911us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX: 226690us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A9 01 84 80 7F 14 00 10 42
+RX: 823301us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX:  3977us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 314212us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX: 99425us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 1777850us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX: 1435817us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 1427816us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX: 163075us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 95 01 84 80 7F 14 00 10 42
+RX: 1527307us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 2096121us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B8 01 84 80 7F 14 00 10 42
+RX: 83511us C=57 Bad CRC
+RX: 884387184us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 3408491us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B5 01 84 80 7F 14 00 10 42
+RX: 190909us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 700022us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= AD 01 84 80 7F 14 00 10 42
+RX: 1300610us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 9C 01 84 80 7F 14 00 10 42
+RX: 3790449us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 8272594us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= AD 01 84 80 7F 14 00 10 42
+RX: 759716us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX: 131241us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 1745991us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX: 540890us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX: 2195399us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX: 735769us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 4454511us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B5 01 84 80 7F 14 00 10 42
+RX: 763561us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 186927us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX: 5536179us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 9C 01 84 80 7F 14 00 10 42
+RX: 763696us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX: 1626724us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 1336335us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 346026us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX: 640313us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 95 01 84 80 7F 14 00 10 42
+RX: 4705266us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX: 286363us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+RX: 1976722us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B9 01 84 80 7F 14 00 10 42
+RX: 1400104us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B5 01 84 80 7F 14 00 10 42
+RX: 1813695us C=57 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A9 01 84 80 7F 14 00 10 42
+RX: 282406us C=57 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+Channel=58,0x3A
+RX:     0us C=58 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 31818us C=58 Bad CRC
+Channel=59,0x3B
+RX:     0us C=59 Bad CRC
+RX: 934663908us C=59 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B8 01 84 80 7F 14 00 10 42
+RX: 35805us C=59 Bad CRC
+RX: 934691746us C=59 Bad CRC
+RX: 131269us C=59 Bad CRC
+RX: 934723571us C=59 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX: 95455us C=59 Bad CRC
+RX: 934886667us C=59 Bad CRC
+RX: 159096us C=59 Bad CRC
+Channel=58,0x3A
+Channel=53,0x35
+RX:     0us C=53 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B8 01 84 80 7F 14 00 10 42
+RX:  3962us C=53 Bad CRC
+Channel=48,0x30
+Channel=43,0x2B
+Channel=42,0x2A
+Channel=41,0x29
+Channel=40,0x28
+Channel=39,0x27
+Channel=34,0x22
+Channel=29,0x1D
+Channel=28,0x1C
+RX:     0us C=28 Bad CRC
+RX: 935662274us C=28 Bad CRC
+Channel=27,0x1B
+RX:     0us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+RX:  4451us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+Channel=26,0x1A
+Channel=25,0x19
+RX:     0us C=25 Bad CRC
+Channel=24,0x18
+Channel=25,0x19
+Channel=26,0x1A
+Channel=27,0x1B
+RX:     0us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31821us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31815us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+Channel=28,0x1C
+Channel=29,0x1D
+Channel=30,0x1E
+Channel=35,0x23
+Channel=40,0x28
+Channel=45,0x2D
+Channel=84,0x54
+Channel=83,0x53
+Channel=82,0x52
+Channel=81,0x51
+Channel=80,0x50
+Channel=79,0x4F
+RX:     0us C=79 Bad CRC
+RX: 947423421us C=79 Bad CRC
+RX: 63643us C=79 Bad CRC
+RX: 947427394us C=79 Bad CRC
+RX: 186959us C=79 Bad CRC
+RX: 947459217us C=79 Bad CRC
+RX: 346070us C=79 Bad CRC
+RX: 947491035us C=79 Bad CRC
+RX: 441538us C=79 Bad CRC
+RX: 947522857us C=79 Bad CRC
+RX: 568831us C=79 Bad CRC
+RX: 947586504us C=79 Bad CRC
+RX: 604631us C=79 Bad CRC
+RX: 948000188us C=79 Bad CRC
+RX: 636450us C=79 Bad CRC
+RX: 948350258us C=79 Bad CRC
+RX: 727940us C=79 Bad CRC
+RX: 948386051us C=79 Bad CRC
+RX: 791600us C=79 Bad CRC
+RX: 948604821us C=79 Bad CRC
+RX: 855246us C=79 Bad CRC
+RX: 948732119us C=79 Bad CRC
+RX: 922881us C=79 Bad CRC
+RX: 948827568us C=79 Bad CRC
+RX: 1050154us C=79 Bad CRC
+RX: 949046354us C=79 Bad CRC
+RX: 1372366us C=79 Bad CRC
+RX: 949110006us C=79 Bad CRC
+RX: 1404190us C=79 Bad CRC
+RX: 949137849us C=79 Bad CRC
+RX: 1467838us C=79 Bad CRC
+RX: 949233329us C=79 Bad CRC
+RX: 1471811us C=79 Bad CRC
+RX: 949356653us C=79 Bad CRC
+RX: 1599112us C=79 Bad CRC
+RX: 949515750us C=79 Bad CRC
+RX: 1694573us C=79 Bad CRC
+RX: 949802141us C=79 Bad CRC
+RX: 1698555us C=79 Bad CRC
+RX: 949829980us C=79 Bad CRC
+RX: 1794021us C=79 Bad CRC
+RX: 949925441us C=79 Bad CRC
+RX: 1857655us C=79 Bad CRC
+RX: 949957261us C=79 Bad CRC
+RX: 1893457us C=79 Bad CRC
+RX: 949989084us C=79 Bad CRC
+RX: 1957101us C=79 Bad CRC
+RX: 950116374us C=79 Bad CRC
+RX: 2179842us C=79 Bad CRC
+RX: 950207851us C=79 Bad CRC
+RX: 2311101us C=79 Bad CRC
+RX: 950239668us C=79 Bad CRC
+RX: 2434404us C=79 Bad CRC
+RX: 950271491us C=79 Bad CRC
+RX: 2470209us C=79 Bad CRC
+Channel=78,0x4E
+Channel=77,0x4D
+RX:     0us C=77 Bad CRC
+Channel=76,0x4C
+RX:     0us C=76 Bad CRC
+RX: 960100385us C=76 Bad CRC
+RX: 31816us C=76 Bad CRC
+RX: 960259488us C=76 Bad CRC
+RX: 91497us C=76 Bad CRC
+RX: 960295283us C=76 Bad CRC
+RX: 182996us C=76 Bad CRC
+RX: 960299250us C=76 Bad CRC
+RX: 310285us C=76 Bad CRC
+RX: 960422562us C=76 Bad CRC
+RX: 469391us C=76 Bad CRC
+RX: 960645316us C=76 Bad CRC
+RX: 501223us C=76 Bad CRC
+RX: 960744748us C=76 Bad CRC
+RX: 783635us C=76 Bad CRC
+RX: 960840206us C=76 Bad CRC
+RX: 819416us C=76 Bad CRC
+RX: 960963516us C=76 Bad CRC
+RX: 883057us C=76 Bad CRC
+RX: 961313506us C=76 Bad CRC
+RX: 946694us C=76 Bad CRC
+RX: 961345323us C=76 Bad CRC
+RX: 1201266us C=76 Bad CRC
+RX: 961349293us C=76 Bad CRC
+RX: 1292769us C=76 Bad CRC
+RX: 961385067us C=76 Bad CRC
+Channel=75,0x4B
+Channel=74,0x4A
+RX:     0us C=74 Bad CRC
+RX: 965144001us C=74 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= AD 01 84 80 7F 14 00 10 42
+RX: 159117us C=74 Bad CRC
+RX: 965303091us C=74 Bad CRC
+RX: 314257us C=74 Bad CRC
+RX: 965398550us C=74 Bad CRC
+RX: 318221us C=74 Bad CRC
+RX: 965812168us C=74 Bad CRC
+RX: 600618us C=74 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX: 35786us C=74 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+Channel=73,0x49
+RX:     0us C=73 Bad CRC
+RX: 966850309us C=73 Bad CRC
+RX:  3967us C=73 Bad CRC
+RX: 966945789us C=73 Bad CRC
+RX: 35788us C=73 Bad CRC
+RX: 967100935us C=73 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B8 01 84 80 7F 14 00 10 42
+RX: 35788us C=73 Bad CRC
+RX: 967200359us C=73 Bad CRC
+RX: 99432us C=73 Bad CRC
+RX: 967359462us C=73 Bad CRC
+RX: 159103us C=73 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 31814us C=73 Bad CRC
+RX: 967586174us C=73 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B9 01 84 80 7F 14 00 10 42
+RX: 63643us C=73 Bad CRC
+RX: 967645842us C=73 Bad CRC
+RX: 127286us C=73 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX: 35795us C=73 Bad CRC
+RX: 967836771us C=73 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 123322us C=73 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 63643us C=73 Bad CRC
+RX: 968027701us C=73 Bad CRC
+Channel=74,0x4A
+RX:     0us C=74 Bad CRC
+RX: 968672084us C=74 Bad CRC
+RX: 194903us C=74 Bad CRC
+RX: 968799344us C=74 Bad CRC
+RX: 417637us C=74 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 27851us C=74 Bad CRC
+RX: 969220955us C=74 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 95 01 84 80 7F 14 00 10 42
+RX: 155144us C=74 Bad CRC
+RX: 969666431us C=74 Bad CRC
+RX: 346061us C=74 Bad CRC
+RX: 969857355us C=74 Bad CRC
+RX: 373910us C=74 Bad CRC
+RX: 969889171us C=74 Bad CRC
+RX: 600616us C=74 Bad CRC
+RX: 970334637us C=74 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B5 01 84 80 7F 14 00 10 42
+RX: 123294us C=74 Bad CRC
+RX: 970971042us C=74 Bad CRC
+RX: 373889us C=74 Bad CRC
+RX: 971034694us C=74 Bad CRC
+RX: 536956us C=74 Bad CRC
+RX: 971416571us C=74 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 95457us C=74 Bad CRC
+RX: 972395027us C=74 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+RX: 35788us C=74 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 31818us C=74 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 27858us C=74 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX: 99429us C=74 Bad CRC
+RX: 972741078us C=74 Bad CRC
+RX: 135212us C=74 Bad CRC
+RX: 972800762us C=74 Bad CRC
+RX: 234657us C=74 Bad CRC
+RX: 972864395us C=74 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 27855us C=74 Bad CRC
+RX: 973389438us C=74 Bad CRC
+RX: 151173us C=74 Bad CRC
+RX: 973488881us C=74 Bad CRC
+RX: 338150us C=74 Bad CRC
+RX: 973651954us C=74 Bad CRC
+RX: 747849us C=74 Bad CRC
+RX: 973715595us C=74 Bad CRC
+RX: 749454us C=74 Bad CRC
+RX: 973813426us C=74 Bad CRC
+RX: 813098us C=74 Bad CRC
+RX: 973972556us C=74 Bad CRC
+RX: 840958us C=74 Bad CRC
+RX: 974517537us C=74 Bad CRC
+RX: 1318304us C=74 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 89 01 84 80 7F 14 00 10 42
+RX: 509152us C=74 Bad CRC
+Channel=75,0x4B
+RX:     0us C=75 Bad CRC
+RX: 977685530us C=75 Bad CRC
+Channel=74,0x4A
+RX:     0us C=74 Bad CRC
+RX: 980354505us C=74 Bad CRC
+RX: 63641us C=74 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= AD 01 84 80 7F 14 00 10 42
+RX: 186973us C=74 Bad CRC
+RX: 980672741us C=74 Bad CRC
+RX: 250618us C=74 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+Channel=73,0x49
+RX:     0us C=73 Bad CRC
+RX: 981078498us C=73 Bad CRC
+RX: 127298us C=73 Bad CRC
+RX: 981110321us C=73 Bad CRC
+RX: 254600us C=73 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= AD 01 84 80 7F 14 00 10 42
+RX: 155133us C=73 Bad CRC
+RX: 981432535us C=73 Bad CRC
+RX: 186962us C=73 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 27853us C=73 Bad CRC
+RX: 981655282us C=73 Bad CRC
+RX: 59675us C=73 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+Channel=72,0x48
+Channel=71,0x47
+Channel=72,0x48
+Channel=73,0x49
+RX:     0us C=73 Bad CRC
+RX: 985820088us C=73 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 85 01 84 80 7F 14 00 10 42
+Channel=74,0x4A
+Channel=73,0x49
+RX:     0us C=73 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 27851us C=73 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX:  3966us C=73 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+Channel=72,0x48
+Channel=71,0x47
+Channel=70,0x46
+Channel=69,0x45
+RX:     0us C=69 Bad CRC
+RX: 987221974us C=69 Bad CRC
+Channel=68,0x44
+Channel=67,0x43
+Channel=66,0x42
+RX:     0us C=66 Bad CRC
+Channel=67,0x43
+Channel=66,0x42
+Channel=65,0x41
+RX:     0us C=65 Bad CRC
+Channel=64,0x40
+RX:     0us C=64 Bad CRC
+RX: 989817619us C=64 Bad CRC
+RX:  3972us C=64 Bad CRC
+RX: 989877291us C=64 Bad CRC
+RX: 67623us C=64 Bad CRC
+RX: 989881259us C=64 Bad CRC
+Channel=63,0x3F
+Channel=62,0x3E
+Channel=61,0x3D
+RX:     0us C=61 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+RX: 322199us C=61 Bad CRC
+RX: 991603628us C=61 Bad CRC
+Channel=60,0x3C
+RX:     0us C=60 Bad CRC
+RX: 992530411us C=60 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+RX: 163089us C=60 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 123329us C=60 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 59662us C=60 Bad CRC
+Channel=61,0x3D
+RX:     0us C=61 Bad CRC
+RX: 993329975us C=61 Bad CRC
+Channel=62,0x3E
+Channel=61,0x3D
+Channel=60,0x3C
+RX:     0us C=60 Bad CRC
+RX: 994654539us C=60 Bad CRC
+RX: 107395us C=60 Bad CRC
+RX: 994738072us C=60 Bad CRC
+Channel=59,0x3B
+RX:     0us C=59 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 8D 01 84 80 7F 14 00 10 42
+RX: 27843us C=59 Bad CRC
+RX: 994968774us C=59 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX: 35798us C=59 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 27840us C=59 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 9C 01 84 80 7F 14 00 10 42
+RX:  3983us C=59 Bad CRC
+RX: 995119910us C=59 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A4 01 84 80 7F 14 00 10 42
+RX: 31813us C=59 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A8 01 84 80 7F 14 00 10 42
+RX: 35806us C=59 Bad CRC
+RX: 995187527us C=59 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+Channel=58,0x3A
+RX:     0us C=58 Bad CRC
+RX: 995306870us C=58 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B8 01 84 80 7F 14 00 10 42
+RX: 127284us C=58 Bad CRC
+RX: 995720551us C=58 Bad CRC
+RX: 131251us C=58 Bad CRC
+Channel=59,0x3B
+RX:     0us C=59 Bad CRC
+RX: 996142171us C=59 Bad CRC
+RX: 31821us C=59 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+RX: 385815us C=59 Bad CRC
+RX: 996392796us C=59 Bad CRC
+RX: 389802us C=59 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 85 01 84 80 7F 14 00 10 42
+RX: 27830us C=59 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+Channel=58,0x3A
+RX:     0us C=58 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX: 95470us C=58 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 9C 01 84 80 7F 14 00 10 42
+RX: 35796us C=58 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 59675us C=58 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A8 01 84 80 7F 14 00 10 42
+Channel=57,0x39
+Channel=56,0x38
+Channel=55,0x37
+Channel=54,0x36
+RX:     0us C=54 Bad CRC
+RX: 998353825us C=54 Bad CRC
+RX: 354024us C=54 Bad CRC
+Channel=53,0x35
+RX:     0us C=53 Bad CRC
+RX: 999479537us C=53 Bad CRC
+Channel=52,0x34
+RX:     0us C=52 Bad CRC
+RX: 999598879us C=52 Bad CRC
+RX: 27853us C=52 Bad CRC
+RX: 999662534us C=52 Bad CRC
+RX: 254587us C=52 Bad CRC
+RX: 999722208us C=52 Bad CRC
+RX: 350058us C=52 Bad CRC
+RX: 999849499us C=52 Bad CRC
+RX: 354022us C=52 Bad CRC
+RX: 999881323us C=52 Bad CRC
+RX: 509177us C=52 Bad CRC
+RX: 999944954us C=52 Bad CRC
+RX: 540992us C=52 Bad CRC
+RX: 999948922us C=52 Bad CRC
+RX: 632481us C=52 Bad CRC
+Channel=51,0x33
+Channel=50,0x32
+RX:     0us C=50 Bad CRC
+Channel=49,0x31
+RX:     0us C=49 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+Channel=48,0x30
+Channel=47,0x2F
+Channel=48,0x30
+Channel=49,0x31
+Channel=50,0x32
+Channel=49,0x31
+RX:     0us C=49 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+Channel=48,0x30
+Channel=47,0x2F
+Channel=46,0x2E
+RX:     0us C=46 Bad CRC
+RX: 1005462023us C=46 Bad CRC
+Channel=45,0x2D
+RX:     0us C=45 Bad CRC
+RX: 1005621105us C=45 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+Channel=44,0x2C
+RX:     0us C=44 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 85 01 84 80 7F 14 00 10 42
+RX: 27866us C=44 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 88 01 84 80 7F 14 00 10 42
+RX:  3951us C=44 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 89 01 84 80 7F 14 00 10 42
+Channel=43,0x2B
+RX:     0us C=43 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX: 99440us C=43 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 59651us C=43 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+Channel=42,0x2A
+Channel=41,0x29
+RX:     0us C=41 Bad CRC
+RX: 1006726814us C=41 Bad CRC
+RX: 63640us C=41 Bad CRC
+Channel=40,0x28
+Channel=39,0x27
+RX:     0us C=39 Bad CRC
+Channel=38,0x26
+Channel=37,0x25
+Channel=36,0x24
+Channel=35,0x23
+Channel=34,0x22
+Channel=33,0x21
+Channel=32,0x20
+Channel=31,0x1F
+Channel=30,0x1E
+Channel=29,0x1D
+Channel=28,0x1C
+RX:     0us C=28 Bad CRC
+RX: 1009960357us C=28 Bad CRC
+RX: 131227us C=28 Bad CRC
+RX: 1009988212us C=28 Bad CRC
+RX: 198831us C=28 Bad CRC
+RX: 1010016080us C=28 Bad CRC
+Channel=27,0x1B
+RX:     0us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 32309us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27835us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3979us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27830us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3974us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 59166us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A4 01 84 80 7F 14 00 10 42
+RX:  3979us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A5 01 84 80 7F 14 00 10 42
+RX: 31815us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A9 01 84 80 7F 14 00 10 42
+RX: 32314us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31329us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 32306us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 91480us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 35793us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27353us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 8C 01 84 80 7F 14 00 10 42
+RX: 31819us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX: 31818us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 94 01 84 80 7F 14 00 10 42
+RX: 31820us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+RX:  4471us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27839us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 63637us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3982us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27351us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A8 01 84 80 7F 14 00 10 42
+RX: 32300us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX: 31815us C=27 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(1)= D0
+RX:  3491us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 64128us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 27839us C=27 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(1)= D0
+Channel=26,0x1A
+Channel=25,0x19
+RX:     0us C=25 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX:  3969us C=25 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= A1 01 84 80 7F 14 00 10 42
+RX: 27842us C=25 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A4 01 84 80 7F 14 00 10 42
+Channel=24,0x18
+Channel=23,0x17
+Channel=22,0x16
+RX:     0us C=22 Bad CRC
+Channel=21,0x15
+Channel=20,0x14
+Channel=19,0x13
+Channel=18,0x12
+Channel=17,0x11
+Channel=16,0x10
+RX:     0us C=16 Bad CRC
+Channel=15,0x0F
+Channel=14,0x0E
+Channel=13,0x0D
+Channel=12,0x0C
+RX:     0us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B0 01 84 80 7F 14 00 10 42
+RX:  3966us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B1 01 84 80 7F 14 00 10 42
+RX: 27847us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B4 01 84 80 7F 14 00 10 42
+RX:  3968us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B5 01 84 80 7F 14 00 10 42
+RX: 31817us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B9 01 84 80 7F 14 00 10 42
+Channel=11,0x0B
+RX:     0us C=11 Bad CRC
+RX: 1015015461us C=11 Bad CRC
+RX: 31818us C=11 Bad CRC
+RX: 1015079102us C=11 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+Channel=10,0x0A
+RX:     0us C=10 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 85 01 84 80 7F 14 00 10 42
+RX: 155129us C=10 Bad CRC
+Channel=9,0x09
+Channel=8,0x08
+Channel=7,0x07
+RX:     0us C=7 Bad CRC
+RX: 1016773449us C=7 Bad CRC
+Channel=6,0x06
+Channel=5,0x05
+RX:     0us C=5 Bad CRC
+RX: 1017226896us C=5 Bad CRC
+Channel=4,0x04
+Channel=3,0x03
+Channel=2,0x02
+Channel=1,0x01
+RX:     0us C=1 Enhanced pid=3 S=Y A= 55 08 00 B1 FD P(9)= A4 01 84 80 7F 14 00 10 42
+Channel=0,0x00
+Channel=1,0x01
+RX:     0us C=1 Bad CRC
+Channel=2,0x02
+RX:     0us C=2 Bad CRC
+Channel=3,0x03
+Channel=0,0x00
+Channel=1,0x01
+Channel=6,0x06
+Channel=7,0x07
+Channel=12,0x0C
+RX:     0us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 90 01 84 80 7F 14 00 10 42
+RX:  3966us C=12 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 91 01 84 80 7F 14 00 10 42
+RX: 59698us C=12 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 98 01 84 80 7F 14 00 10 42
+Channel=13,0x0D
+Channel=14,0x0E
+Channel=15,0x0F
+Channel=16,0x10
+Channel=17,0x11
+Channel=18,0x12
+Channel=19,0x13
+Channel=20,0x14
+Channel=21,0x15
+Channel=22,0x16
+RX:     0us C=22 Bad CRC
+Channel=23,0x17
+Channel=24,0x18
+Channel=25,0x19
+RX:     0us C=25 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+Channel=26,0x1A
+RX:     0us C=26 Bad CRC
+Channel=27,0x1B
+RX:     0us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31827us C=27 Enhanced pid=0 S=Y A= 55 08 00 B1 FD P(0)=
+RX: 31819us C=27 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(0)=
+Channel=28,0x1C
+RX:     0us C=28 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 80 01 84 80 7F 14 00 10 42
+RX: 31822us C=28 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 84 01 84 80 7F 14 00 10 42
+RX: 99425us C=28 Bad CRC
+RX: 1026947908us C=28 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= 9C 01 84 80 7F 14 00 10 42
+RX:  3968us C=28 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 9D 01 84 80 7F 14 00 10 42
+RX: 63645us C=28 Bad CRC
+RX: 1027063251us C=28 Bad CRC
+RX: 79559us C=28 Bad CRC
+RX: 1027158721us C=28 Bad CRC
+RX: 83524us C=28 Bad CRC
+RX: 1027254184us C=28 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 85 01 84 80 7F 14 00 10 42
+RX: 59681us C=28 Bad CRC
+RX: 1027500783us C=28 Bad CRC
+RX: 202868us C=28 Bad CRC
+RX: 1027512715us C=28 Bad CRC
+RX: 521068us C=28 Bad CRC
+RX: 1027528626us C=28 Bad CRC
+Channel=29,0x1D
+Channel=28,0x1C
+RX:     0us C=28 Bad CRC
+RX: 1032234424us C=28 Bad CRC
+RX: 35788us C=28 Bad CRC
+RX: 1032294103us C=28 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A0 01 84 80 7F 14 00 10 42
+RX: 35789us C=28 Bad CRC
+RX: 1032584460us C=28 Bad CRC
+RX: 354025us C=28 Bad CRC
+RX: 1032743576us C=28 Bad CRC
+RX: 1117718us C=28 Bad CRC
+RX: 1033157267us C=28 Bad CRC
+RX: 1276826us C=28 Bad CRC
+RX: 1033185121us C=28 Bad CRC
+RX: 1372288us C=28 Bad CRC
+RX: 1033411849us C=28 Bad CRC
+RX: 1431976us C=28 Bad CRC
+RX: 1033511266us C=28 Bad CRC
+RX: 1459852us C=28 Bad CRC
+RX: 1034306833us C=28 Bad CRC
+RX: 1746256us C=28 Bad CRC
+RX: 1034529582us C=28 Bad CRC
+RX: 1750219us C=28 Bad CRC
+RX: 1034688707us C=28 Bad CRC
+RX: 2004799us C=28 Bad CRC
+RX: 1035321178us C=28 Bad CRC
+RX: 2927622us C=28 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= B8 01 84 80 7F 14 00 10 42
+RX: 31819us C=28 Bad CRC
+RX: 1038344259us C=28 Bad CRC
+RX: 226675us C=28 Bad CRC
+RX: 1038535177us C=28 Bad CRC
+RX: 318173us C=28 Bad CRC
+RX: 1038757924us C=28 Bad CRC
+RX: 513068us C=28 Bad CRC
+RX: 1038849428us C=28 Bad CRC
+RX: 580680us C=28 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 222764us C=28 Bad CRC
+RX: 1039553431us C=28 Bad CRC
+RX: 509142us C=28 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 163063us C=28 Bad CRC
+RX: 1040090427us C=28 Bad CRC
+RX: 290338us C=28 Bad CRC
+RX: 1040158038us C=28 Bad CRC
+RX: 799441us C=28 Bad CRC
+RX: 1040826279us C=28 Bad CRC
+RX: 1018228us C=28 Bad CRC
+RX: 1041049020us C=28 Bad CRC
+RX: 1209158us C=28 Bad CRC
+RX: 1041176315us C=28 Bad CRC
+RX: 1372213us C=28 Bad CRC
+RX: 1041267818us C=28 Bad CRC
+RX: 1471638us C=28 Bad CRC
+RX: 1041363281us C=28 Bad CRC
+RX: 1567104us C=28 Bad CRC
+RX: 1041490578us C=28 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 81 01 84 80 7F 14 00 10 42
+RX: 286385us C=28 Bad CRC
+RX: 1043467405us C=28 Bad CRC
+RX: 385816us C=28 Bad CRC
+RX: 1043690177us C=28 Bad CRC
+RX: 672220us C=28 Bad CRC
+RX: 1045277247us C=28 Bad CRC
+RX: 771651us C=28 Bad CRC
+RX: 1045368740us C=28 Bad CRC
+RX: 807440us C=28 Bad CRC
+RX: 1045655155us C=28 Bad CRC
+RX: 1789924us C=28 Bad CRC
+RX: 1045659129us C=28 Bad CRC
+RX: 1913243us C=28 Bad CRC
+RX: 1045754590us C=28 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= A8 01 84 80 7F 14 00 10 42
+RX: 194905us C=28 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 85 01 84 80 7F 14 00 10 42
+RX: 95470us C=28 Bad CRC
+RX: 1047986086us C=28 Bad CRC
+RX: 354000us C=28 Bad CRC
+RX: 1048427651us C=28 Bad CRC
+RX: 421617us C=28 Bad CRC
+RX: 1048936825us C=28 Bad CRC
+RX: 704087us C=28 Bad CRC
+RX: 1049322632us C=28 Bad CRC
+RX: 1113820us C=28 Bad CRC
+RX: 1049358416us C=28 Bad CRC
+RX: 1272907us C=28 Bad CRC
+RX: 1049390242us C=28 Bad CRC
+RX: 1364415us C=28 Bad CRC
+RX: 1049676611us C=28 Enhanced pid=1 S=Y A= 55 08 00 B1 FD P(9)= AC 01 84 80 7F 14 00 10 42
+RX: 99434us C=28 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B9 01 84 80 7F 14 00 10 42
+RX: 27852us C=28 Bad CRC
+RX: 1051235933us C=28 Bad CRC
+RX: 123314us C=28 Bad CRC
+RX: 1051399009us C=28 Bad CRC
+RX: 186951us C=28 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= B5 01 84 80 7F 14 00 10 42
+RX: 63649us C=28 Bad CRC
+RX: 1051617788us C=28 Bad CRC
+RX: 123320us C=28 Bad CRC
+RX: 1052126923us C=28 Bad CRC
+RX: 409719us C=28 Bad CRC
+RX: 1052130893us C=28 Bad CRC
+RX: 501209us C=28 Bad CRC
+RX: 1052353632us C=28 Bad CRC
+RX: 505183us C=28 Bad CRC
+RX: 1052767316us C=28 Bad CRC
+RX: 692140us C=28 Bad CRC
+RX: 1053184917us C=28 Bad CRC
+RX: 751811us C=28 Bad CRC
+RX: 1053188890us C=28 Bad CRC
+RX: 1451831us C=28 Bad CRC
+RX: 1053375862us C=28 Bad CRC
+RX: 1455784us C=28 Bad CRC
+RX: 1053403728us C=28 Bad CRC
+RX: 2032518us C=28 Bad CRC
+RX: 1053531007us C=28 Bad CRC
+RX: 2096165us C=28 Bad CRC
+RX: 1053749770us C=28 Bad CRC
+RX: 2227418us C=28 Bad CRC
+RX: 1053908865us C=28 Enhanced pid=2 S=Y A= 55 08 00 B1 FD P(9)= 99 01 84 80 7F 14 00 10 42
+RX: 91509us C=28 Bad CRC
+R
