@@ -1,0 +1,60 @@
+name: Publish F35v8 variants to existing prerelease
+
+on:
+  push:
+    branches:
+      - sayzon-f35-v7-clean-refactor
+    paths:
+      - .github/workflows/f35-publish-existing-v8.yml
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  attach-existing:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify release and source compatibility
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch origin tag sayzon-f35-v8-exp.1
+          git diff --exit-code sayzon-f35-v8-exp.1 HEAD -- Multiprotocol/SGF22_nrf24l01.ino Multiprotocol/_Config.h
+          gh release view sayzon-f35-v8-exp.1 --json isPrerelease --jq '.isPrerelease' | grep -Fx true
+          gh release view sayzon-f35-v8-exp.1 --json assets --jq '.assets[].name' | grep -Fx f35v8.bin
+          for asset in f35v8_AETR.bin f35v8_RETA.bin f35v8_TAER.bin SHA256SUMS.txt BUILD_INFO.txt; do
+            if gh release view sayzon-f35-v8-exp.1 --json assets --jq '.assets[].name' | grep -Fxq "$asset"; then
+              echo "Refusing to replace existing $asset" >&2
+              exit 1
+            fi
+          done
+
+      - name: Download already successful 3-order build
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          gh run download 48203319068 --name f35v8-stm32-irx4plus-channel-orders --dir dist --repo "$GITHUB_REPOSITORY"
+          cd dist
+          sha256sum -c SHA256SUMS.txt
+          test -s f35v8_AETR.bin
+          test -s f35v8_RETA.bin
+          test -s f35v8_TAER.bin
+
+      - name: Attach variants without altering original firmware
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release upload sayzon-f35-v8-exp.1 dist/f35v8_AETR.bin dist/f35v8_RETA.bin dist/f35v8_TAER.bin dist/SHA256SUMS.txt dist/BUILD_INFO.txt --repo "$GITHUB_REPOSITORY"
+          gh release view sayzon-f35-v8-exp.1 --json assets --jq '.assets[].name'
