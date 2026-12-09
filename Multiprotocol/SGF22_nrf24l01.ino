@@ -31,6 +31,27 @@ Multiprotocol is distributed in the hope that it will be useful,
 #define SGF22_J20_BIND_RF_CHANNEL  		28
 #define SGF22_CX10_BIND_RF_CHANNEL		48
 #define SGF22_T28_BIND_RF_CHANNEL  		28
+#define SGF22_F35_BIND_RF_CHANNEL		28
+
+// SAYZON/Park10-style F-35 reverse-engineering values.
+// A0 acquisition, A1 confirmation and flight timing.
+#define SGF22_F35_BIND_PERIOD			15910
+#define SGF22_F35_DATA_PERIOD			3970
+#define SGF22_F35_A1_COUNT				14		// ~222.7ms confirmation burst
+#define SGF22_F35_PAYLOAD_SIZE			9
+
+// F35 bind ACK probe.
+// The stock XN297 appears to leave A0 only after receiver participation.
+// Listen immediately after TX completion for a zero-payload enhanced ACK,
+// while preserving the captured 15.91ms A0 cadence until acquisition or framework bind termination.
+#define F35_FIRST_POLL_US 125 // 1 Mbps: start checking near the end of the encoded frame
+#define F35_POLL_US			25
+#define F35_TX_TIMEOUT_US	600
+#define F35_RX_WINDOW_US			700
+
+// F35 flight telemetry probe.
+// Captures the observed one-byte enhanced response (E0/F0 in stock captures)
+// without changing the 3.970ms application-packet cadence.
 
 //packet[8]
 #define SGF22_FLAG_3D					0x00
@@ -62,6 +83,152 @@ enum {
 	SGF22_DATA3,
 	SGF22_RX,
 };
+
+// ----- F35 subtype driver (same protocol ID/subtype, independent state machine) -----
+// Control mapping follows the v7 baseline.
+// Do not enable speculative modes, trim encoding, telemetry semantics or 0x51.
+enum F35_State {
+    F35_ACQUIRE_SEND_A0 = 0,
+    F35_ACQUIRE_WAIT_TX,
+    F35_ACQUIRE_LISTEN,
+    F35_CONFIRM_A1,
+    F35_FLIGHT_SEND,
+    F35_FLIGHT_WAIT_TX,
+    F35_FLIGHT_LISTEN
+};
+
+static F35_State F35_state;
+static uint8_t F35_seq;          // low sequence 00..38 in increments of 4
+static bool F35_seq_high;        // stock session flag initially 0x80
+static uint8_t F35_hop;
+static bool F35_second;
+static uint16_t F35_elapsed;
+static uint8_t F35_telem_status; // raw; NOT known battery voltage
+
+static uint8_t F35_flight_addr[5];
+
+static uint8_t __attribute__((unused)) F35_convert_channel(uint8_t ch)
+{
+    uint8_t value = convert_channel_8b(ch);
+    return value ? value : 0x01; // v7 floor on all four axes
+}
+
+static void __attribute__((unused)) F35_build_bind_packet(uint8_t type)
+{
+    if(type == 0xA0)
+    {
+        packet[0] = 0xA0;
+        packet[1] = 0x09;
+        packet[2] = 0x0B;
+        packet[3] = 0x81;
+        packet[4] = 0x00;
+    }
+    else
+    {
+        packet[0] = 0xA1;
+        packet[1] = 0x00;
+        packet[2] = 0x00;
+        packet[3] = 0x00;
+        packet[4] = 0x00;
+    }
+    memcpy(packet + 5, F35_flight_addr + 1, 3);
+}
+
+static void __attribute__((unused)) F35_send_bind(uint8_t type)
+{
+    F35_build_bind_packet(type);
+    XN297_SetPower();
+    XN297_SetTxRxMode(TX_EN);
+    XN297_WriteEnhancedPayload(packet, 8, 0);
+}
+
+// No RF operations here: can be compared byte-for-byte with stock v7.
+static void __attribute__((unused)) F35_build_control_packet()
+{
+    if(CH6_SW)
+        F35_seq_high = false; // never raises again during this session
+
+    uint8_t seq = F35_seq | (F35_seq_high ? 0x80 : 0x00);
+    packet[0] = F35_second ? (seq | 0x01) : seq;
+    packet[1] = F35_convert_channel(THROTTLE);
+    packet[2] = F35_convert_channel(RUDDER);
+    packet[3] = F35_convert_channel(ELEVATOR);
+    packet[4] = F35_convert_channel(AILERON);
+
+    // Stock three-position X-PILOT selection, exactly as v7.
+    if(Channel_data[CH5] > CHANNEL_MAX_COMMAND)
+        packet[5] = 0x18;
+    else if(Channel_data[CH5] > CHANNEL_MIN_COMMAND)
+        packet[5] = 0x14;
+    else
+        packet[5] = 0x10;
+
+    packet[6] = CH6_SW ? 0x20 : 0x00;
+    packet[7] = 0x10; // baseline neutral; full fine-tune packing unverified
+    packet[8] = 0x42;
+}
+
+static void __attribute__((unused)) F35_advance_control_sequence()
+{
+    if(F35_second)
+    {
+        F35_hop = (F35_hop + 1) & 0x03;
+        if(F35_hop == 0)
+        {
+            F35_seq += 4;
+            if(F35_seq > 0x38)
+                F35_seq = 0;
+        }
+    }
+    F35_second = !F35_second;
+}
+
+static void __attribute__((unused)) F35_send_control()
+{
+    if(!F35_second)
+        XN297_RFChannel(hopping_frequency[F35_hop]);
+    F35_build_control_packet();
+    XN297_SetPower();
+    XN297_SetTxRxMode(TX_EN);
+    XN297_WriteEnhancedPayload(packet, SGF22_F35_PAYLOAD_SIZE, 0);
+    F35_advance_control_sequence();
+}
+
+static void __attribute__((unused)) F35_start_flight()
+{
+    BIND_DONE;
+    XN297_SetTXAddr(F35_flight_addr, 5);
+    XN297_SetRXAddr(F35_flight_addr, 1); // v7 flight receive width
+    F35_seq = 0x00;
+    F35_seq_high = true;
+    F35_hop = 0;
+    F35_second = false;
+    F35_state = F35_FLIGHT_SEND;
+    F35_elapsed = 0;
+    F35_telem_status = 0;
+    #ifdef SGF22_HUB_TELEMETRY
+        RX_RSSI = 100; // v7 dummy link value
+        telemetry_lost = 1;
+    #endif
+}
+
+static void __attribute__((unused)) F35_process_status()
+{
+    if(!XN297_IsRX())
+        return;
+    uint8_t len = XN297_ReadEnhancedPayload(packet_in, 1);
+    if(len != 1)
+        return;
+    F35_telem_status = packet_in[0]; // D0/E0/F0 in archived captures
+    #ifdef SGF22_HUB_TELEMETRY
+        // Preserve v7 behavior for regression equivalence. This raw byte is
+        // NOT calibrated pack voltage and MUST NOT be presented as such.
+        v_lipo1 = F35_telem_status;
+        telemetry_link = 1;
+        telemetry_lost = 0;
+    #endif
+    debugln("F35 telem %02X", F35_telem_status);
+}
 
 static void __attribute__((unused)) SGF22_send_packet()
 {
@@ -144,10 +311,10 @@ static void __attribute__((unused)) SGF22_send_packet()
 	#endif
 }
 
-static void __attribute__((unused)) SGF22_initialize_txid()
+static void __attribute__((unused)) SGF22_set_hops(uint8_t high, uint8_t low)
 {
-	uint16_t val = ( rx_tx_addr[2] << 8 ) | rx_tx_addr[3];
-	if ( rx_tx_addr[2] > ( 0xFF - rx_tx_addr[3]) )
+	uint16_t val = (uint16_t(high) << 8) | low;
+	if ( high > (0xFF - low) )
 		val--;
 	val %= 5;
 
@@ -167,6 +334,11 @@ static void __attribute__((unused)) SGF22_initialize_txid()
 	hopping_frequency[3] = hopping_frequency[1] + 0x0F;
 	if(val    ) hopping_frequency[3]++;*/
 	
+}
+
+static void __attribute__((unused)) SGF22_initialize_txid()
+{
+    SGF22_set_hops(rx_tx_addr[2], rx_tx_addr[3]);
 	#ifdef FORCE_SGF22_ORIGINAL_ID
 		rx_tx_addr[2] = 0x1F;	// TX2:27 TX3:2B
 		rx_tx_addr[3] = 0x61;	// TX2:51 TX3:0C
@@ -205,12 +377,139 @@ static void __attribute__((unused)) SGF22_RF_init()
 		XN297_SetRXAddr((uint8_t*)"\xC7\x95\x3C\xBB\xA5", SGF22_PAYLOAD_SIZE);
 	#endif
 
-	const uint8_t bind_chan[] = {SGF22_BIND_RF_CHANNEL, SGF22_F22S_BIND_RF_CHANNEL, SGF22_J20_BIND_RF_CHANNEL, SGF22_CX10_BIND_RF_CHANNEL, SGF22_T28_BIND_RF_CHANNEL};
+	const uint8_t bind_chan[] = {SGF22_BIND_RF_CHANNEL, SGF22_F22S_BIND_RF_CHANNEL, SGF22_J20_BIND_RF_CHANNEL, SGF22_CX10_BIND_RF_CHANNEL, SGF22_T28_BIND_RF_CHANNEL, SGF22_F35_BIND_RF_CHANNEL};
 	XN297_RFChannel(bind_chan[sub_protocol]);	// Set bind channel
+}
+
+// Framework model ID low word, in the same byte order as SGF22.
+static void F35_initialize_identity()
+{
+    F35_flight_addr[0] = 0x55;
+    F35_flight_addr[1] = rx_tx_addr[2];
+    F35_flight_addr[2] = 0;
+    F35_flight_addr[3] = rx_tx_addr[3];
+    uint8_t crc = 0;
+    for(uint8_t i = 0; i < 4; ++i)
+    {
+        crc ^= F35_flight_addr[i];
+        for(uint8_t bit = 0; bit < 8; ++bit)
+            crc = (crc << 1) ^ ((crc & 0x80) ? 0x07 : 0);
+    }
+    F35_flight_addr[4] = crc;
+    SGF22_set_hops(F35_flight_addr[1], F35_flight_addr[3]);
+}
+
+static void __attribute__((unused)) F35_init()
+{
+    F35_initialize_identity();
+    SGF22_RF_init();  // keep upstream SGF22 PHY + subtype bind channel
+    F35_state = F35_ACQUIRE_SEND_A0;
+    F35_seq = 0;
+    F35_seq_high = true;
+    F35_hop = 0;
+    F35_second = false;
+    F35_elapsed = 0;
+    F35_telem_status = 0;
+    BIND_IN_PROGRESS;
+    bind_counter = 0xFFFF;
+    XN297_SetRXAddr((uint8_t*)"\xC7\x95\x3C\xBB\xA5", 0);
+}
+
+static uint16_t __attribute__((unused)) F35_callback()
+{
+    // End_Bind shortens bind_counter to two. Before acquisition, finish
+    // locally without manufacturing an ACK or sending an unearned A1.
+    if(F35_state <= F35_ACQUIRE_LISTEN && bind_counter != 0xFFFF)
+    {
+        XN297_SetTxRxMode(TXRX_OFF);
+        if(bind_counter <= 1)
+        {
+            bind_counter = 0;
+            F35_start_flight();
+        }
+        else
+            --bind_counter;
+        return SGF22_F35_BIND_PERIOD;
+    }
+
+    switch(F35_state)
+    {
+        case F35_ACQUIRE_SEND_A0:
+            F35_send_bind(0xA0);
+            F35_elapsed = F35_FIRST_POLL_US;
+            F35_state = F35_ACQUIRE_WAIT_TX;
+            return F35_FIRST_POLL_US;
+
+        case F35_ACQUIRE_WAIT_TX:
+        case F35_FLIGHT_WAIT_TX:
+        {
+            const bool acquiring = F35_state == F35_ACQUIRE_WAIT_TX;
+            if(!XN297_IsPacketSent())
+            {
+                if(F35_elapsed < F35_TX_TIMEOUT_US)
+                {
+                    F35_elapsed += F35_POLL_US;
+                    return F35_POLL_US;
+                }
+                F35_state = acquiring ? F35_ACQUIRE_SEND_A0 : F35_FLIGHT_SEND;
+                return (acquiring ? SGF22_F35_BIND_PERIOD : SGF22_F35_DATA_PERIOD) - F35_elapsed;
+            }
+            XN297_SetTxRxMode(RX_EN);
+            F35_elapsed += F35_RX_WINDOW_US;
+            F35_state = acquiring ? F35_ACQUIRE_LISTEN : F35_FLIGHT_LISTEN;
+            return F35_RX_WINDOW_US;
+        }
+
+        case F35_ACQUIRE_LISTEN:
+        {
+            bool ack = false;
+            if(XN297_IsRX())
+                ack = (XN297_ReadEnhancedPayload(packet_in, 0) == 0);
+            XN297_SetTxRxMode(TXRX_OFF);
+            if(ack)
+            {
+                debugln("F35 bind ACK detected");
+                F35_state = F35_CONFIRM_A1;
+                bind_counter = SGF22_F35_A1_COUNT;
+                return 100; // exact v7 immediate confirmation scheduling
+            }
+            F35_state = F35_ACQUIRE_SEND_A0;
+            if(F35_elapsed >= SGF22_F35_BIND_PERIOD)
+                return F35_POLL_US;
+            return SGF22_F35_BIND_PERIOD - F35_elapsed;
+        }
+
+        case F35_CONFIRM_A1:
+            F35_send_bind(0xA1);
+            if(--bind_counter == 0)
+                F35_start_flight();
+
+            return SGF22_F35_BIND_PERIOD;
+
+        case F35_FLIGHT_SEND:
+            F35_send_control();
+            F35_elapsed = F35_FIRST_POLL_US;
+            F35_state = F35_FLIGHT_WAIT_TX;
+            return F35_FIRST_POLL_US;
+
+        case F35_FLIGHT_LISTEN:
+            F35_process_status();
+            XN297_SetTxRxMode(TXRX_OFF);
+            F35_state = F35_FLIGHT_SEND;
+            if(F35_elapsed >= SGF22_F35_DATA_PERIOD)
+                return F35_POLL_US;
+            return SGF22_F35_DATA_PERIOD - F35_elapsed;
+
+    }
+    return SGF22_F35_DATA_PERIOD;
+
 }
 
 uint16_t SGF22_callback()
 {
+	if(sub_protocol == SGF22_F35)
+		return F35_callback();
+
 	#ifdef SGF22_HUB_TELEMETRY
 		bool rx = false;
 		static uint8_t telem_count = 0;
@@ -298,6 +597,12 @@ uint16_t SGF22_callback()
 
 void SGF22_init()
 {
+	if(sub_protocol == SGF22_F35)
+	{
+		F35_init();
+		return;
+	}
+
 	BIND_IN_PROGRESS;	// autobind protocol
 	SGF22_initialize_txid();
 	SGF22_RF_init();
