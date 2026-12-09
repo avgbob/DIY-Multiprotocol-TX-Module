@@ -313,10 +313,9 @@ static void __attribute__((unused)) SGF22_send_packet()
 
 static void __attribute__((unused)) SGF22_set_hops(uint8_t high, uint8_t low)
 {
-	uint16_t val = (uint16_t(high) << 8) | low;
-	if ( high > (0xFF - low) )
-		val--;
-	val %= 5;
+	// Equivalent to the original carry-corrected packed ID modulo five:
+	// 256 == 1 (mod 5), so use the wrapped eight-bit sum.
+	uint8_t val = uint8_t(high + low) % 5;
 
 	const uint8_t hop[5][4] =
 	{ { 0x0C, 0x2A, 0x1B, 0x39 },
