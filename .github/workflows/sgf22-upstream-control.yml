@@ -1,0 +1,54 @@
+name: SGF22 clean upstream control
+on:
+  push:
+    branches: [sayzon-f35-sgf22-upstream-control]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "0.32.2"
+      - name: Compile clean upstream STM32 control
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '#define MULTI_AIR\n#undef ENABLE_PPM\n#undef CFLIE_NRF24L01_INO\n#undef MJXQ_CCNRF_INO\n' > Multiprotocol/_MyConfig.h
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path("Multiprotocol/_Config.h")
+          s=p.read_text()
+          s,n=re.subn(r"(?m)^#define (AETR|RETA|TAER|ETAR)\s*$","#define AETR",s)
+          if n != 1: raise SystemExit(f"channel order replacement count={n}")
+          s,n=re.subn(r"(?m)^\s*(?://\s*)?#define USE_MY_CONFIG\b[^\n]*","#define USE_MY_CONFIG",s)
+          if n != 1: raise SystemExit(f"USE_MY_CONFIG replacement count={n}")
+          p.write_text(s)
+          PY
+          arduino-cli config init --additional-urls https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/master/package_multi_4in1_board_index.json
+          arduino-cli core update-index
+          arduino-cli core install multi4in1:STM32F1@1.3.1
+          mkdir -p dist /tmp/f35upstreamobj /tmp/f35upstreamexport
+          arduino-cli compile --fqbn multi4in1:STM32F1:multistm32f103cb:debug_option=none --build-path /tmp/f35upstreamobj --output-dir /tmp/f35upstreamexport Multiprotocol
+          cp /tmp/f35upstreamexport/Multiprotocol.ino.bin dist/SGF22_UPSTREAM_AETR.bin
+          ELF=$(find /tmp/f35upstreamobj -type f -name '*.elf' | head -1)
+          test -s "$ELF"
+          cp "$ELF" dist/SGF22_UPSTREAM_AETR.elf
+          TOOL=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-objdump | head -1)
+          NM=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-nm | head -1)
+          READELF=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-readelf | head -1)
+          "$TOOL" -d -S "$ELF" > dist/SGF22_UPSTREAM_AETR.disasm.txt
+          "$NM" -S -C --size-sort "$ELF" > dist/SGF22_UPSTREAM_AETR.symbols.txt
+          "$READELF" -S -s "$ELF" > dist/SGF22_UPSTREAM_AETR.sections.txt
+          (cd dist && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sgf22-clean-upstream-control
+          path: dist/
+          if-no-files-found: error
+          retention-days: 90
