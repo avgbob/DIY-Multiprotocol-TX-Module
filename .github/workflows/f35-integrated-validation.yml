@@ -14,15 +14,15 @@ jobs:
       - name: Fetch Review 2 control source
         run: |
           git fetch origin sayzon-f35-review2
-          git show FETCH_HEAD:Multiprotocol/SGF22_nrf24l01.ino > /tmp/review2_SGF22_nrf24l01.ino
+          git show FETCH_HEAD:Multiprotocol/SGF22_nrf24l01.ino > Multiprotocol/review2_SGF22_nrf24l01.ino
       - name: Run integrated source regression
         run: |
           c++ -std=c++11 tools/sayzon/test_identity.cpp -o /tmp/f35_integrated_identity
           /tmp/f35_integrated_identity
       - name: Run Review 2 versus integrated RF-operation differential harness
         run: |
-          c++ -std=c++11 -I"${GITHUB_WORKSPACE}/Multiprotocol" -DSOURCE_FILE="${GITHUB_WORKSPACE}/Multiprotocol/SGF22_nrf24l01.ino" tools/sayzon/test_differential.cpp -o /tmp/integrated_trace
-          c++ -std=c++11 -I"${GITHUB_WORKSPACE}/Multiprotocol" -DSOURCE_FILE='"/tmp/review2_SGF22_nrf24l01.ino"' tools/sayzon/test_differential.cpp -o /tmp/review2_trace
+          c++ -std=c++11 -IMultiprotocol -DSOURCE_FILE='"Multiprotocol/SGF22_nrf24l01.ino"' tools/sayzon/test_differential.cpp -o /tmp/integrated_trace
+          c++ -std=c++11 -IMultiprotocol -DSOURCE_FILE='"Multiprotocol/review2_SGF22_nrf24l01.ino"' tools/sayzon/test_differential.cpp -o /tmp/review2_trace
           /tmp/integrated_trace > /tmp/integrated.trace
           /tmp/review2_trace > /tmp/review2.trace
           diff -u /tmp/review2.trace /tmp/integrated.trace
