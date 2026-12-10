@@ -1,0 +1,78 @@
+name: F35 exact ARM audit artifacts
+on:
+  push:
+    branches: [sayzon-f35-optimized-aetr-build]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: review2-current
+            ref: 3538f18c9a0719b84e1b636ce8c249c7f86520ca
+            restore: ""
+          - label: legacy-hybrid
+            ref: 3538f18c9a0719b84e1b636ce8c249c7f86520ca
+            restore: cac628697a4935f563d587900c8ae41d4c31b6e6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          fetch-depth: 0
+      - name: Restore exact legacy XN297 files
+        if: matrix.restore != ''
+        run: git checkout ${{ matrix.restore }} -- Multiprotocol/XN297_EMU.ino Multiprotocol/iface_xn297.h Multiprotocol/XN297Dump_nrf24l01.ino
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "0.32.2"
+      - name: Install pinned STM32 core
+        run: |
+          arduino-cli config init --additional-urls https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/master/package_multi_4in1_board_index.json
+          arduino-cli core update-index
+          arduino-cli core install multi4in1:STM32F1@1.3.1
+      - name: Configure exact AETR AIR build
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path("Multiprotocol/_Config.h")
+          s=p.read_text()
+          s,n=re.subn(r"(?m)^#define (AETR|RETA|TAER|ETAR)\\s*$","#define AETR",s)
+          assert n==1
+          s,n=re.subn(r"(?m)^\\s*(?://\\s*)?#define USE_MY_CONFIG\\b[^\\n]*","#define USE_MY_CONFIG",s)
+          assert n==1
+          assert re.search(r"(?m)^#define CHECK_FOR_BOOTLOADER\\b",s)
+          p.write_text(s)
+          Path("Multiprotocol/_MyConfig.h").write_text("#define MULTI_AIR\\n#undef ENABLE_PPM\\n#undef CFLIE_NRF24L01_INO\\n#undef MJXQ_CCNRF_INO\\n")
+          PY
+      - name: Compile and export exact ARM artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          arduino-cli compile --fqbn multi4in1:STM32F1:multistm32f103cb:debug_option=none --build-path /tmp/f35obj --output-dir /tmp/f35export --build-properties compiler.c.elf.extra_flags=-Wl,-Map=/tmp/f35obj/F35.map Multiprotocol
+          cp /tmp/f35export/Multiprotocol.ino.bin dist/F35_${{ matrix.label }}.bin
+          find /tmp/f35obj -maxdepth 3 -type f -name '*.elf' -exec cp {} dist/F35_${{ matrix.label }}.elf \\;
+          test -s dist/F35_${{ matrix.label }}.elf
+          test -s /tmp/f35obj/F35.map && cp /tmp/f35obj/F35.map dist/F35_${{ matrix.label }}.map || true
+          OBJDUMP=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-objdump | head -1)
+          test -x "$OBJDUMP"
+          "$OBJDUMP" -d -S dist/F35_${{ matrix.label }}.elf > dist/F35_${{ matrix.label }}.disasm.txt
+          git rev-parse HEAD > dist/SOURCE_COMMIT.txt
+          echo "XN297 source: ${{ matrix.restore || matrix.ref }}" > dist/XN297_SOURCE.txt
+          arduino-cli version > dist/BUILD_INFO.txt
+          arduino-cli core list >> dist/BUILD_INFO.txt
+          sha256sum dist/* > dist/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f35-arm-audit-${{ matrix.label }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 90
