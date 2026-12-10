@@ -1,0 +1,78 @@
+name: SAYZON F35 integrated validation
+
+on:
+  push:
+    branches:
+      - sayzon-f35-sgf22-integrated
+  workflow_dispatch:
+
+jobs:
+  host-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Differential protocol harness
+        run: |
+          set -euxo pipefail
+          g++ -std=c++11 -I "$GITHUB_WORKSPACE/Multiprotocol" \
+            -DSOURCE_FILE='"SGF22_nrf24l01.ino"' \
+            tools/sayzon/test_differential.cpp -o /tmp/integrated_harness
+          /tmp/integrated_harness > /tmp/integrated.trace
+          git fetch --no-tags origin sayzon-f35-review2
+          git worktree add --detach /tmp/review2 FETCH_HEAD
+          cp tools/sayzon/test_differential.cpp /tmp/review2/tools/sayzon/test_differential.cpp
+          (cd /tmp/review2 && g++ -std=c++11 -I Multiprotocol \
+            -DSOURCE_FILE='"SGF22_nrf24l01.ino"' \
+            tools/sayzon/test_differential.cpp -o /tmp/review2_harness)
+          (cd /tmp/review2 && /tmp/review2_harness > /tmp/review2.trace)
+          diff -u /tmp/review2.trace /tmp/integrated.trace
+          test `wc -l < /tmp/integrated.trace` -eq 2232
+          g++ -std=c++11 tools/sayzon/test_identity.cpp -o /tmp/identity
+          /tmp/identity
+      - name: Upload host traces
+        uses: actions/upload-artifact@v4
+        with:
+          name: sayzon-f35-host-regression
+          path: |
+            /tmp/integrated.trace
+            /tmp/review2.trace
+
+  stm32-aetr:
+    needs: host-regression
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Arduino CLI and STM32 core
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+          arduino-cli config init --additional-urls https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/master/package_multi_4in1_board_index.json
+          arduino-cli core update-index
+          arduino-cli core install multi4in1:STM32F1
+      - name: Compile matched AETR diagnostic firmware
+        run: |
+          set -euxo pipefail
+          mkdir -p build artifact
+          cp Multiprotocol/_Config.h artifact/F35_integrated_AETR_Config.h
+          if test -f Multiprotocol/_MyConfig.h; then cp Multiprotocol/_MyConfig.h artifact/F35_integrated_AETR_MyConfig.h; fi
+          arduino-cli compile \
+            -b multi4in1:STM32F1:multistm32f103cb:debug_option=none \
+            Multiprotocol/Multiprotocol.ino --build-path build
+          find build -maxdepth 1 -type f -name '*.bin' -exec cp {} artifact/F35_integrated_AETR.bin \;
+          find build -maxdepth 1 -type f -name '*.elf' -exec cp {} artifact/F35_integrated_AETR.elf \;
+          test -s artifact/F35_integrated_AETR.bin
+          test -s artifact/F35_integrated_AETR.elf
+          OBJDUMP=$(find "$HOME/.arduino15" -type f -name arm-none-eabi-objdump | head -1)
+          NM=$(find "$HOME/.arduino15" -type f -name arm-none-eabi-nm | head -1)
+          READelf=$(find "$HOME/.arduino15" -type f -name arm-none-eabi-readelf | head -1)
+          "$OBJDUMP" -d -S artifact/F35_integrated_AETR.elf > artifact/F35_integrated_AETR.disasm.txt
+          "$NM" -n artifact/F35_integrated_AETR.elf > artifact/F35_integrated_AETR.symbols.txt
+          "$READelf" -S -W artifact/F35_integrated_AETR.elf > artifact/F35_integrated_AETR.sections.txt
+          "$READelf" -s -W artifact/F35_integrated_AETR.elf | grep -E 'SGF22_(callback|send_packet)|F35_|TelemetryUpdate' > artifact/F35_integrated_AETR.callback_symbols.txt || true
+          "$READelf" -h artifact/F35_integrated_AETR.elf > artifact/F35_integrated_AETR.build_info.txt
+          sha256sum artifact/* > artifact/SHA256SUMS
+      - name: Upload STM32 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sayzon-f35-integrated-aetr
+          path: artifact/
