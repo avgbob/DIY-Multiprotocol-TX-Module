@@ -88,12 +88,9 @@ jobs:
               f35_diag_last_callback = f35_diag_now;
               // End_Bind shortens bind_counter""", 1)
           if os.environ["DIAG"] == "no-report":
-              s=s.replace("""        v_lipo1 = packet_in[0];
-        debugln("F35 telem %02X", v_lipo1);
-        telemetry_link = 1;
-        telemetry_lost = 0;""", """        // D6 keeps RF RX and decoder execution active but suppresses
-        // module-to-radio reporting. Battery telemetry is excluded.
-        (void)packet_in[0];""", 1)
+              needle = "        v_lipo1 = packet_in[0];\\n        debugln(\"F35 telem %02X\", v_lipo1);\\n        telemetry_link = 1;\\n        telemetry_lost = 0;"
+              replacement = "        // D6 keeps RF RX and decoder execution active but suppresses\\n        // module-to-radio reporting. Battery telemetry is excluded.\\n        (void)packet_in[0];"
+              s=s.replace(needle, replacement, 1)
           p.write_text(s)
           PY
           printf '#define MULTI_AIR\n#undef ENABLE_PPM\n#undef CFLIE_NRF24L01_INO\n#undef MJXQ_CCNRF_INO\n' > Multiprotocol/_MyConfig.h
