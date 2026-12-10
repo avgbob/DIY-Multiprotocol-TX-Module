@@ -55,6 +55,7 @@ jobs:
           set -euxo pipefail
           mkdir -p build artifact
           BOARD="multi4in1:STM32F1:multistm32f103cb:debug_option=none"
+          export PATH="$GITHUB_WORKSPACE/buildroot/bin:$PATH"
           source buildroot/bin/buildFunctions
           getAllProtocols
           opt_disable $ALL_PROTOCOLS
