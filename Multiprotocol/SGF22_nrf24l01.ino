@@ -101,9 +101,7 @@ static F35_State F35_state;
 // Framework packet_count is the slot in the 15-cycle, eight-slot flight schedule.
 static bool F35_seq_high;        // stock session flag initially 0x80
 static uint16_t F35_elapsed;
-static uint8_t F35_telem_status; // raw; NOT known battery voltage
 
-static uint8_t F35_flight_addr[5];
 
 static uint8_t __attribute__((unused)) F35_convert_channel(uint8_t ch)
 {
@@ -129,7 +127,7 @@ static void __attribute__((unused)) F35_build_bind_packet(uint8_t type)
         packet[3] = 0x00;
         packet[4] = 0x00;
     }
-    memcpy(packet + 5, F35_flight_addr + 1, 3);
+    memcpy(packet + 5, rx_tx_addr + 1, 3);
 }
 
 static void __attribute__((unused)) F35_send_bind(uint8_t type)
@@ -180,13 +178,12 @@ static void __attribute__((unused)) F35_send_control()
 static void __attribute__((unused)) F35_start_flight()
 {
     BIND_DONE;
-    XN297_SetTXAddr(F35_flight_addr, 5);
-    XN297_SetRXAddr(F35_flight_addr, 1); // v7 flight receive width
+    XN297_SetTXAddr(rx_tx_addr, 5);
+    XN297_SetRXAddr(rx_tx_addr, 1); // v7 flight receive width
     packet_count = 0;
     F35_seq_high = true;
     F35_state = F35_FLIGHT_SEND;
     F35_elapsed = 0;
-    F35_telem_status = 0;
     #ifdef SGF22_HUB_TELEMETRY
         RX_RSSI = 100; // v7 dummy link value
         telemetry_lost = 1;
@@ -200,15 +197,14 @@ static void __attribute__((unused)) F35_process_status()
     uint8_t len = XN297_ReadEnhancedPayload(packet_in, 1);
     if(len != 1)
         return;
-    F35_telem_status = packet_in[0]; // D0/E0/F0 in archived captures
     #ifdef SGF22_HUB_TELEMETRY
         // Preserve v7 behavior for regression equivalence. This raw byte is
         // NOT calibrated pack voltage and MUST NOT be presented as such.
-        v_lipo1 = F35_telem_status;
+        v_lipo1 = packet_in[0];
+        debugln("F35 telem %02X", v_lipo1);
         telemetry_link = 1;
         telemetry_lost = 0;
     #endif
-    debugln("F35 telem %02X", F35_telem_status);
 }
 
 static void __attribute__((unused)) SGF22_send_packet()
@@ -364,19 +360,15 @@ static void __attribute__((unused)) SGF22_RF_init()
 // Framework model ID low word, in the same byte order as SGF22.
 static void F35_initialize_identity()
 {
-    F35_flight_addr[0] = 0x55;
-    F35_flight_addr[1] = rx_tx_addr[2];
-    F35_flight_addr[2] = 0;
-    F35_flight_addr[3] = rx_tx_addr[3];
-    uint8_t crc = 0;
+    rx_tx_addr[0] = 0x55;
+    rx_tx_addr[1] = rx_tx_addr[2];
+    rx_tx_addr[2] = 0;
+    crc8 = 0;
+    crc8_polynomial = 0x07;
     for(uint8_t i = 0; i < 4; ++i)
-    {
-        crc ^= F35_flight_addr[i];
-        for(uint8_t bit = 0; bit < 8; ++bit)
-            crc = (crc << 1) ^ ((crc & 0x80) ? 0x07 : 0);
-    }
-    F35_flight_addr[4] = crc;
-    SGF22_set_hops(F35_flight_addr[1], F35_flight_addr[3]);
+        crc8_update(rx_tx_addr[i]);
+    rx_tx_addr[4] = crc8;
+    SGF22_set_hops(rx_tx_addr[1], rx_tx_addr[3]);
 }
 
 static void __attribute__((unused)) F35_init()
@@ -387,7 +379,6 @@ static void __attribute__((unused)) F35_init()
     packet_count = 0;
     F35_seq_high = true;
     F35_elapsed = 0;
-    F35_telem_status = 0;
     BIND_IN_PROGRESS;
     bind_counter = 0xFFFF;
     XN297_SetRXAddr((uint8_t*)"\xC7\x95\x3C\xBB\xA5", 0);

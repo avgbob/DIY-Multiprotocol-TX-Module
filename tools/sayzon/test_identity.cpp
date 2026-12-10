@@ -37,6 +37,12 @@ void XN297_Hopping(int){}
 void XN297_ReSendPayload(){}
 void XN297_WritePayload(uint8_t*,uint8_t){}
 void XN297_Configure(bool,bool,bool){}
+uint8_t crc8, crc8_polynomial;
+static inline void crc8_update(uint8_t byte){
+    crc8 ^= byte;
+    for(int i=0;i<8;++i)
+        crc8 = (crc8 & 0x80) ? (crc8 << 1) ^ crc8_polynomial : crc8 << 1;
+}
 #include "../../Multiprotocol/SGF22_nrf24l01.ino"
 
 int main(){
@@ -142,6 +148,16 @@ int main(){
     // Exhaustively compare simplified wrapped sum to upstream packed/carry rule.
     const uint8_t all_rows[5][4]={{12,42,27,57},{15,45,30,61},{18,49,33,65},{21,52,36,68},{24,55,39,71}};
     for(unsigned a=0;a<256;++a) for(unsigned z=0;z<256;++z){
+        rx_tx_addr[2]=a;
+        rx_tx_addr[3]=z;
+        F35_initialize_identity();
+        uint8_t previous[]={0x55,uint8_t(a),0,uint8_t(z),0};
+        for(int i=0;i<4;++i){
+            previous[4]^=previous[i];
+            for(int bit=0;bit<8;++bit)
+                previous[4]=(previous[4]<<1)^((previous[4]&0x80)?7:0);
+        }
+        assert(!memcmp(rx_tx_addr,previous,5));
         unsigned packed=(a<<8)|z;
         if(a>255-z) --packed;
         SGF22_set_hops(a,z);
