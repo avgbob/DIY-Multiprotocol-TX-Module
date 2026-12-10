@@ -88,6 +88,12 @@ jobs:
           SIZE=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-size | head -1)
           "$SIZE" artifact/F35_integrated_AETR.elf artifact/F35_review2_matched.elf > artifact/F35_size_comparison.txt
           echo "Stack usage is not emitted by the stock Arduino build flags; callback symbol/section data are exported for direct comparison." >> artifact/F35_size_comparison.txt
+          "$OBJDUMP" -d -S artifact/F35_review2_matched.elf > artifact/F35_review2_matched.disasm.txt
+          "$NM" -S --size-sort artifact/F35_integrated_AETR.elf | grep -E 'SGF22_callback|SGF22_send_packet|SGF22_f35' > artifact/F35_integrated_AETR.callback_sizes.txt || true
+          "$NM" -S --size-sort artifact/F35_review2_matched.elf | grep -E 'SGF22_callback|SGF22_send_packet|F35_' > artifact/F35_review2_matched.callback_sizes.txt || true
+          cat artifact/F35_size_comparison.txt
+          cat artifact/F35_integrated_AETR.callback_sizes.txt
+          cat artifact/F35_review2_matched.callback_sizes.txt
           sha256sum artifact/* > artifact/SHA256SUMS
       - name: Upload STM32 artifact
         uses: actions/upload-artifact@v4
