@@ -1,4 +1,4 @@
-name: Upstream 1.3.4.77 telemetry diagnostic
+name: F35 Review 2 flash headroom diagnostic
 on:
   push:
     branches: [sayzon-f35-optimized-aetr-build]
@@ -13,8 +13,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - label: upstream-1.3.4.77-diagnostic
-            ref: 1056d13dadc679ee78ec46277ea32851b49d64fb
+          - label: review2-headroom-diagnostic
+            ref: 3538f18c9a0719b84e1b636ce8c249c7f86520ca
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,7 +42,7 @@ jobs:
           assert n == 1
           assert re.search(r"(?m)^#define CHECK_FOR_BOOTLOADER\b",s)
           p.write_text(s)
-          Path("Multiprotocol/_MyConfig.h").write_text("#define MULTI_AIR\n#undef ENABLE_PPM\n")
+          Path("Multiprotocol/_MyConfig.h").write_text("#define MULTI_AIR\n#undef ENABLE_PPM\n#undef CFLIE_NRF24L01_INO\n#undef MJXQ_NRF24L01_INO\n")
           PY
       - name: Build and record provenance
         shell: bash
@@ -51,13 +51,13 @@ jobs:
           mkdir -p dist
           arduino-cli compile --fqbn multi4in1:STM32F1:multistm32f103cb:debug_option=none --build-path /tmp/f35obj --output-dir /tmp/f35export Multiprotocol
           test -s /tmp/f35export/Multiprotocol.ino.bin
-          cp /tmp/f35export/Multiprotocol.ino.bin dist/UPSTREAM_1.3.4.77_AETR.bin
+          cp /tmp/f35export/Multiprotocol.ino.bin dist/F35_REVIEW2_HEADROOM_AETR.bin
           cp Multiprotocol/_Config.h Multiprotocol/_MyConfig.h dist/
           git rev-parse HEAD > dist/SOURCE_COMMIT.txt
           arduino-cli version > dist/BUILD_INFO.txt
           arduino-cli core list >> dist/BUILD_INFO.txt
           echo 'Target: multi4in1:STM32F1:multistm32f103cb:debug_option=none; AIR; serial; AETR; experimental; not hardware validated' >> dist/BUILD_INFO.txt
-          (cd dist && sha256sum UPSTREAM_1.3.4.77_AETR.bin > SHA256SUMS)
+          (cd dist && sha256sum F35_REVIEW2_HEADROOM_AETR.bin > SHA256SUMS)
           cat dist/SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
