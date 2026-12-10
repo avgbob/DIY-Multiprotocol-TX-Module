@@ -56,7 +56,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p dist
+          mkdir -p dist /tmp/f35obj
           printf '%s\n' '-Wl,-Map=/tmp/f35obj/F35.map' > /tmp/f35obj/map.rsp
           arduino-cli compile --fqbn multi4in1:STM32F1:multistm32f103cb:debug_option=none --build-path /tmp/f35obj --output-dir /tmp/f35export --build-properties compiler.c.elf.extra_flags=@/tmp/f35obj/map.rsp Multiprotocol
           cp /tmp/f35export/Multiprotocol.ino.bin dist/F35_${{ matrix.label }}.bin
