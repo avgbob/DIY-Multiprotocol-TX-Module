@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-baseline = "fc2e2c9db11d9bf6c745455d4f355633fcf9a7af"
+baseline = "18754c60ec7cc3ca27027514ec94570740cd8810"
 path = "Multiprotocol/SGF22_nrf24l01.ino"
 mock = Path("tools/sayzon/test_identity.cpp").read_text().split('#include "../../Multiprotocol/')[0]
 # Log before the existing mock mutates its state. A single driver runs per process.
@@ -11,7 +11,17 @@ calls = {
     "XN297_RFChannel": 'printf("channel %u\\n",c);',
     "XN297_SetTXAddr": 'dump("txaddr",p,n);',
     "XN297_SetRXAddr": 'printf("width %u\\n",n);dump("rxaddr",p,5);',
-    "XN297_WriteEnhancedPayload": 'dump("enhanced",p,n);',
+    "XN297_WriteEnhancedPayload": """uint8_t logged[32];
+        memcpy(logged,p,n);
+        if(sub_protocol==SGF22_F35 && n==9){
+            const int axes[]={THROTTLE,RUDDER,ELEVATOR,AILERON};
+            for(int i=0;i<4;++i){
+                uint8_t raw=convert_channel_8b(axes[i]);
+                assert(p[1+i]==(OLD_ENDPOINT && !raw ? 1 : raw));
+                logged[1+i]=raw;
+            }
+        }
+        dump("enhanced",logged,n);""",
     "XN297_IsPacketSent": 'printf("sent? %u\\n",tx_complete);',
     "XN297_IsRX": 'printf("rx? %u\\n",ack);',
     "XN297_ReadEnhancedPayload": 'puts("read");',
@@ -52,7 +62,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for ref in (baseline, "HEAD"):
         (root / "driver.ino").write_bytes(subprocess.check_output(["git","show",f"{ref}:{path}"]))
         (root / "test.cpp").write_text(mock + main)
-        subprocess.run(["g++","-std=c++11","-Wall","-Wextra","-Werror","-IMultiprotocol",root/"test.cpp","-o",root/"test"],check=True)
+        subprocess.run(["g++",f"-DOLD_ENDPOINT={int(ref==baseline)}","-std=c++11","-Wall","-Wextra","-Werror","-IMultiprotocol",root/"test.cpp","-o",root/"test"],check=True)
         with (root/ref).open("wb") as trace:
             subprocess.run([root/"test"],stdout=trace,check=True)
     subprocess.run(["cmp",root/baseline,root/"HEAD"],check=True)

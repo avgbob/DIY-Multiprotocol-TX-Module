@@ -103,12 +103,6 @@ static bool F35_seq_high;        // stock session flag initially 0x80
 static uint16_t F35_elapsed;
 
 
-static uint8_t __attribute__((unused)) F35_convert_channel(uint8_t ch)
-{
-    uint8_t value = convert_channel_8b(ch);
-    return value ? value : 0x01; // v7 floor on all four axes
-}
-
 static void __attribute__((unused)) F35_build_bind_packet(uint8_t type)
 {
     if(type == 0xA0)
@@ -145,10 +139,10 @@ static void __attribute__((unused)) F35_build_control_packet()
         F35_seq_high = false; // never raises again during this session
 
     packet[0] = ((packet_count >> 1) & 0x3C) | (packet_count & 1) | (F35_seq_high ? 0x80 : 0);
-    packet[1] = F35_convert_channel(THROTTLE);
-    packet[2] = F35_convert_channel(RUDDER);
-    packet[3] = F35_convert_channel(ELEVATOR);
-    packet[4] = F35_convert_channel(AILERON);
+    packet[1] = convert_channel_8b(THROTTLE);
+    packet[2] = convert_channel_8b(RUDDER);
+    packet[3] = convert_channel_8b(ELEVATOR);
+    packet[4] = convert_channel_8b(AILERON);
 
     // Stock three-position X-PILOT selection, exactly as v7.
     if(Channel_data[CH5] > CHANNEL_MAX_COMMAND)

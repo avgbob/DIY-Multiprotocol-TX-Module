@@ -78,10 +78,17 @@ int main(){
             Channel_data[AILERON]=255;
             assert(SGF22_callback()==125 && channel==row[(n/2)%4] && sent_len==9);
             const uint8_t expected[]={uint8_t((n<10?128:0)+4*((n/8)%15)+n%2),
-                1,1,1,255,uint8_t(0x10+4*(n%3)),uint8_t(CH6_SW?32:0),16,66};
+                0,0,0,255,uint8_t(0x10+4*(n%3)),uint8_t(CH6_SW?32:0),16,66};
             assert(!memcmp(sent,expected,9));
             assert(SGF22_callback()==700 && SGF22_callback()==3145);
         }
+    }
+    for(unsigned value=0;value<=255;++value){
+        for(unsigned ch=0;ch<4;++ch)
+            Channel_data[ch]=uint8_t(value+67*ch);
+        F35_build_control_packet();
+        assert(packet[1]==Channel_data[THROTTLE] && packet[2]==Channel_data[RUDDER]);
+        assert(packet[3]==Channel_data[ELEVATOR] && packet[4]==Channel_data[AILERON]);
     }
     // Manual termination during each acquisition phase and confirmation.
     for(int phase_index=0;phase_index<4;++phase_index){
