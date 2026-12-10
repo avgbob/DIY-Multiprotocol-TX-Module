@@ -30,7 +30,7 @@ Counts independently recounted from the original text files, decoding BOM where 
 | F35_Continued_Discharge.txt | 10769 | 10724 | 7 | 3 | A0:3 B0:1 90:3 |
 | F35_CHARGED_BATTERY.txt | 24965 | 24767 | 7 | 3 | same seven; no new telemetry |
 | F35_4BAR_20261210_160909.txt | 5640 | 5509 | 3 | 1 | F0:3 |
-| F35_4BAR_20261210_160909(1).txt | 9154 | 8420 | 286 | 224 | F0:286 |
+| F35_4BAR_20261210_160909(1).txt | 9154 | 8430 | 286 | 224 | F0:286 |
 
 The first four captures are cumulative; do not sum them. Byte-prefix comparisons confirm (2) is an exact prefix of (3), Continued_Discharge is an exact prefix of CHARGED_BATTERY, and the initial 4BAR file is an exact prefix of its (1) extension. Names do not necessarily delimit battery changes. The P(9) count for the final 4BAR capture includes all matching channels, including incidental channels outside the known hop row; these are not evidence of additional hops.
 
