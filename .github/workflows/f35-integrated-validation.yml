@@ -22,7 +22,8 @@ jobs:
       - name: Run Review 2 versus integrated RF-operation differential harness
         run: |
           c++ -std=c++11 -IMultiprotocol -DSOURCE_FILE='"../../Multiprotocol/SGF22_nrf24l01.ino"' tools/sayzon/test_differential.cpp -o /tmp/integrated_trace
-          c++ -std=c++11 -IMultiprotocol -DSOURCE_FILE='"../../Multiprotocol/review2_SGF22_nrf24l01.ino"' tools/sayzon/test_differential.cpp -o /tmp/review2_trace
+          sed 's/#include SOURCE_FILE/#include "..\/..\/Multiprotocol\/review2_SGF22_nrf24l01.ino"/' tools/sayzon/test_differential.cpp > tools/sayzon/_review2_harness.cpp
+          c++ -std=c++11 -IMultiprotocol tools/sayzon/_review2_harness.cpp -o /tmp/review2_trace
           /tmp/integrated_trace > /tmp/integrated.trace
           /tmp/review2_trace > /tmp/review2.trace
           diff -u /tmp/review2.trace /tmp/integrated.trace
