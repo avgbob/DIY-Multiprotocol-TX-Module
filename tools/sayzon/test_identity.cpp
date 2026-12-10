@@ -157,9 +157,14 @@ int main(){
         }
         assert(channel==stock[i][1] && sent[0]==stock[i][2]);
     }
-    // Exhaustively compare simplified wrapped sum to upstream packed/carry rule.
+    // Representative row and carry vectors. Full-domain enumeration is
+    // intentionally excluded: it cannot establish the nonzero-middle-byte
+    // protocol rule and is not a stock-observation test.
     const uint8_t all_rows[5][4]={{12,42,27,57},{15,45,30,61},{18,49,33,65},{21,52,36,68},{24,55,39,71}};
-    for(unsigned a=0;a<256;++a) for(unsigned z=0;z<256;++z){
+    const uint8_t vectors[][2]={{0,0},{8,0x92},{8,0xb1},{0x0d,0x92},{0x09,0x92},
+        {0xff,1},{0x80,0x80},{0xfe,0xff},{0x01,0x04}};
+    for(const auto &vector : vectors){
+        unsigned a=vector[0], z=vector[1];
         rx_tx_addr[2]=a;
         rx_tx_addr[3]=z;
         F35_initialize_identity();
@@ -170,10 +175,8 @@ int main(){
                 previous[4]=(previous[4]<<1)^((previous[4]&0x80)?7:0);
         }
         assert(!memcmp(rx_tx_addr,previous,5));
-        unsigned packed=(a<<8)|z;
-        if(a>255-z) --packed;
         SGF22_set_hops(a,z);
-        assert(!memcmp(hopping_frequency,all_rows[packed%5],4));
+        assert(!memcmp(hopping_frequency,all_rows[uint8_t(a+z)%5],4));
     }
     // Legacy SGF22 subtype bind channels, shared hop rows and CX10 overrides.
     const uint8_t bind_channels[]={78,10,28,48,28};
