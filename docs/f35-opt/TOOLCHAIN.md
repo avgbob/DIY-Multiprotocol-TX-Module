@@ -1,0 +1,11 @@
+# Reproduce the measurements
+
+The local installation used Arduino CLI 0.32.2 (2661f5d9), Multi4in1 STM32F1 1.3.1, xPack ARM GCC 8.3.1-1.4 (20190703). Install via the board index and commands in [.github/workflows/f35-flash-analysis.yml](../../.github/workflows/f35-flash-analysis.yml). The local CLI downloader could not resolve its hosts directly. Downloading the official CLI, board archive and compiler with curl and extracting them into the normal board-package directories recovered the pinned environment. AVR release checks used Arduino AVR 1.8.8 and Multi4in1 AVR 1.1.1.
+
+Run `tools/f35-opt/build.sh standard AETR /tmp/result` from the revision to measure. For an earlier checkout invoke the same script by absolute path while in that checkout. Targets are standard, five, t18 and tlite. Orders are AETR, TAER and RETA. Each run exports HEAD into a temporary directory, runs the upstream AIR setup from its release script, and records the resulting _Config.h and FQBN. The comparison uses the package's unmodified -Os, function/data section and linker garbage collection settings. No -flto appears in the compile/link commands. Arduino compiles the sketch as one translation unit so interprocedural folding, inlining and constant propagation still occur. The standard link recipe already emits the map.
+
+The per-build directory includes source revision, versions, verbose commands, input configuration, return code, intermediate objects, ELF, map, binary if generated, sections, symbols, demangled symbols, disassembly and ELF metadata. An oversize return code can coexist with a valid linked ELF and binary. Use the status before judging fit.
+
+Initial local worktrees shared one Git object database. Neither reported flash-opt nor cross-protocol-research branch appeared in its refs or in the fork's advertised heads. The reported 86d08e5 object was unavailable. The remote flash-opt-ci branch began at fc2e2c9. Existing worktrees were preserved.
+
+Historical runs: [upstream release](https://github.com/avgbob/DIY-Multiprotocol-TX-Module/actions/runs/48404174306), [clean release](https://github.com/avgbob/DIY-Multiprotocol-TX-Module/actions/runs/48404734978), [isolated validation artifacts](https://github.com/avgbob/DIY-Multiprotocol-TX-Module/actions/runs/48404794139). Results in this directory come from local builds.
