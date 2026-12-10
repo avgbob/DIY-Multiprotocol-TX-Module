@@ -79,9 +79,20 @@ Compiler report:
 
 These are Candidate-A reconstruction measurements, not evidence of hardware compatibility.
 
+## Matched size comparison
+
+Both builds use the same STM32 AETR configuration, Arduino CLI 0.32.2 and STM32 core 1.3.1.
+
+| Build | Flash | RAM |
+|---|---:|---:|
+| Clean upstream SGF22 | 116,616 bytes | 4,648 bytes |
+| Reconstructed F35 | 117,660 bytes | 4,664 bytes |
+| F35 increment | +1,044 bytes | +16 bytes |
+
+The reconstruction therefore adds 1,044 bytes of program storage and 16 bytes of global RAM to the clean SGF22 control under this configuration. This is a measured delta, not an estimate.
+
 ## Remaining work
 
-- Compare compiled size against a clean upstream build using identical configuration.
 - Produce an independent source-diff reduction report against the old standalone F35 implementation.
 - Keep RX bounds fixes, battery telemetry and scheduler experiments separate.
 - Hardware validation remains required before treating this reconstruction as a replacement.
