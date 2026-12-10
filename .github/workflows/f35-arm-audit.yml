@@ -44,13 +44,13 @@ jobs:
           import re
           p=Path("Multiprotocol/_Config.h")
           s=p.read_text()
-          s,n=re.subn(r"(?m)^#define (AETR|RETA|TAER|ETAR)\\s*$","#define AETR",s)
+          s,n=re.subn(r"(?m)^#define (AETR|RETA|TAER|ETAR)\s*$","#define AETR",s)
           assert n==1
-          s,n=re.subn(r"(?m)^\\s*(?://\\s*)?#define USE_MY_CONFIG\\b[^\\n]*","#define USE_MY_CONFIG",s)
+          s,n=re.subn(r"(?m)^\s*(?://\s*)?#define USE_MY_CONFIG\\b[^\n]*","#define USE_MY_CONFIG",s)
           assert n==1
           assert re.search(r"(?m)^#define CHECK_FOR_BOOTLOADER\\b",s)
           p.write_text(s)
-          Path("Multiprotocol/_MyConfig.h").write_text("#define MULTI_AIR\\n#undef ENABLE_PPM\\n#undef CFLIE_NRF24L01_INO\\n#undef MJXQ_CCNRF_INO\\n")
+          Path("Multiprotocol/_MyConfig.h").write_text("#define MULTI_AIR\n#undef ENABLE_PPM\n#undef CFLIE_NRF24L01_INO\n#undef MJXQ_CCNRF_INO\n")
           PY
       - name: Compile and export exact ARM artifacts
         shell: bash
