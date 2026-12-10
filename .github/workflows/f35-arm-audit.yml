@@ -46,9 +46,9 @@ jobs:
           s=p.read_text()
           s,n=re.subn(r"(?m)^#define (AETR|RETA|TAER|ETAR)\s*$","#define AETR",s)
           assert n==1
-          s,n=re.subn(r"(?m)^\s*(?://\s*)?#define USE_MY_CONFIG\\b[^\n]*","#define USE_MY_CONFIG",s)
+          s,n=re.subn(r"(?m)^\s*(?://\s*)?#define USE_MY_CONFIG\b[^\n]*","#define USE_MY_CONFIG",s)
           assert n==1
-          assert re.search(r"(?m)^#define CHECK_FOR_BOOTLOADER\\b",s)
+          assert re.search(r"(?m)^#define CHECK_FOR_BOOTLOADER\b",s)
           p.write_text(s)
           Path("Multiprotocol/_MyConfig.h").write_text("#define MULTI_AIR\n#undef ENABLE_PPM\n#undef CFLIE_NRF24L01_INO\n#undef MJXQ_CCNRF_INO\n")
           PY
@@ -59,7 +59,7 @@ jobs:
           mkdir -p dist
           arduino-cli compile --fqbn multi4in1:STM32F1:multistm32f103cb:debug_option=none --build-path /tmp/f35obj --output-dir /tmp/f35export --build-properties compiler.c.elf.extra_flags=-Wl,-Map=/tmp/f35obj/F35.map Multiprotocol
           cp /tmp/f35export/Multiprotocol.ino.bin dist/F35_${{ matrix.label }}.bin
-          find /tmp/f35obj -maxdepth 3 -type f -name '*.elf' -exec cp {} dist/F35_${{ matrix.label }}.elf \\;
+          find /tmp/f35obj -maxdepth 3 -type f -name '*.elf' -exec cp {} dist/F35_${{ matrix.label }}.elf \;
           test -s dist/F35_${{ matrix.label }}.elf
           test -s /tmp/f35obj/F35.map && cp /tmp/f35obj/F35.map dist/F35_${{ matrix.label }}.map || true
           OBJDUMP=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-objdump | head -1)
