@@ -46,6 +46,7 @@ jobs:
         run: |
           curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh
           echo "$GITHUB_WORKSPACE/bin" >> "$GITHUB_PATH"
+          export PATH="$GITHUB_WORKSPACE/bin:$PATH"
           arduino-cli config init --additional-urls https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/master/package_multi_4in1_board_index.json
           arduino-cli core update-index
           arduino-cli core install multi4in1:STM32F1
