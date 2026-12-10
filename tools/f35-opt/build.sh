@@ -8,6 +8,7 @@ trap 'rm -rf "$src"' EXIT
 git archive HEAD | tar -x -C "$src"
 git rev-parse HEAD > "$out/source"
 cd "$src"
+chmod +x buildroot/bin/*  # Mirrors main.yml preparation.
 export PATH="$PWD/buildroot/bin:$PATH"
 board=multi4in1:STM32F1:multistm32f103cb:debug_option=none
 case "$target" in

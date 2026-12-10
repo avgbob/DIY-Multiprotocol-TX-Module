@@ -1,0 +1,49 @@
+name: F35 flash analysis
+on:
+  workflow_dispatch:
+  push:
+    branches: [sayzon-f35-flash-opt-ci]
+    paths: ['Multiprotocol/**', 'tools/f35-opt/**', '.github/workflows/f35-flash-analysis.yml']
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        rev: [1056d13dadc679ee78ec46277ea32851b49d64fb, fc2e2c9db11d9bf6c745455d4f355633fcf9a7af, optimized]
+        target: [standard, five, t18, tlite]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: '0.32.2'
+      - run: |
+          arduino-cli config init --additional-urls https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/master/package_multi_4in1_board_index.json
+          arduino-cli core update-index
+          arduino-cli core install multi4in1:STM32F1@1.3.1
+      - name: Compare all channel orders
+        env:
+          TARGET: ${{ matrix.target }}
+          REV: ${{ matrix.rev }}
+        run: |
+          cp tools/f35-opt/build.sh "$RUNNER_TEMP/measure"
+          if [[ $REV != optimized ]]; then git checkout --detach "$REV"; fi
+          if [[ -f tools/sayzon/test_identity.cpp ]]; then
+            g++ -std=c++11 -Wall -Wextra -Werror tools/sayzon/test_identity.cpp -o /tmp/f35-test
+            /tmp/f35-test
+          fi
+          rc=0
+          for order in AETR TAER RETA; do
+            "$RUNNER_TEMP/measure" "$TARGET" "$order" "$RUNNER_TEMP/evidence/$order" || rc=1
+          done
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: analysis-${{ matrix.rev }}-${{ matrix.target }}
+          path: ${{ runner.temp }}/evidence/
+          retention-days: 30

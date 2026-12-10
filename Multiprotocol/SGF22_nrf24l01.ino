@@ -298,7 +298,7 @@ static void __attribute__((unused)) SGF22_set_hops(uint8_t high, uint8_t low)
 	// 256 == 1 (mod 5), so use the wrapped eight-bit sum.
 	uint8_t val = uint8_t(high + low) % 5;
 
-	const uint8_t hop[5][4] =
+	static const uint8_t hop[5][4] =
 	{ { 0x0C, 0x2A, 0x1B, 0x39 },
 	  { 0x0F, 0x2D, 0x1E, 0x3D },
 	  { 0x12, 0x31, 0x21, 0x41 },
