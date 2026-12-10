@@ -1,4 +1,4 @@
-name: F35 Review 2 legacy XN297 diagnostic
+name: F35 Review 2 intermediate XN297 CRC diagnostic
 on:
   push:
     branches: [sayzon-f35-optimized-aetr-build]
@@ -13,16 +13,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - label: review2-legacy-xn297-diagnostic
+          - label: review2-xn297-crc-stage1-diagnostic
             ref: 3538f18c9a0719b84e1b636ce8c249c7f86520ca
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ matrix.ref }}
           fetch-depth: 0
-      - name: Restore matched legacy XN297 implementation and interfaces
+      - name: Restore matched first-stage runtime CRC XN297 files
         run: |
-          git checkout cac628697a4935f563d587900c8ae41d4c31b6e6 -- Multiprotocol/XN297_EMU.ino Multiprotocol/iface_xn297.h Multiprotocol/XN297Dump_nrf24l01.ino
+          git checkout d3293afdab85bf3e3fab82a38d9694748dd7de37 -- Multiprotocol/XN297_EMU.ino Multiprotocol/iface_xn297.h Multiprotocol/XN297Dump_nrf24l01.ino
           git diff --cached --stat
       - uses: arduino/setup-arduino-cli@v2
         with:
@@ -56,15 +56,15 @@ jobs:
           mkdir -p dist
           arduino-cli compile --fqbn multi4in1:STM32F1:multistm32f103cb:debug_option=none --build-path /tmp/f35obj --output-dir /tmp/f35export Multiprotocol
           test -s /tmp/f35export/Multiprotocol.ino.bin
-          cp /tmp/f35export/Multiprotocol.ino.bin dist/F35_REVIEW2_LEGACY_XN297_AETR.bin
+          cp /tmp/f35export/Multiprotocol.ino.bin dist/F35_REVIEW2_XN297_CRC_STAGE1_AETR.bin
           cp Multiprotocol/_Config.h Multiprotocol/_MyConfig.h dist/
           git rev-parse HEAD > dist/SOURCE_COMMIT.txt
-          git diff --cached > dist/XN297_LEGACY.patch
-          echo "XN297 source: cac628697a4935f563d587900c8ae41d4c31b6e6" > dist/XN297_SOURCE.txt
+          git diff --cached > dist/XN297_CRC_STAGE1.patch
+          echo "XN297 source: d3293afdab85bf3e3fab82a38d9694748dd7de37" > dist/XN297_SOURCE.txt
           arduino-cli version > dist/BUILD_INFO.txt
           arduino-cli core list >> dist/BUILD_INFO.txt
           echo 'Target: multi4in1:STM32F1:multistm32f103cb:debug_option=none; AIR; serial; AETR; experimental; not hardware validated' >> dist/BUILD_INFO.txt
-          (cd dist && sha256sum F35_REVIEW2_LEGACY_XN297_AETR.bin > SHA256SUMS)
+          (cd dist && sha256sum F35_REVIEW2_XN297_CRC_STAGE1_AETR.bin > SHA256SUMS)
           cat dist/SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
