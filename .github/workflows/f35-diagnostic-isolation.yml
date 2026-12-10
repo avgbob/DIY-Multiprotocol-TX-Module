@@ -1,0 +1,139 @@
+name: F35 D1-D6 responsiveness isolation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: control-current
+            variant: current
+            diag: none
+          - label: control-legacy
+            variant: legacy
+            diag: none
+          - label: D1-current-timing
+            variant: current
+            diag: timing
+          - label: D2-legacy-timing
+            variant: legacy
+            diag: timing
+          - label: D3-legacy-tx-current-rx
+            variant: legacy-tx
+            diag: none
+          - label: D4-current-tx-legacy-rx
+            variant: legacy-rx
+            diag: none
+          - label: D5-bounded-current-rx
+            variant: bounded
+            diag: none
+          - label: D6-current-rx-no-report
+            variant: current
+            diag: no-report
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3538f18c9a0719b84e1b636ce8c249c7f86520ca
+          fetch-depth: 0
+      - name: Restore diagnostic tools
+        run: git checkout sayzon-f35-diagnostic-isolation -- tools/f35_diagnostic_variants.py tools/test_f35_diagnostic_variants.py
+      - name: Run differential host regression before firmware compile
+        run: python3 tools/test_f35_diagnostic_variants.py
+      - name: Generate selected XN297 implementation
+        env:
+          VARIANT: ${{ matrix.variant }}
+          DIAG: ${{ matrix.diag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git show 3538f18c9a0719b84e1b636ce8c249c7f86520ca:Multiprotocol/XN297_EMU.ino > /tmp/current.ino
+          git show cac628697a4935f563d587900c8ae41d4c31b6e6:Multiprotocol/XN297_EMU.ino > /tmp/legacy.ino
+          python3 tools/f35_diagnostic_variants.py /tmp/current.ino /tmp/legacy.ino "${VARIANT}.ino"
+          cp "${VARIANT}.ino" Multiprotocol/XN297_EMU.ino
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          p=Path("Multiprotocol/SGF22_nrf24l01.ino")
+          s=p.read_text()
+          if os.environ["DIAG"] == "timing":
+              s=s.replace("static F35_State F35_state;", """static F35_State F35_state;
+          volatile uint32_t f35_diag_callbacks, f35_diag_max_gap, f35_diag_max_encode, f35_diag_max_input_age;
+          static uint32_t f35_diag_last_callback;""", 1)
+              s=s.replace("static void __attribute__((unused)) F35_send_control()\n{", """static void __attribute__((unused)) F35_send_control()
+          {""", 1)
+              s=s.replace("    F35_build_control_packet();", """    uint32_t f35_diag_t0 = micros();
+              F35_build_control_packet();
+              uint32_t f35_diag_age = millis() - last_signal;
+              if(f35_diag_age > f35_diag_max_input_age) f35_diag_max_input_age = f35_diag_age;""", 1)
+              s=s.replace("    XN297_WriteEnhancedPayload(packet, SGF22_F35_PAYLOAD_SIZE, 0);", """    f35_diag_t0 = micros();
+              XN297_WriteEnhancedPayload(packet, SGF22_F35_PAYLOAD_SIZE, 0);
+              uint32_t f35_diag_encode = micros() - f35_diag_t0;
+              if(f35_diag_encode > f35_diag_max_encode) f35_diag_max_encode = f35_diag_encode;
+              if((++f35_diag_callbacks & 31) == 0)
+                  debugln("F35D age=%lu enc=%lu cb=%lu gap=%lu", f35_diag_max_input_age, f35_diag_max_encode, f35_diag_callbacks, f35_diag_max_gap);""", 1)
+              s=s.replace("static uint16_t __attribute__((unused)) F35_callback()\n{", """static uint16_t __attribute__((unused)) F35_callback()
+          {""", 1)
+              s=s.replace("    // End_Bind shortens bind_counter", """    uint32_t f35_diag_now = micros();
+              if(f35_diag_last_callback) {
+                  uint32_t f35_diag_gap = f35_diag_now - f35_diag_last_callback;
+                  if(f35_diag_gap > f35_diag_max_gap) f35_diag_max_gap = f35_diag_gap;
+              }
+              f35_diag_last_callback = f35_diag_now;
+              // End_Bind shortens bind_counter""", 1)
+          if os.environ["DIAG"] == "no-report":
+              s=s.replace("""        v_lipo1 = packet_in[0];
+        debugln("F35 telem %02X", v_lipo1);
+        telemetry_link = 1;
+        telemetry_lost = 0;""", """        // D6 keeps RF RX and decoder execution active but suppresses
+        // module-to-radio reporting. Battery telemetry is excluded.
+        (void)packet_in[0];""", 1)
+          p.write_text(s)
+          PY
+          printf '#define MULTI_AIR\n#undef ENABLE_PPM\n#undef CFLIE_NRF24L01_INO\n#undef MJXQ_CCNRF_INO\n' > Multiprotocol/_MyConfig.h
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path("Multiprotocol/_Config.h"); s=p.read_text()
+          s,n=re.subn(r"(?m)^#define (AETR|RETA|TAER|ETAR)\s*$","#define AETR",s); assert n==1
+          s,n=re.subn(r"(?m)^\s*(?://\s*)?#define USE_MY_CONFIG\b[^\n]*","#define USE_MY_CONFIG",s); assert n==1
+          p.write_text(s)
+          PY
+      - name: Compile and export uniquely named artifacts
+        env:
+          LABEL: ${{ matrix.label }}
+          VARIANT: ${{ matrix.variant }}
+          DIAG: ${{ matrix.diag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist /tmp/f35obj /tmp/f35export
+          arduino-cli config init --additional-urls https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/master/package_multi_4in1_board_index.json
+          arduino-cli core update-index
+          arduino-cli core install multi4in1:STM32F1@1.3.1
+          arduino-cli compile --fqbn multi4in1:STM32F1:multistm32f103cb:debug_option=none --build-path /tmp/f35obj --output-dir /tmp/f35export Multiprotocol
+          cp /tmp/f35export/Multiprotocol.ino.bin "dist/F35_${LABEL}_AETR.bin"
+          ELF=$(find /tmp/f35obj -type f -name '*.elf' | head -1); test -s "${ELF}"
+          cp "${ELF}" "dist/F35_${LABEL}_AETR.elf"
+          TOOL=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-objdump | head -1)
+          NM=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-nm | head -1)
+          READELF=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-readelf | head -1)
+          "${TOOL}" -d -S "${ELF}" > "dist/F35_${LABEL}_AETR.disasm.txt"
+          "${NM}" -S -C --size-sort "${ELF}" > "dist/F35_${LABEL}_AETR.symbols.txt"
+          "${READELF}" -S -s "${ELF}" > "dist/F35_${LABEL}_AETR.sections.txt"
+          cp Multiprotocol/_Config.h Multiprotocol/_MyConfig.h dist/
+          git rev-parse 3538f18c9a0719b84e1b636ce8c249c7f86520ca > "dist/F35_${LABEL}_SOURCE_COMMIT.txt"
+          printf 'XN297 base: 3538f18c9a0719b84e1b636ce8c249c7f86520ca\nXN297 legacy: cac628697a4935f563d587900c8ae41d4c31b6e6\nVariant: %s\nDiagnostic: %s\nTarget: multi4in1:STM32F1:multistm32f103cb:debug_option=none; AIR; serial; AETR\n' "${VARIANT}" "${DIAG}" > "dist/F35_${LABEL}_PROVENANCE.txt"
+          arduino-cli version > dist/BUILD_INFO.txt
+          arduino-cli core list >> dist/BUILD_INFO.txt
+          (cd dist && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f35-diagnostic-${{ matrix.label }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 90
