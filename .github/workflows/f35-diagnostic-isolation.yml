@@ -1,5 +1,7 @@
 name: F35 D1-D6 responsiveness isolation
 on:
+  push:
+    branches: [sayzon-f35-diagnostic-isolation]
   workflow_dispatch:
 permissions:
   contents: read
