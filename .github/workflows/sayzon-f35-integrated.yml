@@ -54,6 +54,11 @@ jobs:
         run: |
           set -euxo pipefail
           mkdir -p build artifact
+          BOARD="multi4in1:STM32F1:multistm32f103cb:debug_option=none"
+          source buildroot/bin/buildFunctions
+          getAllProtocols
+          opt_disable $ALL_PROTOCOLS
+          opt_enable SGF22_NRF24L01_INO
           cp Multiprotocol/_Config.h artifact/F35_integrated_AETR_Config.h
           if test -f Multiprotocol/_MyConfig.h; then cp Multiprotocol/_MyConfig.h artifact/F35_integrated_AETR_MyConfig.h; fi
           arduino-cli compile \
