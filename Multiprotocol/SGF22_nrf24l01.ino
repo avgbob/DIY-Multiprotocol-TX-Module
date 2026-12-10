@@ -369,11 +369,12 @@ static void __attribute__((unused)) F35_init()
 {
     F35_initialize_identity();
     SGF22_RF_init();  // keep upstream SGF22 PHY + subtype bind channel
+    if(!IS_BIND_IN_PROGRESS)
+    {
+        F35_start_flight();
+        return;
+    }
     F35_state = F35_ACQUIRE_SEND_A0;
-    packet_count = 0;
-    F35_seq_high = true;
-    F35_elapsed = 0;
-    BIND_IN_PROGRESS;
     bind_counter = 0xFFFF;
     XN297_SetRXAddr((uint8_t*)"\xC7\x95\x3C\xBB\xA5", 0);
 }

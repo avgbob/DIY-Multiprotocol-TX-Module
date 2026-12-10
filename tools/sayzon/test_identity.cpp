@@ -56,6 +56,7 @@ int main(){
         const uint8_t *row=rows[slot==1 || slot==3 || slot==4];
         rx_tx_addr[2]=addr[1];
         rx_tx_addr[3]=addr[3];
+        binding=true;
         SGF22_init();
         assert(binding && channel==28 && !memcmp(tx_addr,bind,5));
         assert(rx_width==0 && !memcmp(rx_addr,bind,5));
@@ -92,6 +93,7 @@ int main(){
     }
     // Manual termination during each acquisition phase and confirmation.
     for(int phase_index=0;phase_index<4;++phase_index){
+        binding=true;
         SGF22_init();
         ack=true;
         for(int step=0;step<phase_index;++step) SGF22_callback();
@@ -100,6 +102,7 @@ int main(){
         assert(SGF22_callback()==15910 && bind_counter==0 && !binding);
         assert(SGF22_callback()==125 && sent_len==9);
     }
+    binding=true;
     SGF22_init();
     tx_complete=false;
     assert(SGF22_callback()==125);
@@ -115,8 +118,10 @@ int main(){
     // Align one stock observation, then advance solely from recorded time gaps.
     rx_tx_addr[2]=8;
     rx_tx_addr[3]=0xb1;
+    binding=false;
     SGF22_init();
-    F35_start_flight();
+    assert(!binding && rx_width==1 && !memcmp(tx_addr,addresses[1],5));
+    assert(!memcmp(rx_addr,addresses[1],5));
     CH6_SW=false;
     tx_complete=true;
     // First 20 stock observations from December 9 capture, research commit cac628697a4935f563d587900c8ae41d4c31b6e6.

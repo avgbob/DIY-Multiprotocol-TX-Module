@@ -44,6 +44,7 @@ int main(){
         for(int scenario=0;scenario<3;++scenario){
             sub_protocol=subtype;
             rx_tx_addr[2]=0x6e; rx_tx_addr[3]=0x92;
+            binding=true; // explicit framework bind request for both versions
             SGF22_init();
             for(unsigned i=0;i<4096;++i){
                 ack=i%7!=0; tx_complete=i%61>=25;
