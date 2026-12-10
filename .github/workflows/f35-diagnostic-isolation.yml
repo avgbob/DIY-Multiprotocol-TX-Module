@@ -43,7 +43,9 @@ jobs:
           ref: 3538f18c9a0719b84e1b636ce8c249c7f86520ca
           fetch-depth: 0
       - name: Restore diagnostic tools
-        run: git checkout sayzon-f35-diagnostic-isolation -- tools/f35_diagnostic_variants.py tools/test_f35_diagnostic_variants.py
+        run: |
+          git fetch origin sayzon-f35-diagnostic-isolation
+          git checkout FETCH_HEAD -- tools/f35_diagnostic_variants.py tools/test_f35_diagnostic_variants.py
       - name: Run differential host regression before firmware compile
         run: python3 tools/test_f35_diagnostic_variants.py
       - name: Generate selected XN297 implementation
