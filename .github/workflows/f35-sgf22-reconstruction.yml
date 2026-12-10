@@ -1,0 +1,62 @@
+name: F35 minimal SGF22 Reconstructed SGF22
+on:
+  push:
+    branches: [sayzon-f35-sgf22-reconstruction]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconstruction:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Host identity and packet regression
+        run: |
+          c++ -std=c++11 tools/sayzon/test_identity.cpp -o /tmp/f35_candidate_a_test
+          /tmp/f35_candidate_a_test
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "0.32.2"
+      - name: Compile STM32 AETR Reconstructed SGF22
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '#define MULTI_AIR\n#undef ENABLE_PPM\n#undef CFLIE_NRF24L01_INO\n#undef MJXQ_CCNRF_INO\n' > Multiprotocol/_MyConfig.h
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path("Multiprotocol/_Config.h")
+          s=p.read_text()
+          s,n=re.subn(r"(?m)^#define (AETR|RETA|TAER|ETAR)\s*$","#define AETR",s)
+          if n != 1: raise SystemExit(f"channel-order replacement count={n}")
+          s,n=re.subn(r"(?m)^\s*(?://\s*)?#define USE_MY_CONFIG\b[^\n]*","#define USE_MY_CONFIG",s)
+          if n != 1: raise SystemExit(f"USE_MY_CONFIG replacement count={n}")
+          p.write_text(s)
+          PY
+          arduino-cli config init --additional-urls https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/master/package_multi_4in1_board_index.json
+          arduino-cli core update-index
+          arduino-cli core install multi4in1:STM32F1@1.3.1
+          mkdir -p dist /tmp/f35candidateobj /tmp/f35candidateexport
+          arduino-cli compile --fqbn multi4in1:STM32F1:multistm32f103cb:debug_option=none --build-path /tmp/f35candidateobj --output-dir /tmp/f35candidateexport Multiprotocol
+          cp /tmp/f35candidateexport/Multiprotocol.ino.bin dist/F35_Reconstructed_AETR.bin
+          ELF=$(find /tmp/f35candidateobj -type f -name '*.elf' | head -1)
+          test -s "$ELF"
+          cp "$ELF" dist/F35_Reconstructed_AETR.elf
+          TOOL=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-objdump | head -1)
+          NM=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-nm | head -1)
+          READELF=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-readelf | head -1)
+          "$TOOL" -d -S "$ELF" > dist/F35_Reconstructed_AETR.disasm.txt
+          "$NM" -S -C --size-sort "$ELF" > dist/F35_Reconstructed_AETR.symbols.txt
+          "$READELF" -S -s "$ELF" > dist/F35_Reconstructed_AETR.sections.txt
+          cp Multiprotocol/_Config.h Multiprotocol/_MyConfig.h dist/
+          printf 'Pinned SGF22 reference: 1056d13dadc679ee78ec46277ea32851b49d64fb\nReconstructed SGF22 source: 55cdab97564e20fdadd972c4e1b366bcca24256a\nTarget: STM32 4-in-1; AIR; AETR; multi4in1:STM32F1:multistm32f103cb:debug_option=none\n' > dist/F35_Reconstructed_PROVENANCE.txt
+          arduino-cli version > dist/BUILD_INFO.txt
+          arduino-cli core list >> dist/BUILD_INFO.txt
+          (cd dist && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f35-minimal-sgf22-reconstruction
+          path: dist/
+          if-no-files-found: error
+          retention-days: 90
