@@ -42,7 +42,7 @@ jobs:
           assert n == 1
           assert re.search(r"(?m)^#define CHECK_FOR_BOOTLOADER\b",s)
           p.write_text(s)
-          Path("Multiprotocol/_MyConfig.h").write_text("#define MULTI_AIR\n#undef ENABLE_PPM\n#undef CFLIE_NRF24L01_INO\n#undef MJXQ_NRF24L01_INO\n")
+          Path("Multiprotocol/_MyConfig.h").write_text("#define MULTI_AIR\n#undef ENABLE_PPM\n#undef CFLIE_NRF24L01_INO\n#undef MJXQ_CCNRF_INO\n")
           PY
       - name: Build and record provenance
         shell: bash
