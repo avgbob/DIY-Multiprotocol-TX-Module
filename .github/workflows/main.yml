@@ -1,4 +1,4 @@
-name: F35 optimized AETR binary only
+name: Upstream 1.3.4.77 telemetry diagnostic
 on:
   push:
     branches: [sayzon-f35-optimized-aetr-build]
@@ -13,8 +13,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - label: optimized-18754c6
-            ref: 18754c60ec7cc3ca27027514ec94570740cd8810
+          - label: upstream-1.3.4.77-diagnostic
+            ref: 1056d13dadc679ee78ec46277ea32851b49d64fb
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,13 +51,13 @@ jobs:
           mkdir -p dist
           arduino-cli compile --fqbn multi4in1:STM32F1:multistm32f103cb:debug_option=none --build-path /tmp/f35obj --output-dir /tmp/f35export Multiprotocol
           test -s /tmp/f35export/Multiprotocol.ino.bin
-          cp /tmp/f35export/Multiprotocol.ino.bin dist/F35_optimized_AETR.bin
+          cp /tmp/f35export/Multiprotocol.ino.bin dist/UPSTREAM_1.3.4.77_AETR.bin
           cp Multiprotocol/_Config.h Multiprotocol/_MyConfig.h dist/
           git rev-parse HEAD > dist/SOURCE_COMMIT.txt
           arduino-cli version > dist/BUILD_INFO.txt
           arduino-cli core list >> dist/BUILD_INFO.txt
           echo 'Target: multi4in1:STM32F1:multistm32f103cb:debug_option=none; AIR; serial; AETR; experimental; not hardware validated' >> dist/BUILD_INFO.txt
-          (cd dist && sha256sum F35_optimized_AETR.bin > SHA256SUMS)
+          (cd dist && sha256sum UPSTREAM_1.3.4.77_AETR.bin > SHA256SUMS)
           cat dist/SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
