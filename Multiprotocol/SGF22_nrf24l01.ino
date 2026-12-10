@@ -98,10 +98,8 @@ enum F35_State {
 };
 
 static F35_State F35_state;
-static uint8_t F35_seq;          // low sequence 00..38 in increments of 4
+// Framework packet_count is the slot in the 15-cycle, eight-slot flight schedule.
 static bool F35_seq_high;        // stock session flag initially 0x80
-static uint8_t F35_hop;
-static bool F35_second;
 static uint16_t F35_elapsed;
 static uint8_t F35_telem_status; // raw; NOT known battery voltage
 
@@ -148,8 +146,7 @@ static void __attribute__((unused)) F35_build_control_packet()
     if(CH6_SW)
         F35_seq_high = false; // never raises again during this session
 
-    uint8_t seq = F35_seq | (F35_seq_high ? 0x80 : 0x00);
-    packet[0] = F35_second ? (seq | 0x01) : seq;
+    packet[0] = ((packet_count >> 1) & 0x3C) | (packet_count & 1) | (F35_seq_high ? 0x80 : 0);
     packet[1] = F35_convert_channel(THROTTLE);
     packet[2] = F35_convert_channel(RUDDER);
     packet[3] = F35_convert_channel(ELEVATOR);
@@ -168,30 +165,16 @@ static void __attribute__((unused)) F35_build_control_packet()
     packet[8] = 0x42;
 }
 
-static void __attribute__((unused)) F35_advance_control_sequence()
-{
-    if(F35_second)
-    {
-        F35_hop = (F35_hop + 1) & 0x03;
-        if(F35_hop == 0)
-        {
-            F35_seq += 4;
-            if(F35_seq > 0x38)
-                F35_seq = 0;
-        }
-    }
-    F35_second = !F35_second;
-}
-
 static void __attribute__((unused)) F35_send_control()
 {
-    if(!F35_second)
-        XN297_RFChannel(hopping_frequency[F35_hop]);
+    if(!(packet_count & 1))
+        XN297_RFChannel(hopping_frequency[(packet_count >> 1) & 3]);
     F35_build_control_packet();
     XN297_SetPower();
     XN297_SetTxRxMode(TX_EN);
     XN297_WriteEnhancedPayload(packet, SGF22_F35_PAYLOAD_SIZE, 0);
-    F35_advance_control_sequence();
+    if(++packet_count == 120)
+        packet_count = 0;
 }
 
 static void __attribute__((unused)) F35_start_flight()
@@ -199,10 +182,8 @@ static void __attribute__((unused)) F35_start_flight()
     BIND_DONE;
     XN297_SetTXAddr(F35_flight_addr, 5);
     XN297_SetRXAddr(F35_flight_addr, 1); // v7 flight receive width
-    F35_seq = 0x00;
+    packet_count = 0;
     F35_seq_high = true;
-    F35_hop = 0;
-    F35_second = false;
     F35_state = F35_FLIGHT_SEND;
     F35_elapsed = 0;
     F35_telem_status = 0;
@@ -403,10 +384,8 @@ static void __attribute__((unused)) F35_init()
     F35_initialize_identity();
     SGF22_RF_init();  // keep upstream SGF22 PHY + subtype bind channel
     F35_state = F35_ACQUIRE_SEND_A0;
-    F35_seq = 0;
+    packet_count = 0;
     F35_seq_high = true;
-    F35_hop = 0;
-    F35_second = false;
     F35_elapsed = 0;
     F35_telem_status = 0;
     BIND_IN_PROGRESS;
