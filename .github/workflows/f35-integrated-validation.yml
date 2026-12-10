@@ -1,0 +1,73 @@
+name: F35 integrated SGF22 differential validation
+on:
+  push:
+    branches: [sayzon-f35-sgf22-integrated]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Review 2 control source
+        run: |
+          git fetch origin sayzon-f35-review2
+          git show FETCH_HEAD:Multiprotocol/SGF22_nrf24l01.ino > /tmp/review2_SGF22_nrf24l01.ino
+      - name: Run integrated source regression
+        run: |
+          c++ -std=c++11 tools/sayzon/test_identity.cpp -o /tmp/f35_integrated_identity
+          /tmp/f35_integrated_identity
+      - name: Run Review 2 versus integrated RF-operation differential harness
+        run: |
+          c++ -std=c++11 -DSOURCE_FILE='"$GITHUB_WORKSPACE/Multiprotocol/SGF22_nrf24l01.ino"' tools/sayzon/test_differential.cpp -o /tmp/integrated_trace
+          c++ -std=c++11 -DSOURCE_FILE='"/tmp/review2_SGF22_nrf24l01.ino"' tools/sayzon/test_differential.cpp -o /tmp/review2_trace
+          /tmp/integrated_trace > /tmp/integrated.trace
+          /tmp/review2_trace > /tmp/review2.trace
+          diff -u /tmp/review2.trace /tmp/integrated.trace
+          wc -l /tmp/review2.trace
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "0.32.2"
+      - name: Compile matched STM32 AETR diagnostic build
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '#define MULTI_AIR\n#undef ENABLE_PPM\n#undef CFLIE_NRF24L01_INO\n#undef MJXQ_CCNRF_INO\n' > Multiprotocol/_MyConfig.h
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path("Multiprotocol/_Config.h")
+          s=p.read_text()
+          s,n=re.subn(r"(?m)^#define (AETR|RETA|TAER|ETAR)\s*$","#define AETR",s)
+          if n != 1: raise SystemExit(f"channel order replacement count={n}")
+          s,n=re.subn(r"(?m)^\s*(?://\s*)?#define USE_MY_CONFIG\b[^\n]*","#define USE_MY_CONFIG",s)
+          if n != 1: raise SystemExit(f"USE_MY_CONFIG replacement count={n}")
+          p.write_text(s)
+          PY
+          arduino-cli config init --additional-urls https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/master/package_multi_4in1_board_index.json
+          arduino-cli core update-index
+          arduino-cli core install multi4in1:STM32F1@1.3.1
+          mkdir -p dist /tmp/f35integratedobj /tmp/f35integratedexport
+          arduino-cli compile --fqbn multi4in1:STM32F1:multistm32f103cb:debug_option=none --build-path /tmp/f35integratedobj --output-dir /tmp/f35integratedexport Multiprotocol
+          cp /tmp/f35integratedexport/Multiprotocol.ino.bin dist/F35_integrated_AETR.bin
+          ELF=$(find /tmp/f35integratedobj -type f -name '*.elf' | head -1); test -s "$ELF"
+          cp "$ELF" dist/F35_integrated_AETR.elf
+          TOOL=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-objdump | head -1)
+          NM=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-nm | head -1)
+          READELF=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-readelf | head -1)
+          "$TOOL" -d -S "$ELF" > dist/F35_integrated_AETR.disasm.txt
+          "$NM" -S -C --size-sort "$ELF" > dist/F35_integrated_AETR.symbols.txt
+          "$READELF" -S -s "$ELF" > dist/F35_integrated_AETR.sections.txt
+          cp Multiprotocol/_Config.h Multiprotocol/_MyConfig.h dist/
+          printf 'Clean upstream base: 1056d13dadc679ee78ec46277ea32851b49d64fb\nIntegrated source: %s\nReview 2 source: 3538f18c9a0719b84e1b636ce8c249c7f86520ca\nConfiguration: STM32 4-in-1; AIR; AETR; multi4in1:STM32F1:multistm32f103cb:debug_option=none\nXN297: unchanged\n' "$(git rev-parse HEAD)" > dist/F35_integrated_PROVENANCE.txt
+          arduino-cli version > dist/BUILD_INFO.txt
+          arduino-cli core list >> dist/BUILD_INFO.txt
+          (cd dist && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f35-integrated-sgf22-aetr
+          path: dist/
+          if-no-files-found: error
+          retention-days: 90
