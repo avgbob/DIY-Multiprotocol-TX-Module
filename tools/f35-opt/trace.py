@@ -6,6 +6,12 @@ import tempfile
 baseline = "18754c60ec7cc3ca27027514ec94570740cd8810"
 path = "Multiprotocol/SGF22_nrf24l01.ino"
 mock = Path("tools/sayzon/test_identity.cpp").read_text().split('#include "../../Multiprotocol/')[0]
+# Exercise the actual framework routine as compiled in the sketch.
+framework = Path("Multiprotocol/Multiprotocol.ino").read_text()
+start = framework.index("static void __attribute__((unused)) crc8_update(")
+end = framework.index("\n}",start)+2
+production_crc = framework[start:end]
+mock = mock[:mock.index("static inline void crc8_update(")] + production_crc + "\n"
 # Log before the existing mock mutates its state. A single driver runs per process.
 calls = {
     "XN297_RFChannel": 'printf("channel %u\\n",c);',
@@ -66,5 +72,13 @@ with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(["g++",f"-DOLD_ENDPOINT={int(ref==baseline)}","-std=c++11","-Wall","-Wextra","-Werror","-IMultiprotocol",root/"test.cpp","-o",root/"test"],check=True)
         with (root/ref).open("wb") as trace:
             subprocess.run([root/"test"],stdout=trace,check=True)
+    # Run the exhaustive identity/hop suite against the same production CRC body.
+    tests = Path("tools/sayzon/test_identity.cpp").read_text()
+    start = tests.index("static inline void crc8_update(")
+    end = tests.index("\n}",start)+2
+    tests = (tests[:start] + production_crc + tests[end:]).replace("../../Multiprotocol/SGF22_nrf24l01.ino","driver.ino")
+    (root/"identity.cpp").write_text(tests)
+    subprocess.run(["g++","-std=c++11","-Wall","-Wextra","-Werror","-IMultiprotocol",root/"identity.cpp","-o",root/"identity"],check=True)
+    subprocess.run([root/"identity"],check=True)
     subprocess.run(["cmp",root/baseline,root/"HEAD"],check=True)
     print("Ordered mock RF traces match across 73,728 callbacks.")

@@ -17,6 +17,9 @@ enum {TXRX_OFF,TX_EN,RX_EN};
 enum {XN297_CRCEN=1,XN297_SCRAMBLED=1,XN297_1M=0};
 enum {CHANNEL_MIN_COMMAND=64,CHANNEL_MAX_COMMAND=192};
 bool binding, ack, CH6_SW;
+#ifdef SGF22_HUB_TELEMETRY
+uint8_t RX_RSSI, telemetry_lost, telemetry_link, v_lipo1;
+#endif
 enum {CH5_SW=0,CH7_SW=0,CH8_SW=0,CH9_SW=0,CH10_SW=0,CH11_SW=0,CH12_SW=0,CH13_SW=0};
 uint8_t RX_num, sub_protocol=SGF22_F35, packet[32],packet_in[32],rx_tx_addr[5];
 uint8_t Channel_data[16], flags, packet_sent,packet_count,phase,hopping_frequency[4];

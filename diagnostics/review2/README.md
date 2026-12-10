@@ -1,0 +1,32 @@
+# SAYZON F35 second-review hardware checkpoint
+
+[Download the STM32 4-in-1 AETR AIR test binary](F35_review2_AETR.bin) for the iRangeX IRX4 Plus. Select SGF22 / F35 on the Q X7. SHA-256: `abcad41edaf82d78926db863a305146824860b0f50835cf52ff3bda7fb7cf164`. Hardware validation is pending.
+
+Base 18754c6; branch sayzon-f35-review2. Review commits in order: 79b5ccc (framework CRC, shared address and telemetry), 1226d25 (direct axis values), 55cdab9 (bind on request). The binary was built from firmware source identical to 55cdab9. Standard AETR AIR release recipe, CLI 0.32.2, STM32F1 core 1.3.1, ARM GCC 8.3.1. Reproduce with `tools/f35-opt/build.sh standard AETR /tmp/review2`.
+
+| Arduino CLI measurement | v9 | Review 2 |
+|---|---:|---:|
+| Flash / 120808 | 120676 | 120660 |
+| Static RAM | 4704 | 4696 |
+
+**Implementation audit.** Framework protocol initialization rebuilds rx_tx_addr from MProtocol_id (including receiver number) before calling SGF22_init. F35 copies original byte 2 to position 1 before zeroing position 2; byte 3 stays in place. Hopping uses positions 1/3, both bind payloads copy 1–3, and flight TX/RX receive the same five-byte address. Legacy SGF22/CX10 retains its separate initialization. XN297 address setters consume the supplied address. Framework protocol initialization resets crc8_polynomial to 31 hex; F35 seeds crc8 to zero and selects 07 before processing bytes 0–3 MSB first. The F35 callback has no other CRC8 consumer. MLINK uses the framework default on subsequent protocol selection. The one-byte telemetry read still runs with HUB telemetry disabled. With HUB enabled, it stores packet_in[0] directly in v_lipo1, updates link/lost flags and logs the raw byte.
+
+**Host checks passed.** Run the existing C++ suite both with and without -DSGF22_HUB_TELEMETRY and run `python3 tools/f35-opt/trace.py`. All 65536 address/hop pairs pass, including with the production CRC routine extracted from Multiprotocol.ino. The trace compares 73728 callbacks across six subtypes against v9 with explicit binding. It checks each axis against its expected old/new value before comparing normalized traces. Other transmitted bytes, address/channel operations, operation order and delays match. Separate tests cover all 256 values on every axis and normal startup into flight. Receiver-side isolation and persistent pairing remain physical questions.
+
+**Endpoint evidence.** In the October recovered archive, 100342 complete RX-prefixed scrambled nine-byte records at the captured flight address span throttle 00–FF, rudder 01–FF, elevator 01–FF and aileron 01–FF. Twenty lines contain zero throttle; overlapping logs may repeat events. The December logs have 596 such records, with the four fields constant at 01/84/80/7F. The October control/trim sweep includes stick movement. The logs do not certify each physical hard stop against an operator timestamp, and a decoded packet alone cannot identify its sender. Only raw zero changes the control payload compared with v9.
+
+**Binding.** Normal startup now enters flight directly. A framework request still sends A0, listens for the empty response, and sends A1. Manual End_Bind still counts down into flight. The serial parser treats the explicit bind bit (80 hex) or enabled autobind (40 hex) as a request on model selection. Turn autobind **off** for restart and isolation tests. Earlier reported reconnection passes are encouraging; a previous image that entered acquisition on startup could have rebound during a transmitter restart.
+
+### Motor-disconnected bench checks
+
+Disconnect the EDF throughout. Use one aircraft. Record the receiver numbers, autobind setting, order of power changes and whether Bind was pressed. Record starting control positions and any unexpected movement.
+
+1. Explicitly bind identity A, verify normal controls and directions. Move each axis to both hard stops. Watch for jumps, reversal, loss of response, or failure to recover from minimum. Verify all three CH5 flight modes. With the motor disconnected the flight test cannot establish throttle output by thrust; use an available output indicator or mark that check unobserved.
+2. Keep the transmitter running; cycle only aircraft power. Check control recovery without Bind. Then keep the receiver powered and restart only the transmitter on A. Check recovery without Bind.
+3. With autobind off, change to receiver number B. Check that B cannot control the aircraft. Return to A and verify immediate control recovery without Bind. Explicitly bind B to confirm a different identity can be acquired. Do not infer that merely seeing the local bind indicator end means the receiver accepted A1.
+4. Request bind and cancel early; verify the module leaves acquisition and the last paired identity can regain control. With the EDF disconnected, interrupt the RF link and record surface behavior, time to loss and time to recovery. Record failures before changing model or rebinding.
+5. Use the stock transmitter for comparison of unusual endpoint travel, directions or mode behavior. Stock is required for the low-battery warning observation below. It is unnecessary for the module restart and model-isolation tests.
+
+**Low battery.** October counts D0/E0/F0 = 43/33/20; December = 105/0/0. Meaning remains open. On stock TX with the EDF disconnected, monitor the established flight address and a confirmed carrier in XN297Dump enhanced mode. Timestamp each measured pack voltage, cell count, one-byte RF response, audible warning, receiver LED and receiver power-cycle event on the same timeline. Include a normal-voltage baseline and recovery. Use only verified receiver supply limits and a suitable controlled supply; if limits are unknown, defer the voltage sweep. A missed packet is not a status transition.
+
+**Constrained builds.** Per the requested checkpoint, no protocol exclusions have been applied. After hardware confirmation, measure one AIR-only opt_disable candidate on T18 and T-Lite first. CFLIE_NRF24L01_INO is the first proposal because the existing DIY 5-in-1 script already excludes it. In standard AETR its linked init/callback total 840 bytes; net target savings require measurement. If insufficient, compare a single alternative such as MJXQ (1112 bytes across its three named code symbols) before removing multiple protocols. Restore the original feature selection before subsequent non-AIR recipes. Previous TAER deficits were 832/896 bytes; current constrained targets and complete final release matrix remain unmeasured.
