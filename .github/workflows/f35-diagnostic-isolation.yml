@@ -104,6 +104,9 @@ jobs:
           s,n=re.subn(r"(?m)^\s*(?://\s*)?#define USE_MY_CONFIG\b[^\n]*","#define USE_MY_CONFIG",s); assert n==1
           p.write_text(s)
           PY
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "0.32.2"
       - name: Compile and export uniquely named artifacts
         env:
           LABEL: ${{ matrix.label }}
