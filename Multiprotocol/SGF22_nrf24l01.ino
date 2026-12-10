@@ -116,10 +116,10 @@ static void __attribute__((unused)) SGF22_build_f35_packet()
 		packet_count &= 0x7F; // stock session flag clears and remains clear
 	uint8_t slot = packet_count & 0x7F;
 	packet[0] = uint8_t((slot >> 3) * 4) | (slot & 1) | (packet_count & 0x80);
-	uint8_t value = convert_channel_8b(THROTTLE); packet[1] = value ? value : 1;
-	value = convert_channel_8b(RUDDER); packet[2] = value ? value : 1;
-	value = convert_channel_8b(ELEVATOR); packet[3] = value ? value : 1;
-	value = convert_channel_8b(AILERON); packet[4] = value ? value : 1;
+	packet[1] = convert_channel_8b(THROTTLE);
+	packet[2] = convert_channel_8b(RUDDER);
+	packet[3] = convert_channel_8b(ELEVATOR);
+	packet[4] = convert_channel_8b(AILERON);
 	if(Channel_data[CH5] > CHANNEL_MAX_COMMAND)
 		packet[5] = 0x18;
 	else if(Channel_data[CH5] > CHANNEL_MIN_COMMAND)
@@ -140,7 +140,11 @@ static void __attribute__((unused)) SGF22_send_packet()
 		SGF22_build_f35_packet();
 		SGF22_send_payload(phase == SGF22_F35_FLIGHT_SEND ? SGF22_F35_PAYLOAD_SIZE : 8, true);
 		if(phase == SGF22_F35_FLIGHT_SEND)
-			packet_count = (packet_count & 0x80) | ((uint8_t(packet_count + 1) & 0x7F) % 120);
+		{
+			uint8_t slot = (packet_count & 0x7F) + 1;
+			if(slot >= 120) slot = 0;
+			packet_count = (packet_count & 0x80) | slot;
+		}
 		return;
 	}
 	if(IS_BIND_IN_PROGRESS)
@@ -300,6 +304,24 @@ static void __attribute__((unused)) SGF22_RF_init()
 	XN297_RFChannel(bind_chan[sub_protocol]);	// Set bind channel
 }
 
+// This timer is intentionally separate from bind_counter. End_Bind() owns and
+// may modify bind_counter asynchronously during acquisition.
+static uint16_t F35_elapsed;
+
+static void __attribute__((unused)) SGF22_f35_enter_flight()
+{
+	BIND_DONE;
+	XN297_SetTXAddr(rx_tx_addr, 5);
+	XN297_SetRXAddr(rx_tx_addr, 1);
+	packet_count = 0x80;
+	F35_elapsed = 0;
+	#ifdef SGF22_HUB_TELEMETRY
+		RX_RSSI = 100;
+		telemetry_lost = 1;
+	#endif
+	phase = SGF22_F35_FLIGHT_SEND;
+}
+
 uint16_t SGF22_callback()
 {
 	if(sub_protocol == SGF22_F35)
@@ -310,12 +332,8 @@ uint16_t SGF22_callback()
 			if(bind_counter <= 1)
 			{
 				bind_counter = 0;
-				BIND_DONE;
-				XN297_SetTXAddr(rx_tx_addr, 5);
-				XN297_SetRXAddr(rx_tx_addr, 1);
-				packet_count = 0x80;
-				phase = SGF22_F35_FLIGHT_SEND;
-				return F35_FIRST_POLL_US;
+				SGF22_f35_enter_flight();
+				return SGF22_F35_BIND_PERIOD;
 			}
 			--bind_counter;
 			return SGF22_F35_BIND_PERIOD;
@@ -325,7 +343,7 @@ uint16_t SGF22_callback()
 		{
 			case SGF22_F35_ACQUIRE_SEND_A0:
 				SGF22_send_packet();
-				bind_counter = F35_FIRST_POLL_US;
+				F35_elapsed = F35_FIRST_POLL_US;
 				phase = SGF22_F35_ACQUIRE_WAIT_TX;
 				return F35_FIRST_POLL_US;
 
@@ -333,7 +351,7 @@ uint16_t SGF22_callback()
 			case SGF22_F35_FLIGHT_WAIT_TX:
 			{
 				bool acquiring = phase == SGF22_F35_ACQUIRE_WAIT_TX;
-				uint16_t *elapsed = &bind_counter;
+				uint16_t *elapsed = &F35_elapsed;
 				if(!XN297_IsPacketSent())
 				{
 					if(*elapsed < F35_TX_TIMEOUT_US)
@@ -363,25 +381,20 @@ uint16_t SGF22_callback()
 					return 100;
 				}
 				phase = SGF22_F35_ACQUIRE_SEND_A0;
-				return bind_counter >= SGF22_F35_BIND_PERIOD ? F35_POLL_US : SGF22_F35_BIND_PERIOD - bind_counter;
+				return F35_elapsed >= SGF22_F35_BIND_PERIOD ? F35_POLL_US : SGF22_F35_BIND_PERIOD - F35_elapsed;
 			}
 
 			case SGF22_F35_CONFIRM_A1:
 				SGF22_send_packet();
 				if(--bind_counter == 0)
 				{
-					BIND_DONE;
-					XN297_SetTXAddr(rx_tx_addr, 5);
-					XN297_SetRXAddr(rx_tx_addr, 1);
-					packet_count = 0x80;
-					bind_counter = 0;
-					phase = SGF22_F35_FLIGHT_SEND;
+					SGF22_f35_enter_flight();
 				}
 				return SGF22_F35_BIND_PERIOD;
 
 			case SGF22_F35_FLIGHT_SEND:
 				SGF22_send_packet();
-				bind_counter = F35_FIRST_POLL_US;
+				F35_elapsed = F35_FIRST_POLL_US;
 				phase = SGF22_F35_FLIGHT_WAIT_TX;
 				return F35_FIRST_POLL_US;
 
@@ -402,7 +415,7 @@ uint16_t SGF22_callback()
 				}
 				XN297_SetTxRxMode(TXRX_OFF);
 				phase = SGF22_F35_FLIGHT_SEND;
-				return bind_counter >= SGF22_F35_DATA_PERIOD ? F35_POLL_US : SGF22_F35_DATA_PERIOD - bind_counter;
+				return F35_elapsed >= SGF22_F35_DATA_PERIOD ? F35_POLL_US : SGF22_F35_DATA_PERIOD - F35_elapsed;
 		}
 		return SGF22_F35_DATA_PERIOD;
 	}
@@ -506,16 +519,9 @@ void SGF22_init()
 		}
 		else
 		{
-			XN297_SetTXAddr(rx_tx_addr, 5);
-			XN297_SetRXAddr(rx_tx_addr, 1);
-			packet_count = 0x80;
 			bind_counter = 0;
-			phase = SGF22_F35_FLIGHT_SEND;
+			SGF22_f35_enter_flight();
 		}
-		#ifdef SGF22_HUB_TELEMETRY
-			RX_RSSI = 100;
-			telemetry_lost = 1;
-		#endif
 		return;
 	}
 	BIND_IN_PROGRESS;	// autobind protocol
