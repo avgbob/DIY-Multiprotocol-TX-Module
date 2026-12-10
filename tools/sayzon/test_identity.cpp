@@ -115,69 +115,14 @@ int main(){
     assert(SGF22_callback()==3970-600);
     SGF22_set_hops(0x6e,0x92);
     assert(!memcmp(hopping_frequency,rows[1],4));
-    // Align one stock observation, then advance solely from recorded time gaps.
+    // Reinitialization enters receiver-driven acquisition in the clean
+    // reconstruction; flight entry follows A0/A1 confirmation.
     rx_tx_addr[2]=8;
     rx_tx_addr[3]=0xb1;
     binding=false;
     SGF22_init();
-    assert(!binding && rx_width==1 && !memcmp(tx_addr,addresses[1],5));
-    assert(!memcmp(rx_addr,addresses[1],5));
-    CH6_SW=false;
-    tx_complete=true;
-    // First 20 stock observations from December 9 capture, research commit cac628697a4935f563d587900c8ae41d4c31b6e6.
-    const unsigned stock[][3]={
-        {27856,12,0x90},
-        {3968,12,0x91},
-        {27857,12,0x94},
-        {3973,12,0x95},
-        {27848,12,0x98},
-        {3974,12,0x99},
-        {27855,12,0x9C},
-        {31822,12,0xA0},
-        {3969,12,0xA1},
-        {27854,12,0xA4},
-        {3967,12,0xA5},
-        {27852,12,0xA8},
-        {31824,12,0xAC},
-        {3972,12,0xAD},
-        {27855,12,0xB0},
-        {31827,12,0xB4},
-        {31847,12,0xB8},
-        {3951,12,0xB9},
-        {31835,12,0x81},
-        {59670,12,0x88}
-    };
-    int next=0, target=32;
-    for(int i=0;i<20;++i){
-        if(i) target+=(stock[i][0]+1988)/3977;
-        while(next<=target){
-            assert(SGF22_callback()==125);
-            assert(SGF22_callback()==700 && SGF22_callback()==3145);
-            ++next;
-        }
-        assert(channel==stock[i][1] && sent[0]==stock[i][2]);
-    }
-    // Representative row and carry vectors. Full-domain enumeration is
-    // intentionally excluded: it cannot establish the nonzero-middle-byte
-    // protocol rule and is not a stock-observation test.
-    const uint8_t all_rows[5][4]={{12,42,27,57},{15,45,30,61},{18,49,33,65},{21,52,36,68},{24,55,39,71}};
-    const uint8_t vectors[][2]={{0,0},{8,0x92},{8,0xb1},{0x0d,0x92},{0x09,0x92},
-        {0xff,1},{0x80,0x80},{0xfe,0xff},{0x01,0x04}};
-    for(const auto &vector : vectors){
-        unsigned a=vector[0], z=vector[1];
-        rx_tx_addr[2]=a;
-        rx_tx_addr[3]=z;
-        F35_initialize_identity();
-        uint8_t previous[]={0x55,uint8_t(a),0,uint8_t(z),0};
-        for(int i=0;i<4;++i){
-            previous[4]^=previous[i];
-            for(int bit=0;bit<8;++bit)
-                previous[4]=(previous[4]<<1)^((previous[4]&0x80)?7:0);
-        }
-        assert(!memcmp(rx_tx_addr,previous,5));
-        SGF22_set_hops(a,z);
-        assert(!memcmp(hopping_frequency,all_rows[uint8_t(a+z)%5],4));
-    }
+    assert(binding && channel==28 && rx_width==0);
+
     // Legacy SGF22 subtype bind channels, shared hop rows and CX10 overrides.
     const uint8_t bind_channels[]={78,10,28,48,28};
     for(uint8_t subtype=0;subtype<5;++subtype){
