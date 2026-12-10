@@ -77,6 +77,17 @@ jobs:
           "$READelf" -S -W artifact/F35_integrated_AETR.elf > artifact/F35_integrated_AETR.sections.txt
           "$READelf" -s -W artifact/F35_integrated_AETR.elf | grep -E 'SGF22_(callback|send_packet)|F35_|TelemetryUpdate' > artifact/F35_integrated_AETR.callback_symbols.txt || true
           "$READelf" -h artifact/F35_integrated_AETR.elf > artifact/F35_integrated_AETR.build_info.txt
+          git fetch --no-tags origin sayzon-f35-review2
+          git worktree add --detach /tmp/review2 FETCH_HEAD
+          cp Multiprotocol/_Config.h /tmp/review2/Multiprotocol/_Config.h
+          mkdir -p review2-build
+          arduino-cli compile \
+            -b multi4in1:STM32F1:multistm32f103cb:debug_option=none \
+            /tmp/review2/Multiprotocol/Multiprotocol.ino --build-path review2-build
+          find review2-build -maxdepth 1 -type f -name '*.elf' -exec cp {} artifact/F35_review2_matched.elf \;
+          SIZE=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-size | head -1)
+          "$SIZE" artifact/F35_integrated_AETR.elf artifact/F35_review2_matched.elf > artifact/F35_size_comparison.txt
+          echo "Stack usage is not emitted by the stock Arduino build flags; callback symbol/section data are exported for direct comparison." >> artifact/F35_size_comparison.txt
           sha256sum artifact/* > artifact/SHA256SUMS
       - name: Upload STM32 artifact
         uses: actions/upload-artifact@v4
