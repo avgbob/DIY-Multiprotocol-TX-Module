@@ -86,7 +86,7 @@ enum {
 
 // ----- F35 subtype driver (same protocol ID/subtype, independent state machine) -----
 // Control mapping follows the v7 baseline.
-// Do not enable speculative modes, trim encoding, telemetry semantics or 0x51.
+// Do not enable speculative modes, trim encoding or 0x51. Battery semantics below are experimental.
 enum F35_State {
     F35_ACQUIRE_SEND_A0 = 0,
     F35_ACQUIRE_WAIT_TX,
@@ -169,6 +169,46 @@ static void __attribute__((unused)) F35_send_control()
         packet_count = 0;
 }
 
+// Experimental F35 battery status; neither A1 nor A2 is calibrated voltage.
+// Count application slots, including TX timeouts; no RF timing changes.
+#ifdef SGF22_HUB_TELEMETRY
+static uint16_t F35_telem_age;
+static uint8_t F35_telem_cooldown;
+static void F35_telem_reset()
+{
+    F35_telem_age = 252;
+    F35_telem_cooldown = 0;
+    telemetry_link &= ~1;
+    telemetry_lost = 1;
+}
+static void F35_telem_tick()
+{
+    if(F35_telem_cooldown)
+        --F35_telem_cooldown;
+    if(F35_telem_age < 252 && ++F35_telem_age == 252)
+    {
+        telemetry_link &= ~1; // do not keep publishing stale status
+        telemetry_lost = 1;
+    }
+}
+static void F35_telem_decode(uint8_t status)
+{
+    // Provisional: bit 0 = warning, upper nibble = relative level.
+    // Bits 3:1 are unknown. A1 follows the existing SGF22 convention.
+    const uint8_t warning = (status & 1) ? 0 : 255;
+    const bool urgent = telemetry_lost || v_lipo1 != warning;
+    v_lipo1 = warning;
+    v_lipo2 = (status >> 4) * 17;
+    F35_telem_age = 0;
+    telemetry_lost = 0;
+    if(urgent || !F35_telem_cooldown)
+    {
+        telemetry_link |= 1;
+        F35_telem_cooldown = 26; // ~9.7 Hz, warning changes bypass cooldown
+    }
+}
+#endif
+
 static void __attribute__((unused)) F35_start_flight()
 {
     BIND_DONE;
@@ -179,8 +219,8 @@ static void __attribute__((unused)) F35_start_flight()
     F35_state = F35_FLIGHT_SEND;
     F35_elapsed = 0;
     #ifdef SGF22_HUB_TELEMETRY
-        RX_RSSI = 100; // v7 dummy link value
-        telemetry_lost = 1;
+        RX_RSSI = 100; // existing dummy link value, not measured RSSI
+        F35_telem_reset();
     #endif
 }
 
@@ -192,12 +232,7 @@ static void __attribute__((unused)) F35_process_status()
     if(len != 1)
         return;
     #ifdef SGF22_HUB_TELEMETRY
-        // Preserve v7 behavior for regression equivalence. This raw byte is
-        // NOT calibrated pack voltage and MUST NOT be presented as such.
-        v_lipo1 = packet_in[0];
-        debugln("F35 telem %02X", v_lipo1);
-        telemetry_link = 1;
-        telemetry_lost = 0;
+        F35_telem_decode(packet_in[0]);
     #endif
 }
 
@@ -451,6 +486,9 @@ static uint16_t __attribute__((unused)) F35_callback()
             return SGF22_F35_BIND_PERIOD;
 
         case F35_FLIGHT_SEND:
+            #ifdef SGF22_HUB_TELEMETRY
+                F35_telem_tick();
+            #endif
             F35_send_control();
             F35_elapsed = F35_FIRST_POLL_US;
             F35_state = F35_FLIGHT_WAIT_TX;
