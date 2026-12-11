@@ -56,10 +56,10 @@ jobs:
               crc-d329|whitening-current|incremental-current) cp "$variant.ino" Multiprotocol/XN297_EMU.ino ;;
               combined-legacy) cp /tmp/legacy_XN297_EMU.ino Multiprotocol/XN297_EMU.ino ;;
             esac
-            obj="/tmp/\${variant}_obj"; out="/tmp/\${variant}_export"
+            obj="/tmp/${variant}_obj"; out="/tmp/${variant}_export"
             mkdir -p "$obj" "$out"
             arduino-cli compile --fqbn "$BOARD" --build-path "$obj" --output-dir "$out" Multiprotocol
-            stem="F35_XN297_\${variant}_AETR"
+            stem="F35_XN297_${variant}_AETR"
             cp "$out/Multiprotocol.ino.bin" "dist/\${stem}.bin"
             elf=$(find "$obj" -type f -name '*.elf' | head -1)
             cp "$elf" "dist/\${stem}.elf"
