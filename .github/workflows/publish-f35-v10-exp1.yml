@@ -1,0 +1,59 @@
+name: Publish SAYZON F35 v10 experimental prerelease
+on:
+  push:
+    branches: [publish-sayzon-f35-v10-exp1]
+    paths: ['.github/workflows/publish-f35-v10-exp1.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Retrieve the hardware-tested binary without recompiling
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          gh run download 48687053193 --repo "$GITHUB_REPOSITORY" --name f35-D3-battery-telem-AETR --dir release
+          cd release
+          printf '%s  %s\n' a4711621d0806231e5825cb3a6164214baf6081744e641e41ce062fc44f59780 F35_D3-battery-telem_AETR.bin > SHA256SUMS-release.txt
+          sha256sum -c SHA256SUMS-release.txt
+          test "$(tail -c 24 F35_D3-battery-telem_AETR.bin)" = "multi-x00000b81-01030477"
+      - name: Publish experimental prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > release-notes.md <<'EOF'
+          ## SAYZON F-35 v10 — Experimental battery telemetry (D3)
+
+          Independent experimental MultiProtocol firmware for the SAYZON 40 mm EDF F-35. Based on the Review 2 F35 implementation, using the legacy XN297 enhanced TX path and current enhanced RX path. The exact binary attached here was bench-tested; no new compilation was performed for this release.
+
+          ### Changes
+          - Dynamic transmitter identity, shared SGF22 hopping and persistent pairing / bind-on-request from Review 2.
+          - Responsive legacy-TX/current-RX combination (D3).
+          - Experimental battery telemetry via native FrSky Hub A1 and A2.
+          - A1: 255 (normally 13.2 on default EdgeTX scaling) means warning clear; 0 means warning set.
+          - A2: receiver status upper nibble multiplied by 17, a relative level, NOT measured voltage or remaining capacity.
+          - Approximately 9.7 Hz regular telemetry reporting, warning changes eligible for prompt reporting, and approximately one-second stale response timeout.
+
+          ### Validation and limitations
+          On a FrSky Taranis Q X7 running EdgeTX with an iRangeX IRX4 Plus external STM32 module, controls were reported very responsive with telemetry enabled. Both A1 and A2 were discovered; A2 decreased under load and recovered afterward, while A1 remained at its normal value. The low-battery bit interpretation remains provisional: the A1 warning transition and recovery have not yet been confirmed on this firmware at the receiver's warning threshold. Do not use these readings as sole battery protection. The RX decoder retains the known upstream bounds limitation. Range, motor failsafe, and flight reliability are not established for this binary.
+
+          ### Installation
+          - External STM32 4-in-1 MultiModule, AETR, OpenTX-INV compatible identification trailer, firmware 1.3.4.77.
+          - Select SGF22 / F35; discover telemetry sensors with telemetry enabled.
+          - Back up existing firmware and perform initial testing with the EDF disconnected. This is module firmware, NOT transmitter firmware.
+
+          Source: https://github.com/avgbob/DIY-Multiprotocol-TX-Module/tree/920a281a27b43dfaf6f6ff09452893338d5e4c53
+
+          Original verified build: https://github.com/avgbob/DIY-Multiprotocol-TX-Module/actions/runs/48687053193/artifacts/16474681460
+
+          Upstream discussion: https://github.com/pascallanger/DIY-Multiprotocol-TX-Module/issues/1196
+
+          Thanks to Pascal Langer and the MultiProtocol contributors. This is not an official upstream release. Independent testing and feedback are welcome.
+          EOF
+          gh release create sayzon-f35-v10-exp.1 --repo "$GITHUB_REPOSITORY" --target 920a281a27b43dfaf6f6ff09452893338d5e4c53 --title "SAYZON F-35 v10 — Experimental D3 Battery Telemetry" --prerelease --latest=false --notes-file release-notes.md release/F35_D3-battery-telem_AETR.bin release/SHA256SUMS-release.txt release/BUILD_INFO.txt
