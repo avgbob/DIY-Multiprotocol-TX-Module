@@ -1,0 +1,91 @@
+name: Update F35 v10 telemetry release notes
+on:
+  push:
+    branches: [publish-sayzon-f35-v10-exp1]
+    paths: ['.github/workflows/update-f35-v10-notes.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update-notes:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Update only existing release body
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view sayzon-f35-v10-exp.1 --repo "$GITHUB_REPOSITORY" --json body --jq .body > existing.md
+          cat > telemetry.md <<'EOF'
+          ### EdgeTX battery telemetry setup (Q X7 / monochrome radios)
+          
+          The aircraft does not appear to send calibrated battery voltage. Do not calibrate A1 or A2 against a multimeter; the readings are synthetic representations of receiver status.
+          
+          1. In the model's **Telemetry** page, discover sensors with the aircraft connected and telemetry enabled. Use the current A1 and A2 readings, not their minimum/maximum variants (A1-, A1+, A2-, A2+).
+          
+          #### A2 — relative battery bar
+          
+          - Edit A2: retain voltage unit and default Ratio **13.2**, Offset **0**, Auto Offset **OFF**.
+          - In the model's **Display** page, select an unused telemetry screen and change its type to **Bars**.
+          - Select **A2** as the source and set the minimum to **0.0** and maximum to **13.2**.
+          - Open the configured telemetry screen from the main view (button varies by radio/version).
+          - Optional: set A2 Ratio to **15.0** and the bar maximum to **15.0** instead, to show the receiver's relative 0–15 scale directly. Renaming A2 is optional.
+          
+          | Receiver level | A2 with default ratio 13.2 |
+          | --- | --- |
+          | 15 | 13.2 |
+          | 14 | 12.3 |
+          | 13 | 11.4 |
+          | 12 | 10.6 |
+          | 11 | 9.7 |
+          | 10 | 8.8 |
+          | 9 | 7.9 |
+          
+          The highest code fills the bar; these values are not measured volts or battery capacity. The exact stock transmitter four-bar thresholds remain unknown. A2 may fall under motor load and recover afterward.
+          
+          #### A1 — automatic audible low-battery warning
+          
+          Edit A1 in Telemetry: Ratio **13.2**, Offset **0**, Auto Offset **OFF**, Filter **OFF** (avoid averaging a binary warning). Leave its unit unchanged.
+          
+          In **Logical Switches**, configure an unused switch (L01 is an example):
+          
+          | Setting | Value |
+          | --- | --- |
+          | Function | a<x |
+          | V1 | A1 |
+          | V2 | 6.6 |
+          | AND switch | None |
+          | Duration | 0 |
+          | Delay | 0 |
+          
+          In **Special Functions**, configure an unused entry:
+          
+          | Setting | Value |
+          | --- | --- |
+          | Switch | L01 (or the switch used above) |
+          | Function | Play Track |
+          | Track | Available low-battery warning WAV from your sound pack |
+          | Repeat | 5 seconds |
+          | Enable | On (if shown) |
+          
+          Alternatively choose **Play Sound**, a built-in tone, and a five-second repeat. This should sound when A1 drops to zero and repeat while the logical switch remains active. The 6.6 threshold is simply midway between the synthetic good and warning readings; it is NOT a pack-voltage threshold.
+          
+          **Bench-test the alarm configuration:** with the EDF disconnected and live A1 reading 13.2, temporarily change V2 to 14.0 to trigger the alert. Restore V2 to 6.6 and verify the warning stops. This only tests the radio configuration, not the aircraft's actual low-battery flag. Check telemetry loss behavior separately; missing or stale data must not be interpreted as a healthy battery. Do not deliberately over-discharge the battery to test the flag, and do not rely on experimental telemetry as sole battery protection.
+          
+          The actual A1 warning transition and recovery on MultiModule still require independent confirmation. Feedback on both is welcome.
+          
+          EdgeTX documentation: [Sensor configuration](https://manual.edgetx.org/bw-radios/model-select/telemetry/sensor-configuration-options) · [Display](https://manual.edgetx.org/bw-radios/model-select/display) · [Logical switches](https://manual.edgetx.org/bw-radios/model-select/logical-switches) · [Special functions](https://manual.edgetx.org/bw-radios/model-select/special-functions)
+          EOF
+          python3 - <<'PY'
+          from pathlib import Path
+          body = Path('existing.md').read_text()
+          section = Path('telemetry.md').read_text().strip()
+          marker = '### EdgeTX battery telemetry setup (Q X7 / monochrome radios)'
+          anchor = '\nSource: '
+          if marker in body:
+              raise SystemExit('Instructions already present; refusing duplicate edit')
+          if anchor not in body:
+              raise SystemExit('Expected source anchor missing; refusing edit')
+          Path('updated.md').write_text(body.replace(anchor, '\n'+section+'\n\nSource: ', 1))
+          PY
+          gh release edit sayzon-f35-v10-exp.1 --repo "$GITHUB_REPOSITORY" --notes-file updated.md
