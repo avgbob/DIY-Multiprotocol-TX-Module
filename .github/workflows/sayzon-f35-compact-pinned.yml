@@ -1,0 +1,69 @@
+name: SAYZON pinned compact binaries
+
+on:
+  push:
+    branches:
+      - sayzon-f35-sgf22-integrated
+  workflow_dispatch:
+
+jobs:
+  build-compact-pinned:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Review 2 source
+        run: |
+          git fetch --no-tags origin sayzon-f35-review2
+          git worktree add --detach /tmp/review2 FETCH_HEAD
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: 0.32.2
+      - name: Install pinned STM32 core
+        run: |
+          arduino-cli config init --additional-urls https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/master/package_multi_4in1_board_index.json
+          arduino-cli core update-index
+          arduino-cli core install multi4in1:STM32F1@1.3.1
+      - name: Configure compact SGF22-only builds
+        run: |
+          set -euxo pipefail
+          export PATH="$GITHUB_WORKSPACE/buildroot/bin:$PATH"
+          BOARD="multi4in1:STM32F1:multistm32f103cb:debug_option=none"
+          source buildroot/bin/buildFunctions
+          getAllProtocols
+          opt_disable $ALL_PROTOCOLS
+          opt_enable SGF22_NRF24L01_INO
+          cp Multiprotocol/_Config.h /tmp/compact_Config.h
+          cp Multiprotocol/_Config.h /tmp/review2/Multiprotocol/_Config.h
+      - name: Compile and export both compact binaries
+        run: |
+          set -euxo pipefail
+          mkdir -p dist /tmp/intobj /tmp/intexport /tmp/revobj /tmp/revexport
+          FQBN="multi4in1:STM32F1:multistm32f103cb:debug_option=none"
+          arduino-cli compile --fqbn "$FQBN" --build-path /tmp/intobj --output-dir /tmp/intexport Multiprotocol
+          arduino-cli compile --fqbn "$FQBN" --build-path /tmp/revobj --output-dir /tmp/revexport /tmp/review2/Multiprotocol
+          cp /tmp/intexport/Multiprotocol.ino.bin dist/F35_integrated_compact_AETR.bin
+          cp /tmp/revexport/Multiprotocol.ino.bin dist/F35_review2_compact_AETR.bin
+          IELF=$(find /tmp/intobj -type f -name '*.elf' | head -1)
+          RELF=$(find /tmp/revobj -type f -name '*.elf' | head -1)
+          OBJDUMP=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-objdump | head -1)
+          NM=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-nm | head -1)
+          READELF=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-readelf | head -1)
+          cp "$IELF" dist/F35_integrated_compact_AETR.elf
+          cp "$RELF" dist/F35_review2_compact_AETR.elf
+          "$OBJDUMP" -d -S "$IELF" > dist/F35_integrated_compact_AETR.disasm.txt
+          "$OBJDUMP" -d -S "$RELF" > dist/F35_review2_compact_AETR.disasm.txt
+          "$NM" -S -C --size-sort "$IELF" > dist/F35_integrated_compact_AETR.symbols.txt
+          "$NM" -S -C --size-sort "$RELF" > dist/F35_review2_compact_AETR.symbols.txt
+          "$READELF" -S -s "$IELF" > dist/F35_integrated_compact_AETR.sections.txt
+          "$READELF" -S -s "$RELF" > dist/F35_review2_compact_AETR.sections.txt
+          cp /tmp/compact_Config.h dist/Compact_AETR_Config.h
+          printf 'Integrated source: %s\nReview 2 source: %s\nConfiguration: compact SGF22-only; STM32 4-in-1; AETR; %s\nArduino CLI: 0.32.2\nSTM32 core: 1.3.1\nXN297: unchanged\n' "$(git rev-parse HEAD)" "$(cd /tmp/review2 && git rev-parse HEAD)" "$FQBN" > dist/PROVENANCE.txt
+          printf 'Integrated final 24 bytes: ' > dist/PACKAGING_CHECK.txt
+          tail -c 24 dist/F35_integrated_compact_AETR.bin | od -An -tc -v >> dist/PACKAGING_CHECK.txt
+          printf 'Review 2 final 24 bytes: ' >> dist/PACKAGING_CHECK.txt
+          tail -c 24 dist/F35_review2_compact_AETR.bin | od -An -tc -v >> dist/PACKAGING_CHECK.txt
+          sha256sum dist/* > dist/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sayzon-f35-compact-pinned-aetr
+          path: dist/
