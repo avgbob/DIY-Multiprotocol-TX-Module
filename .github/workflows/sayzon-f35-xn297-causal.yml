@@ -1,0 +1,107 @@
+name: SAYZON F35 XN297 causal isolation
+
+on:
+  push:
+    branches:
+      - sayzon-f35-sgf22-integrated
+  workflow_dispatch:
+
+jobs:
+  build-causal-variants:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch XN297 reference commits
+        run: |
+          git fetch --no-tags origin sayzon-f35-review2
+          git show d3293af:Multiprotocol/XN297_EMU.ino > /tmp/d3293af_XN297_EMU.ino
+          git show cac628697a4935f563d587900c8ae41d4c31b6e6:Multiprotocol/XN297_EMU.ino > /tmp/legacy_XN297_EMU.ino
+          cp Multiprotocol/XN297_EMU.ino /tmp/current_XN297_EMU.ino
+      - name: Host composition and packet checks
+        run: |
+          python3 tools/test_f35_diagnostic_variants.py
+          python3 tools/xn297_causal_variants.py /tmp/current_XN297_EMU.ino /tmp/d3293af_XN297_EMU.ino crc-d329 /tmp/causal.txt
+          python3 tools/xn297_causal_variants.py /tmp/current_XN297_EMU.ino /tmp/d3293af_XN297_EMU.ino whitening-current /tmp/causal.txt
+          python3 tools/xn297_causal_variants.py /tmp/current_XN297_EMU.ino /tmp/d3293af_XN297_EMU.ino incremental-current /tmp/causal.txt
+          test -s crc-d329.ino
+          test -s whitening-current.ino
+          test -s incremental-current.ino
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: 0.32.2
+      - name: Install pinned STM32 core
+        run: |
+          arduino-cli config init --additional-urls https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/master/package_multi_4in1_board_index.json
+          arduino-cli core update-index
+          arduino-cli core install multi4in1:STM32F1@1.3.1
+      - name: Generate and compile variants
+        run: |
+          set -euxo pipefail
+          export PATH="$GITHUB_WORKSPACE/buildroot/bin:$PATH"
+          BOARD="multi4in1:STM32F1:multistm32f103cb:debug_option=none"
+          source buildroot/bin/buildFunctions
+          getAllProtocols
+          opt_disable $ALL_PROTOCOLS
+          opt_enable SGF22_NRF24L01_INO
+          mkdir -p dist
+          cp Multiprotocol/_Config.h dist/Causal_AETR_Config.h
+          cp /tmp/causal.txt dist/XN297_Causal_Methods.txt
+          for variant in crc-d329 whitening-current incremental-current combined-legacy; do
+            case "$variant" in
+              crc-d329|whitening-current|incremental-current) cp "$variant.ino" Multiprotocol/XN297_EMU.ino ;;
+              combined-legacy) cp /tmp/legacy_XN297_EMU.ino Multiprotocol/XN297_EMU.ino ;;
+            esac
+            obj="/tmp/\${variant}_obj"; out="/tmp/\${variant}_export"
+            mkdir -p "$obj" "$out"
+            arduino-cli compile --fqbn "$BOARD" --build-path "$obj" --output-dir "$out" Multiprotocol
+            stem="F35_XN297_\${variant}_AETR"
+            cp "$out/Multiprotocol.ino.bin" "dist/\${stem}.bin"
+            elf=$(find "$obj" -type f -name '*.elf' | head -1)
+            cp "$elf" "dist/\${stem}.elf"
+            objdump=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-objdump | head -1)
+            nm=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-nm | head -1)
+            readelf=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-readelf | head -1)
+            "$objdump" -d -S "$elf" > "dist/\${stem}.disasm.txt"
+            "$nm" -S -C --size-sort "$elf" > "dist/\${stem}.symbols.txt"
+            "$readelf" -S -s "$elf" > "dist/\${stem}.sections.txt"
+            printf '%s final 24 bytes: ' "$variant" >> dist/PACKAGING_CHECK.txt
+            tail -c 24 "dist/\${stem}.bin" | od -An -tc -v >> dist/PACKAGING_CHECK.txt
+          done
+          cat > dist/XN297_EXECUTION_PATHS.md <<'EOF'
+          # XN297 causal isolation
+
+          crc-d329 is the d3293af computed-CRC/table-whitening stage.
+          whitening-current uses the 91199e1 computed whitening path with the
+          d3293af non-incremental CRC path. This is the controlled mixed stage.
+          incremental-current is the current 91199e1 TX/RX path.
+          combined-legacy is the legacy TX+RX path and is the cumulative control.
+
+          The d3293af and 91199e1 changes are not orthogonal upstream:
+          91199e1 introduces computed whitening and restructures CRC updates into
+          the byte-processing helpers. Therefore whitening-current and
+          incremental-current provide the separable comparison; the difference
+          between them is the incremental CRC/helper path with whitening held
+          constant.
+
+          Each binary uses the same F35 packet source, RF setup, callback schedule,
+          telemetry configuration and compact SGF22-only build. Disassembly and
+          symbol files are exported for call-path comparison. Static sizes are not
+          treated as execution-time measurements. The XN297 helper paths have
+          different loop/call structure: table variants perform indexed table
+          reads; computed variants execute the LFSR recurrence; incremental
+          variants call crc16_update while encoding/decoding each byte, whereas
+          the d329 path performs separate CRC passes. SPI register operations,
+          interrupt service behavior and wall-clock callback latency require the
+          D3/D4-controlled hardware run and are not inferred from symbol sizes.
+          EOF
+          printf 'Compiler: arduino-cli 0.32.2\\nSTM32 core: 1.3.1\\nTarget: %s\\nIntegrated source: %s\\nXN297 refs: d3293af, 91199e1, legacy cac6286\\nXN297 source unchanged in repository; variants are generated in CI.\\n' "$BOARD" "$(git rev-parse HEAD)" > dist/PROVENANCE.txt
+          arduino-cli version > dist/BUILD_INFO.txt
+          arduino-cli core list >> dist/BUILD_INFO.txt
+          (cd dist && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sayzon-f35-xn297-causal-variants
+          path: dist/
+          if-no-files-found: error
+          retention-days: 90
