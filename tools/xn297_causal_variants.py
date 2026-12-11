@@ -71,12 +71,11 @@ def main():
     Path(variant + ".ino").write_text(out)
     Path(sys.argv[4]).write_text(
         "crc-d329: d3293af computed CRC xorout with legacy table whitening.\n"
-        "whitening-current: d3293af non-incremental CRC path with 91199e1 "
-        "computed whitening.\n"
+        "whitening-current: table whitening with 91199e1 incremental CRC.\n"
         "incremental-current: 91199e1 computed whitening plus incremental CRC.\n"
         "combined-current: current TX and RX path; compare against D3/D4 controls.\n"
-        "The d3293af and 91199e1 changes are not fully orthogonal in the "
-        "upstream source; whitening-current is the controlled mixed stage.\n"
+        "The d3293af and 91199e1 changes are coupled upstream; this pair "
+        "isolates whitening, while CRC-only isolation is not claimed.\n"
     )
 
 if __name__ == "__main__":
