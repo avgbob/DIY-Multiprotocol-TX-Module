@@ -60,17 +60,17 @@ jobs:
             mkdir -p "$obj" "$out"
             arduino-cli compile --fqbn "$BOARD" --build-path "$obj" --output-dir "$out" Multiprotocol
             stem="F35_XN297_${variant}_AETR"
-            cp "$out/Multiprotocol.ino.bin" "dist/\${stem}.bin"
+            cp "$out/Multiprotocol.ino.bin" "dist/${stem}.bin"
             elf=$(find "$obj" -type f -name '*.elf' | head -1)
-            cp "$elf" "dist/\${stem}.elf"
+            cp "$elf" "dist/${stem}.elf"
             objdump=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-objdump | head -1)
             nm=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-nm | head -1)
             readelf=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-readelf | head -1)
-            "$objdump" -d -S "$elf" > "dist/\${stem}.disasm.txt"
-            "$nm" -S -C --size-sort "$elf" > "dist/\${stem}.symbols.txt"
-            "$readelf" -S -s "$elf" > "dist/\${stem}.sections.txt"
+            "$objdump" -d -S "$elf" > "dist/${stem}.disasm.txt"
+            "$nm" -S -C --size-sort "$elf" > "dist/${stem}.symbols.txt"
+            "$readelf" -S -s "$elf" > "dist/${stem}.sections.txt"
             printf '%s final 24 bytes: ' "$variant" >> dist/PACKAGING_CHECK.txt
-            tail -c 24 "dist/\${stem}.bin" | od -An -tc -v >> dist/PACKAGING_CHECK.txt
+            tail -c 24 "dist/${stem}.bin" | od -An -tc -v >> dist/PACKAGING_CHECK.txt
           done
           cat > dist/XN297_EXECUTION_PATHS.md <<'EOF'
           # XN297 causal isolation
