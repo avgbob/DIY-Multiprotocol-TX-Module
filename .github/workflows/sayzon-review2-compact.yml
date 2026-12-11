@@ -1,0 +1,51 @@
+name: SAYZON compact Review 2 control
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-review2-control:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Review 2 source
+        run: |
+          git fetch --no-tags origin sayzon-f35-review2
+          git worktree add --detach /tmp/review2 FETCH_HEAD
+          cat > /tmp/review2/Multiprotocol/_MyConfig.h <<'EOF'
+          #define MULTI_AIR
+          #undef ENABLE_PPM
+          #undef CFLIE_NRF24L01_INO
+          #undef MJXQ_CCNRF_INO
+          EOF
+      - name: Install pinned Arduino toolchain
+        uses: arduino/setup-arduino-cli@v2
+        with:
+          version: 0.32.2
+      - name: Install pinned STM32 core
+        run: |
+          arduino-cli config init --additional-urls https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/master/package_multi_4in1_board_index.json
+          arduino-cli core update-index
+          arduino-cli core install multi4in1:STM32F1@1.3.1
+      - name: Compile compact Review 2 AETR control
+        run: |
+          set -euxo pipefail
+          mkdir -p dist build
+          arduino-cli compile --fqbn multi4in1:STM32F1:multistm32f103cb:debug_option=none --build-path build --output-dir dist /tmp/review2/Multiprotocol
+          cp dist/Multiprotocol.ino.bin dist/F35_review2_compact_AETR.bin
+          ELF=$(find build -type f -name '*.elf' | head -1)
+          OBJDUMP=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-objdump | head -1)
+          NM=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-nm | head -1)
+          READELF=$(find "$HOME/.arduino15/packages/multi4in1/tools" -type f -name arm-none-eabi-readelf | head -1)
+          cp "$ELF" dist/F35_review2_compact_AETR.elf
+          "$OBJDUMP" -d -S "$ELF" > dist/F35_review2_compact_AETR.disasm.txt
+          "$NM" -S -C --size-sort "$ELF" > dist/F35_review2_compact_AETR.symbols.txt
+          "$READELF" -S -s "$ELF" > dist/F35_review2_compact_AETR.sections.txt
+          cp /tmp/review2/Multiprotocol/_Config.h dist/F35_review2_compact_AETR_Config.h
+          cp /tmp/review2/Multiprotocol/_MyConfig.h dist/F35_review2_compact_AETR_MyConfig.h
+          printf 'Review 2 source: %s\nConfiguration: STM32 4-in-1; AIR; AETR; multi4in1:STM32F1:multistm32f103cb:debug_option=none\nCompiler: arduino-cli 0.32.2; core multi4in1:STM32F1 1.3.1\nXN297: unchanged\n' "$(cd /tmp/review2 && git rev-parse HEAD)" > dist/F35_review2_compact_PROVENANCE.txt
+          (cd dist && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f35-review2-compact-aetr
+          path: dist/
