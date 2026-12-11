@@ -1,6 +1,9 @@
 name: SAYZON compact Review 2 control
 
 on:
+  push:
+    branches:
+      - sayzon-f35-sgf22-integrated
   workflow_dispatch:
 
 jobs:
