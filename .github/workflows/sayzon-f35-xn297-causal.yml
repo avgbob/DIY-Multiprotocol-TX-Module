@@ -12,9 +12,11 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Fetch XN297 reference commits
         run: |
-          git fetch --no-tags origin sayzon-f35-review2 sayzon-f35-diagnostic-isolation d3293af cac628697a4935f563d587900c8ae41d4c31b6e6
+          git fetch --no-tags origin sayzon-f35-review2 sayzon-f35-diagnostic-isolation
           git show origin/sayzon-f35-diagnostic-isolation:tools/test_f35_diagnostic_variants.py > tools/test_f35_diagnostic_variants.py
           git show d3293af:Multiprotocol/XN297_EMU.ino > /tmp/d3293af_XN297_EMU.ino
           git show cac628697a4935f563d587900c8ae41d4c31b6e6:Multiprotocol/XN297_EMU.ino > /tmp/legacy_XN297_EMU.ino
