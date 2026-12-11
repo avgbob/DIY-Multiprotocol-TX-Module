@@ -15,12 +15,14 @@ jobs:
         run: |
           git fetch --no-tags origin sayzon-f35-review2
           git worktree add --detach /tmp/review2 FETCH_HEAD
-          cat > /tmp/review2/Multiprotocol/_MyConfig.h <<'EOF'
-          #define MULTI_AIR
-          #undef ENABLE_PPM
-          #undef CFLIE_NRF24L01_INO
-          #undef MJXQ_CCNRF_INO
-          EOF
+          export PATH="$GITHUB_WORKSPACE/buildroot/bin:$PATH"
+          cd /tmp/review2
+          BOARD="multi4in1:STM32F1:multistm32f103cb:debug_option=none"
+          source "$GITHUB_WORKSPACE/buildroot/bin/buildFunctions"
+          getAllProtocols
+          opt_disable $ALL_PROTOCOLS
+          opt_enable SGF22_NRF24L01_INO
+          cd "$GITHUB_WORKSPACE"
       - name: Install pinned Arduino toolchain
         uses: arduino/setup-arduino-cli@v2
         with:
@@ -45,7 +47,6 @@ jobs:
           "$NM" -S -C --size-sort "$ELF" > dist/F35_review2_compact_AETR.symbols.txt
           "$READELF" -S -s "$ELF" > dist/F35_review2_compact_AETR.sections.txt
           cp /tmp/review2/Multiprotocol/_Config.h dist/F35_review2_compact_AETR_Config.h
-          cp /tmp/review2/Multiprotocol/_MyConfig.h dist/F35_review2_compact_AETR_MyConfig.h
           printf 'Review 2 source: %s\nConfiguration: STM32 4-in-1; AIR; AETR; multi4in1:STM32F1:multistm32f103cb:debug_option=none\nCompiler: arduino-cli 0.32.2; core multi4in1:STM32F1 1.3.1\nXN297: unchanged\n' "$(cd /tmp/review2 && git rev-parse HEAD)" > dist/F35_review2_compact_PROVENANCE.txt
           (cd dist && sha256sum * > SHA256SUMS)
       - uses: actions/upload-artifact@v4
