@@ -49,7 +49,8 @@ static void __attribute__((unused)) XN297_scramble_init()
 }
 
 """
-    crc_marker = current.index("// XN297 CRC:", start)\n    return current[:start] + header + current[crc_marker:]
+    crc_marker = current.index("// XN297 CRC:", start)
+    return current[:start] + header + current[crc_marker:]
 
 def main():
     if len(sys.argv) != 5:
