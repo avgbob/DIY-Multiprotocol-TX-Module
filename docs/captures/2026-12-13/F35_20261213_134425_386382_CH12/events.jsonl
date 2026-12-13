@@ -1,0 +1,13 @@
+{"type": "session_start", "step": "", "note": "", "offset": 0, "host_monotonic_ns_since_start": 0, "host_utc": "2026-12-13T18:47:38.287050+00:00"}
+{"type": "start", "step": "baseline", "note": "", "offset": 66782, "host_monotonic_ns_since_start": 41328000000, "host_utc": "2026-12-13T18:48:19.607619+00:00"}
+{"type": "end", "step": "baseline", "note": "", "offset": 112121, "host_monotonic_ns_since_start": 57219000000, "host_utc": "2026-12-13T18:48:35.504565+00:00"}
+{"type": "observation", "step": "baseline", "note": "", "offset": 159317, "host_monotonic_ns_since_start": 73906000000, "host_utc": "2026-12-13T18:48:52.191380+00:00"}
+{"type": "start", "step": "search_hold", "note": "", "offset": 375621, "host_monotonic_ns_since_start": 202016000000, "host_utc": "2026-12-13T18:51:00.291498+00:00"}
+{"type": "end", "step": "search_hold", "note": "", "offset": 403575, "host_monotonic_ns_since_start": 233406000000, "host_utc": "2026-12-13T18:51:31.683885+00:00"}
+{"type": "observation", "step": "search_hold", "note": "", "offset": 405047, "host_monotonic_ns_since_start": 236016000000, "host_utc": "2026-12-13T18:51:34.301114+00:00"}
+{"type": "start", "step": "search_exit", "note": "", "offset": 448431, "host_monotonic_ns_since_start": 352656000000, "host_utc": "2026-12-13T18:53:30.935070+00:00"}
+{"type": "end", "step": "search_exit", "note": "", "offset": 528140, "host_monotonic_ns_since_start": 428203000000, "host_utc": "2026-12-13T18:54:46.485675+00:00"}
+{"type": "observation", "step": "search_exit", "note": "", "offset": 543793, "host_monotonic_ns_since_start": 433047000000, "host_utc": "2026-12-13T18:54:51.323999+00:00"}
+{"type": "start", "step": "throttle_trim_center", "note": "", "offset": 626299, "host_monotonic_ns_since_start": 459656000000, "host_utc": "2026-12-13T18:55:17.935903+00:00"}
+{"type": "end", "step": "throttle_trim_center", "note": "", "offset": 688267, "host_monotonic_ns_since_start": 478672000000, "host_utc": "2026-12-13T18:55:36.948429+00:00"}
+{"type": "observation", "step": "throttle_trim_center", "note": "", "offset": 713973, "host_monotonic_ns_since_start": 487016000000, "host_utc": "2026-12-13T18:55:45.301307+00:00"}

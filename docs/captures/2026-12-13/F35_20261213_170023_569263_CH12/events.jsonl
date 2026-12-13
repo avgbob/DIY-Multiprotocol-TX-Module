@@ -1,0 +1,2 @@
+{"type": "session_start", "step": "", "note": "", "offset": 0, "host_monotonic_ns_since_start": 16000000, "host_utc": "2026-12-13T22:00:54.037845+00:00"}
+{"type": "session_end", "step": "", "note": "", "offset": 30, "host_monotonic_ns_since_start": 9172000000, "host_utc": "2026-12-13T22:01:03.198575+00:00"}

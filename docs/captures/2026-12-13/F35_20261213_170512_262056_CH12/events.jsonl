@@ -1,0 +1,20 @@
+{"type": "session_start", "step": "", "note": "", "offset": 0, "host_monotonic_ns_since_start": 15000000, "host_utc": "2026-12-13T22:05:13.586585+00:00"}
+{"type": "start", "step": "01_shoulder hold", "note": "", "offset": 39895, "host_monotonic_ns_since_start": 11172000000, "host_utc": "2026-12-13T22:05:24.744753+00:00"}
+{"type": "end", "step": "01_shoulder hold", "note": "", "offset": 89703, "host_monotonic_ns_since_start": 24547000000, "host_utc": "2026-12-13T22:05:38.118997+00:00"}
+{"type": "observation", "step": "01_shoulder hold", "note": "shulder hold elevator goes up and stays up prob a stunt mode", "offset": 160665, "host_monotonic_ns_since_start": 42828000000, "host_utc": "2026-12-13T22:05:56.398294+00:00"}
+{"type": "start", "step": "02_shoulder hold again", "note": "", "offset": 203081, "host_monotonic_ns_since_start": 54344000000, "host_utc": "2026-12-13T22:06:07.924782+00:00"}
+{"type": "end", "step": "02_shoulder hold again", "note": "", "offset": 237519, "host_monotonic_ns_since_start": 63172000000, "host_utc": "2026-12-13T22:06:16.755741+00:00"}
+{"type": "observation", "step": "02_shoulder hold again", "note": "exits that mode", "offset": 267088, "host_monotonic_ns_since_start": 70797000000, "host_utc": "2026-12-13T22:06:24.366395+00:00"}
+{"type": "start", "step": "03_throttle trim hold", "note": "", "offset": 344206, "host_monotonic_ns_since_start": 89828000000, "host_utc": "2026-12-13T22:06:43.410831+00:00"}
+{"type": "end", "step": "03_throttle trim hold", "note": "", "offset": 507669, "host_monotonic_ns_since_start": 131531000000, "host_utc": "2026-12-13T22:07:25.099857+00:00"}
+{"type": "observation", "step": "03_throttle trim hold", "note": "", "offset": 514357, "host_monotonic_ns_since_start": 133109000000, "host_utc": "2026-12-13T22:07:26.680925+00:00"}
+{"type": "start", "step": "04_three position switch pos 0", "note": "", "offset": 615059, "host_monotonic_ns_since_start": 156359000000, "host_utc": "2026-12-13T22:07:49.931231+00:00"}
+{"type": "end", "step": "04_three position switch pos 0", "note": "", "offset": 639171, "host_monotonic_ns_since_start": 161797000000, "host_utc": "2026-12-13T22:07:55.373478+00:00"}
+{"type": "observation", "step": "04_three position switch pos 0", "note": "", "offset": 644803, "host_monotonic_ns_since_start": 163062000000, "host_utc": "2026-12-13T22:07:56.635243+00:00"}
+{"type": "start", "step": "05_pos 1", "note": "", "offset": 692618, "host_monotonic_ns_since_start": 174062000000, "host_utc": "2026-12-13T22:08:07.637834+00:00"}
+{"type": "end", "step": "05_pos 1", "note": "", "offset": 725534, "host_monotonic_ns_since_start": 184281000000, "host_utc": "2026-12-13T22:08:17.857269+00:00"}
+{"type": "observation", "step": "05_pos 1", "note": "", "offset": 730374, "host_monotonic_ns_since_start": 185328000000, "host_utc": "2026-12-13T22:08:18.907661+00:00"}
+{"type": "start", "step": "06_pos 2", "note": "", "offset": 795054, "host_monotonic_ns_since_start": 199484000000, "host_utc": "2026-12-13T22:08:33.063825+00:00"}
+{"type": "end", "step": "06_pos 2", "note": "", "offset": 824360, "host_monotonic_ns_since_start": 207062000000, "host_utc": "2026-12-13T22:08:40.636641+00:00"}
+{"type": "observation", "step": "06_pos 2", "note": "", "offset": 837296, "host_monotonic_ns_since_start": 210062000000, "host_utc": "2026-12-13T22:08:43.639115+00:00"}
+{"type": "session_end", "step": "", "note": "", "offset": 864753, "host_monotonic_ns_since_start": 216531000000, "host_utc": "2026-12-13T22:08:50.113547+00:00"}

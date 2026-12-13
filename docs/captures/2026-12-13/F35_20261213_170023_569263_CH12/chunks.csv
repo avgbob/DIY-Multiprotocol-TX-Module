@@ -1,0 +1,3 @@
+start_offset,end_offset_exclusive,host_monotonic_ns_since_start,host_utc
+0,1,3516000000,2026-12-13T22:00:57.537717+00:00
+1,30,3516000000,2026-12-13T22:00:57.537717+00:00

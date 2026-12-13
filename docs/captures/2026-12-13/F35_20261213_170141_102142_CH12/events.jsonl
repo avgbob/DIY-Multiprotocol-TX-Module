@@ -1,0 +1,17 @@
+{"type": "session_start", "step": "", "note": "", "offset": 0, "host_monotonic_ns_since_start": 16000000, "host_utc": "2026-12-13T22:01:44.121475+00:00"}
+{"type": "start", "step": "01_manual_baseline", "note": "", "offset": 0, "host_monotonic_ns_since_start": 14906000000, "host_utc": "2026-12-13T22:01:59.007483+00:00"}
+{"type": "end", "step": "01_manual_baseline", "note": "", "offset": 0, "host_monotonic_ns_since_start": 17797000000, "host_utc": "2026-12-13T22:02:01.910053+00:00"}
+{"type": "observation", "step": "01_manual_baseline", "note": "", "offset": 0, "host_monotonic_ns_since_start": 19516000000, "host_utc": "2026-12-13T22:02:03.626249+00:00"}
+{"type": "start", "step": "02_no signal aircraft beep", "note": "", "offset": 29, "host_monotonic_ns_since_start": 35781000000, "host_utc": "2026-12-13T22:02:19.881901+00:00"}
+{"type": "end", "step": "02_no signal aircraft beep", "note": "", "offset": 29, "host_monotonic_ns_since_start": 44391000000, "host_utc": "2026-12-13T22:02:28.502462+00:00"}
+{"type": "observation", "step": "02_no signal aircraft beep", "note": "signal", "offset": 13580, "host_monotonic_ns_since_start": 71141000000, "host_utc": "2026-12-13T22:02:55.246782+00:00"}
+{"type": "start", "step": "03_prearm", "note": "", "offset": 63167, "host_monotonic_ns_since_start": 86938000000, "host_utc": "2026-12-13T22:03:11.038655+00:00"}
+{"type": "end", "step": "03_prearm", "note": "", "offset": 76720, "host_monotonic_ns_since_start": 90797000000, "host_utc": "2026-12-13T22:03:14.897790+00:00"}
+{"type": "observation", "step": "03_prearm", "note": "", "offset": 82704, "host_monotonic_ns_since_start": 92438000000, "host_utc": "2026-12-13T22:03:16.549181+00:00"}
+{"type": "start", "step": "04_arm", "note": "", "offset": 102305, "host_monotonic_ns_since_start": 98828000000, "host_utc": "2026-12-13T22:03:22.940056+00:00"}
+{"type": "end", "step": "04_arm", "note": "", "offset": 155045, "host_monotonic_ns_since_start": 114625000000, "host_utc": "2026-12-13T22:03:38.729568+00:00"}
+{"type": "observation", "step": "04_arm", "note": "armed and a bit of throttle", "offset": 182798, "host_monotonic_ns_since_start": 124219000000, "host_utc": "2026-12-13T22:03:48.320344+00:00"}
+{"type": "start", "step": "05_shoulder press", "note": "", "offset": 282715, "host_monotonic_ns_since_start": 154766000000, "host_utc": "2026-12-13T22:04:18.872073+00:00"}
+{"type": "end", "step": "05_shoulder press", "note": "", "offset": 368872, "host_monotonic_ns_since_start": 183641000000, "host_utc": "2026-12-13T22:04:47.745425+00:00"}
+{"type": "observation", "step": "05_shoulder press", "note": "shoulder presses with ail elev input", "offset": 408511, "host_monotonic_ns_since_start": 196000000000, "host_utc": "2026-12-13T22:05:00.105193+00:00"}
+{"type": "session_end", "step": "", "note": "", "offset": 411680, "host_monotonic_ns_since_start": 196828000000, "host_utc": "2026-12-13T22:05:00.934540+00:00"}
