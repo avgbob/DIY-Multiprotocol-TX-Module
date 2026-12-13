@@ -1,6 +1,6 @@
 # SAYZON F35 — 2026-12-13 guided stock-transmitter captures
 
-Research only; no production firmware changes. Stock TX2 flight address 55 08 00 B1 FD. The original archive `F35_20261213_140724_906838_CH12.zip` was supplied by the operator; expected location is alongside this README. **Archive bytes are pending import into GitHub**; this document records verified provenance rather than claiming the archive is already present remotely.
+Research only; no production firmware changes. Stock TX2 flight address 55 08 00 B1 FD. The original archive `F35_20261213_140724_906838_CH12.zip` and 29 extracted session files were added alongside this README in commit [`32ea50d`](https://github.com/avgbob/DIY-Multiprotocol-TX-Module/commit/32ea50da7bad94c5695ef487d1674b9eeddd824b). The remote commit and 30-file addition were verified; the checksums below record the original supplied archive and files, not a fresh byte-for-byte verification of the remote copies.
 
 Archive SHA-256: `e8db9dd75b3da288bc593b25d42b9fd432385bbcf96c8f86a66f9f6c11101d0f`. ZIP integrity check passed. Six directories, 29 files, 18,034,276 uncompressed bytes. Preserve the original ZIP, including raw dump, host arrival timing chunks, event annotations, metadata, and available summaries. The 134425 session has no summary.json. All labels say CH12 but the actual dump shows channels 27 or 12.
 
