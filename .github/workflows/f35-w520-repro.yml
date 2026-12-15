@@ -1,0 +1,95 @@
+# F35 V11: pinned arduino-cli build in the exact bench-tested (W520) configuration, compared byte-for-byte
+# with the locally reproduced binaries. Separate from the upstream workflow; runs only on this branch.
+name: F35 V11 W520-configuration reproduction
+
+on:
+  push:
+    branches:
+      - ci-f35-v11-w520-repro
+  workflow_dispatch:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - source: "7c1116f9496b3a83a8c61e90e96d82eb38143a68"   # V11 branch head
+            name: V11
+            order: AETR
+            expected: c47958a66827f7354a88a8c58f958809302f42d0460d2cdb738d9bc67eafa14d
+          - source: "7c1116f9496b3a83a8c61e90e96d82eb38143a68"
+            name: V11
+            order: RETA
+            expected: 9e90c44d5dc3db10a737f60f23be8c42d18285903061e5b9cd22b2dde6d64525
+          - source: "7c1116f9496b3a83a8c61e90e96d82eb38143a68"
+            name: V11
+            order: TAER
+            expected: 0b8dcb674ad47bd9eb985b4acdc21459e49888ccefe8671cf8ba5d2c7f7460f0
+          - source: "266791e6fbd6d0d97c9e57ca87cd606b48ff46bc"   # bench-tested W520 source
+            name: W520
+            order: AETR
+            expected: c47958a66827f7354a88a8c58f958809302f42d0460d2cdb738d9bc67eafa14d
+    name: "${{ matrix.name }} ${{ matrix.order }}"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.source }}
+
+      - name: Install Arduino CLI (same pin as upstream CI)
+        uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "0.32.2"
+
+      - name: Install multi4in1 STM32F1 1.3.1
+        run: |
+          arduino-cli config init --additional-urls https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/master/package_multi_4in1_board_index.json
+          arduino-cli core update-index
+          arduino-cli core install multi4in1:STM32F1@1.3.1
+          arduino-cli core list
+
+      - name: W520 configuration
+        run: |
+          printf '#define MULTI_AIR\n#undef ENABLE_PPM\n#undef CFLIE_NRF24L01_INO\n#undef MJXQ_CCNRF_INO\n' > Multiprotocol/_MyConfig.h
+          python3 - Multiprotocol/_Config.h ${{ matrix.order }} <<'PY'
+          import re, sys
+          p, order = sys.argv[1], sys.argv[2]; s = open(p, newline='').read()
+          s, n = re.subn(r"(?m)^#define (AETR|RETA|TAER|ETAR)[ \t]*$", "#define " + order, s); assert n == 1
+          s, n = re.subn(r"(?m)^[ \t]*//[ \t]*#define USE_MY_CONFIG\b[^\r\n]*", "#define USE_MY_CONFIG", s); assert n == 1
+          open(p, "w", newline='').write(s)
+          PY
+          git diff --stat
+          git hash-object Multiprotocol/SGF22_nrf24l01.ino Multiprotocol/XN297_EMU.ino
+
+      - name: Compile
+        run: |
+          set -o pipefail
+          arduino-cli compile -v -b multi4in1:STM32F1:multistm32f103cb:debug_option=none Multiprotocol/Multiprotocol.ino --build-path build 2>&1 | tee compile.log
+
+      - name: Check link, size and bytes
+        run: |
+          if grep -E "undefined reference to|undefined symbol" compile.log; then echo "::error::unresolved symbols"; exit 1; fi
+          TC=$(ls -d ~/.arduino15/packages/multi4in1/tools/xpack-arm-none-eabi-gcc/*/bin)
+          $TC/arm-none-eabi-size build/Multiprotocol.ino.elf | tee size.txt
+          sha256sum build/Multiprotocol.ino.bin | tee sha256.txt
+          tail -c 24 build/Multiprotocol.ino.bin | strings
+          got=$(cut -d' ' -f1 sha256.txt)
+          echo "expected ${{ matrix.expected }}"
+          echo "got      $got"
+          if [ "$got" = "${{ matrix.expected }}" ]; then echo "BYTE-IDENTICAL"; else echo "::warning::compiled but NOT byte-identical to the local reproduction"; echo "DIFFERENT" > differs.txt; fi
+
+      - name: Keep build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: F35-${{ matrix.name }}-${{ matrix.order }}
+          path: |
+            compile.log
+            size.txt
+            sha256.txt
+            build/Multiprotocol.ino.bin
+            build/Multiprotocol.ino.elf
+            build/Multiprotocol.ino.map
+            build/preproc/ctags_target_for_gcc_minus_e.cpp
+            build/sketch/Multiprotocol.ino.cpp
