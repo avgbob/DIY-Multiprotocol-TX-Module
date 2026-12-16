@@ -147,10 +147,13 @@ static void __attribute__((unused)) F35_build_control_packet()
 	packet[8] = 0x42;
 }
 
+// A/B experiment B: ascending frequency order (table indices 0,2,1,3)
+static const uint8_t F35_hop_order[4] = { 0, 2, 1, 3 };
+
 static void __attribute__((unused)) F35_send_control()
 {
 	if(!(packet_count & 1))
-		XN297_RFChannel(hopping_frequency[(packet_count >> 1) & 3]);
+		XN297_RFChannel(hopping_frequency[F35_hop_order[(packet_count >> 1) & 3]]);
 	F35_build_control_packet();
 	XN297_SetPower();
 	XN297_SetTxRxMode(TX_EN);
