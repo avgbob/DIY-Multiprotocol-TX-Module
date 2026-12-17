@@ -1,0 +1,361 @@
+sub_protocol	id_bytes_2_3	bind_start	events	result	note
+0	0892	0	9704	identical	
+0	0892	1	9704	identical	
+0	08B1	0	9704	identical	
+0	08B1	1	9704	identical	
+0	088E	0	9704	identical	
+0	088E	1	9704	identical	
+0	0897	0	9704	identical	
+0	0897	1	9704	identical	
+0	0893	0	9704	identical	
+0	0893	1	9704	identical	
+0	2F3D	0	9704	identical	
+0	2F3D	1	9704	identical	
+0	8892	0	9704	identical	
+0	8892	1	9704	identical	
+0	0000	0	9704	identical	
+0	0000	1	9704	identical	
+0	FFFF	0	9704	identical	
+0	FFFF	1	9704	identical	
+0	D1F0	0	9704	identical	
+0	D1F0	1	9704	identical	
+0	1234	0	9704	identical	
+0	1234	1	9704	identical	
+0	2F3E	0	9704	identical	
+0	2F3E	1	9704	identical	
+0	2F3F	0	9704	identical	
+0	2F3F	1	9704	identical	
+0	2F40	0	9704	identical	
+0	2F40	1	9704	identical	
+0	2F41	0	9704	identical	
+0	2F41	1	9704	identical	
+0	2F42	0	9704	identical	
+0	2F42	1	9704	identical	
+0	2F43	0	9704	identical	
+0	2F43	1	9704	identical	
+0	2F44	0	9704	identical	
+0	2F44	1	9704	identical	
+0	2F45	0	9704	identical	
+0	2F45	1	9704	identical	
+0	2F46	0	9704	identical	
+0	2F46	1	9704	identical	
+0	2F47	0	9704	identical	
+0	2F47	1	9704	identical	
+0	2F48	0	9704	identical	
+0	2F48	1	9704	identical	
+0	2F49	0	9704	identical	
+0	2F49	1	9704	identical	
+0	2F4A	0	9704	identical	
+0	2F4A	1	9704	identical	
+0	2F4B	0	9704	identical	
+0	2F4B	1	9704	identical	
+0	2F4C	0	9704	identical	
+0	2F4C	1	9704	identical	
+0	2F4D	0	9704	identical	
+0	2F4D	1	9704	identical	
+0	2F4E	0	9704	identical	
+0	2F4E	1	9704	identical	
+0	2F4F	0	9704	identical	
+0	2F4F	1	9704	identical	
+0	2F50	0	9704	identical	
+0	2F50	1	9704	identical	
+1	0892	0	9704	identical	
+1	0892	1	9704	identical	
+1	08B1	0	9704	identical	
+1	08B1	1	9704	identical	
+1	088E	0	9704	identical	
+1	088E	1	9704	identical	
+1	0897	0	9704	identical	
+1	0897	1	9704	identical	
+1	0893	0	9704	identical	
+1	0893	1	9704	identical	
+1	2F3D	0	9704	identical	
+1	2F3D	1	9704	identical	
+1	8892	0	9704	identical	
+1	8892	1	9704	identical	
+1	0000	0	9704	identical	
+1	0000	1	9704	identical	
+1	FFFF	0	9704	identical	
+1	FFFF	1	9704	identical	
+1	D1F0	0	9704	identical	
+1	D1F0	1	9704	identical	
+1	1234	0	9704	identical	
+1	1234	1	9704	identical	
+1	2F3E	0	9704	identical	
+1	2F3E	1	9704	identical	
+1	2F3F	0	9704	identical	
+1	2F3F	1	9704	identical	
+1	2F40	0	9704	identical	
+1	2F40	1	9704	identical	
+1	2F41	0	9704	identical	
+1	2F41	1	9704	identical	
+1	2F42	0	9704	identical	
+1	2F42	1	9704	identical	
+1	2F43	0	9704	identical	
+1	2F43	1	9704	identical	
+1	2F44	0	9704	identical	
+1	2F44	1	9704	identical	
+1	2F45	0	9704	identical	
+1	2F45	1	9704	identical	
+1	2F46	0	9704	identical	
+1	2F46	1	9704	identical	
+1	2F47	0	9704	identical	
+1	2F47	1	9704	identical	
+1	2F48	0	9704	identical	
+1	2F48	1	9704	identical	
+1	2F49	0	9704	identical	
+1	2F49	1	9704	identical	
+1	2F4A	0	9704	identical	
+1	2F4A	1	9704	identical	
+1	2F4B	0	9704	identical	
+1	2F4B	1	9704	identical	
+1	2F4C	0	9704	identical	
+1	2F4C	1	9704	identical	
+1	2F4D	0	9704	identical	
+1	2F4D	1	9704	identical	
+1	2F4E	0	9704	identical	
+1	2F4E	1	9704	identical	
+1	2F4F	0	9704	identical	
+1	2F4F	1	9704	identical	
+1	2F50	0	9704	identical	
+1	2F50	1	9704	identical	
+2	0892	0	9704	identical	
+2	0892	1	9704	identical	
+2	08B1	0	9704	identical	
+2	08B1	1	9704	identical	
+2	088E	0	9704	identical	
+2	088E	1	9704	identical	
+2	0897	0	9704	identical	
+2	0897	1	9704	identical	
+2	0893	0	9704	identical	
+2	0893	1	9704	identical	
+2	2F3D	0	9704	identical	
+2	2F3D	1	9704	identical	
+2	8892	0	9704	identical	
+2	8892	1	9704	identical	
+2	0000	0	9704	identical	
+2	0000	1	9704	identical	
+2	FFFF	0	9704	identical	
+2	FFFF	1	9704	identical	
+2	D1F0	0	9704	identical	
+2	D1F0	1	9704	identical	
+2	1234	0	9704	identical	
+2	1234	1	9704	identical	
+2	2F3E	0	9704	identical	
+2	2F3E	1	9704	identical	
+2	2F3F	0	9704	identical	
+2	2F3F	1	9704	identical	
+2	2F40	0	9704	identical	
+2	2F40	1	9704	identical	
+2	2F41	0	9704	identical	
+2	2F41	1	9704	identical	
+2	2F42	0	9704	identical	
+2	2F42	1	9704	identical	
+2	2F43	0	9704	identical	
+2	2F43	1	9704	identical	
+2	2F44	0	9704	identical	
+2	2F44	1	9704	identical	
+2	2F45	0	9704	identical	
+2	2F45	1	9704	identical	
+2	2F46	0	9704	identical	
+2	2F46	1	9704	identical	
+2	2F47	0	9704	identical	
+2	2F47	1	9704	identical	
+2	2F48	0	9704	identical	
+2	2F48	1	9704	identical	
+2	2F49	0	9704	identical	
+2	2F49	1	9704	identical	
+2	2F4A	0	9704	identical	
+2	2F4A	1	9704	identical	
+2	2F4B	0	9704	identical	
+2	2F4B	1	9704	identical	
+2	2F4C	0	9704	identical	
+2	2F4C	1	9704	identical	
+2	2F4D	0	9704	identical	
+2	2F4D	1	9704	identical	
+2	2F4E	0	9704	identical	
+2	2F4E	1	9704	identical	
+2	2F4F	0	9704	identical	
+2	2F4F	1	9704	identical	
+2	2F50	0	9704	identical	
+2	2F50	1	9704	identical	
+3	0892	0	9704	identical	
+3	0892	1	9704	identical	
+3	08B1	0	9704	identical	
+3	08B1	1	9704	identical	
+3	088E	0	9704	identical	
+3	088E	1	9704	identical	
+3	0897	0	9704	identical	
+3	0897	1	9704	identical	
+3	0893	0	9704	identical	
+3	0893	1	9704	identical	
+3	2F3D	0	9704	identical	
+3	2F3D	1	9704	identical	
+3	8892	0	9704	identical	
+3	8892	1	9704	identical	
+3	0000	0	9704	identical	
+3	0000	1	9704	identical	
+3	FFFF	0	9704	identical	
+3	FFFF	1	9704	identical	
+3	D1F0	0	9704	identical	
+3	D1F0	1	9704	identical	
+3	1234	0	9704	identical	
+3	1234	1	9704	identical	
+3	2F3E	0	9704	identical	
+3	2F3E	1	9704	identical	
+3	2F3F	0	9704	identical	
+3	2F3F	1	9704	identical	
+3	2F40	0	9704	identical	
+3	2F40	1	9704	identical	
+3	2F41	0	9704	identical	
+3	2F41	1	9704	identical	
+3	2F42	0	9704	identical	
+3	2F42	1	9704	identical	
+3	2F43	0	9704	identical	
+3	2F43	1	9704	identical	
+3	2F44	0	9704	identical	
+3	2F44	1	9704	identical	
+3	2F45	0	9704	identical	
+3	2F45	1	9704	identical	
+3	2F46	0	9704	identical	
+3	2F46	1	9704	identical	
+3	2F47	0	9704	identical	
+3	2F47	1	9704	identical	
+3	2F48	0	9704	identical	
+3	2F48	1	9704	identical	
+3	2F49	0	9704	identical	
+3	2F49	1	9704	identical	
+3	2F4A	0	9704	identical	
+3	2F4A	1	9704	identical	
+3	2F4B	0	9704	identical	
+3	2F4B	1	9704	identical	
+3	2F4C	0	9704	identical	
+3	2F4C	1	9704	identical	
+3	2F4D	0	9704	identical	
+3	2F4D	1	9704	identical	
+3	2F4E	0	9704	identical	
+3	2F4E	1	9704	identical	
+3	2F4F	0	9704	identical	
+3	2F4F	1	9704	identical	
+3	2F50	0	9704	identical	
+3	2F50	1	9704	identical	
+4	0892	0	9704	identical	
+4	0892	1	9704	identical	
+4	08B1	0	9704	identical	
+4	08B1	1	9704	identical	
+4	088E	0	9704	identical	
+4	088E	1	9704	identical	
+4	0897	0	9704	identical	
+4	0897	1	9704	identical	
+4	0893	0	9704	identical	
+4	0893	1	9704	identical	
+4	2F3D	0	9704	identical	
+4	2F3D	1	9704	identical	
+4	8892	0	9704	identical	
+4	8892	1	9704	identical	
+4	0000	0	9704	identical	
+4	0000	1	9704	identical	
+4	FFFF	0	9704	identical	
+4	FFFF	1	9704	identical	
+4	D1F0	0	9704	identical	
+4	D1F0	1	9704	identical	
+4	1234	0	9704	identical	
+4	1234	1	9704	identical	
+4	2F3E	0	9704	identical	
+4	2F3E	1	9704	identical	
+4	2F3F	0	9704	identical	
+4	2F3F	1	9704	identical	
+4	2F40	0	9704	identical	
+4	2F40	1	9704	identical	
+4	2F41	0	9704	identical	
+4	2F41	1	9704	identical	
+4	2F42	0	9704	identical	
+4	2F42	1	9704	identical	
+4	2F43	0	9704	identical	
+4	2F43	1	9704	identical	
+4	2F44	0	9704	identical	
+4	2F44	1	9704	identical	
+4	2F45	0	9704	identical	
+4	2F45	1	9704	identical	
+4	2F46	0	9704	identical	
+4	2F46	1	9704	identical	
+4	2F47	0	9704	identical	
+4	2F47	1	9704	identical	
+4	2F48	0	9704	identical	
+4	2F48	1	9704	identical	
+4	2F49	0	9704	identical	
+4	2F49	1	9704	identical	
+4	2F4A	0	9704	identical	
+4	2F4A	1	9704	identical	
+4	2F4B	0	9704	identical	
+4	2F4B	1	9704	identical	
+4	2F4C	0	9704	identical	
+4	2F4C	1	9704	identical	
+4	2F4D	0	9704	identical	
+4	2F4D	1	9704	identical	
+4	2F4E	0	9704	identical	
+4	2F4E	1	9704	identical	
+4	2F4F	0	9704	identical	
+4	2F4F	1	9704	identical	
+4	2F50	0	9704	identical	
+4	2F50	1	9704	identical	
+5	0892	0	8506	F35 ok	lines differing 250, all RFCH; V11 24-55-39-71 -> V13 24-39-55-71
+5	0892	1	8524	F35 ok	lines differing 248, all RFCH; V11 24-55-39-71 -> V13 24-39-55-71
+5	08B1	0	8506	F35 ok	lines differing 375, all RFCH; V11 12-42-27-57 -> V13 12-57-42-27
+5	08B1	1	8524	F35 ok	lines differing 372, all RFCH; V11 12-42-27-57 -> V13 12-57-42-27
+5	088E	0	8506	F35 ok	lines differing 250, all RFCH; V11 12-42-27-57 -> V13 12-27-42-57
+5	088E	1	8524	F35 ok	lines differing 248, all RFCH; V11 12-42-27-57 -> V13 12-27-42-57
+5	0897	0	8506	F35 ok	lines differing 250, all RFCH; V11 24-55-39-71 -> V13 24-71-39-55
+5	0897	1	8524	F35 ok	lines differing 248, all RFCH; V11 24-55-39-71 -> V13 24-71-39-55
+5	0893	0	8506	F35 ok	lines differing 250, all RFCH; V11 12-42-27-57 -> V13 12-57-27-42
+5	0893	1	8524	F35 ok	lines differing 248, all RFCH; V11 12-42-27-57 -> V13 12-57-27-42
+5	2F3D	0	8506	F35 ok	lines differing 0, all RFCH; V11 21-52-36-68 -> V13 21-52-36-68
+5	2F3D	1	8524	F35 ok	lines differing 0, all RFCH; V11 21-52-36-68 -> V13 21-52-36-68
+5	8892	0	8506	F35 ok	lines differing 250, all RFCH; V11 15-45-30-61 -> V13 15-30-45-61
+5	8892	1	8524	F35 ok	lines differing 248, all RFCH; V11 15-45-30-61 -> V13 15-30-45-61
+5	0000	0	8506	F35 ok	lines differing 0, all RFCH; V11 12-42-27-57 -> V13 12-42-27-57
+5	0000	1	8524	F35 ok	lines differing 0, all RFCH; V11 12-42-27-57 -> V13 12-42-27-57
+5	FFFF	0	8506	F35 ok	lines differing 250, all RFCH; V11 24-55-39-71 -> V13 24-39-55-71
+5	FFFF	1	8524	F35 ok	lines differing 248, all RFCH; V11 24-55-39-71 -> V13 24-39-55-71
+5	D1F0	0	8506	F35 ok	lines differing 375, all RFCH; V11 21-52-36-68 -> V13 21-68-52-36
+5	D1F0	1	8524	F35 ok	lines differing 372, all RFCH; V11 21-52-36-68 -> V13 21-68-52-36
+5	1234	0	8506	F35 ok	lines differing 250, all RFCH; V11 12-42-27-57 -> V13 12-27-42-57
+5	1234	1	8524	F35 ok	lines differing 248, all RFCH; V11 12-42-27-57 -> V13 12-27-42-57
+5	2F3E	0	8506	F35 ok	lines differing 375, all RFCH; V11 24-55-39-71 -> V13 24-71-55-39
+5	2F3E	1	8524	F35 ok	lines differing 372, all RFCH; V11 24-55-39-71 -> V13 24-71-55-39
+5	2F3F	0	8506	F35 ok	lines differing 250, all RFCH; V11 12-42-27-57 -> V13 12-27-42-57
+5	2F3F	1	8524	F35 ok	lines differing 248, all RFCH; V11 12-42-27-57 -> V13 12-27-42-57
+5	2F40	0	8506	F35 ok	lines differing 250, all RFCH; V11 15-45-30-61 -> V13 15-61-30-45
+5	2F40	1	8524	F35 ok	lines differing 248, all RFCH; V11 15-45-30-61 -> V13 15-61-30-45
+5	2F41	0	8506	F35 ok	lines differing 0, all RFCH; V11 18-49-33-65 -> V13 18-49-33-65
+5	2F41	1	8524	F35 ok	lines differing 0, all RFCH; V11 18-49-33-65 -> V13 18-49-33-65
+5	2F42	0	8506	F35 ok	lines differing 375, all RFCH; V11 21-52-36-68 -> V13 21-68-52-36
+5	2F42	1	8524	F35 ok	lines differing 372, all RFCH; V11 21-52-36-68 -> V13 21-68-52-36
+5	2F43	0	8506	F35 ok	lines differing 250, all RFCH; V11 24-55-39-71 -> V13 24-39-55-71
+5	2F43	1	8524	F35 ok	lines differing 248, all RFCH; V11 24-55-39-71 -> V13 24-39-55-71
+5	2F44	0	8506	F35 ok	lines differing 250, all RFCH; V11 12-42-27-57 -> V13 12-57-27-42
+5	2F44	1	8524	F35 ok	lines differing 248, all RFCH; V11 12-42-27-57 -> V13 12-57-27-42
+5	2F45	0	8506	F35 ok	lines differing 0, all RFCH; V11 15-45-30-61 -> V13 15-45-30-61
+5	2F45	1	8524	F35 ok	lines differing 0, all RFCH; V11 15-45-30-61 -> V13 15-45-30-61
+5	2F46	0	8506	F35 ok	lines differing 375, all RFCH; V11 18-49-33-65 -> V13 18-65-49-33
+5	2F46	1	8524	F35 ok	lines differing 372, all RFCH; V11 18-49-33-65 -> V13 18-65-49-33
+5	2F47	0	8506	F35 ok	lines differing 250, all RFCH; V11 21-52-36-68 -> V13 21-36-52-68
+5	2F47	1	8524	F35 ok	lines differing 248, all RFCH; V11 21-52-36-68 -> V13 21-36-52-68
+5	2F48	0	8506	F35 ok	lines differing 250, all RFCH; V11 24-55-39-71 -> V13 24-71-39-55
+5	2F48	1	8524	F35 ok	lines differing 248, all RFCH; V11 24-55-39-71 -> V13 24-71-39-55
+5	2F49	0	8506	F35 ok	lines differing 0, all RFCH; V11 12-42-27-57 -> V13 12-42-27-57
+5	2F49	1	8524	F35 ok	lines differing 0, all RFCH; V11 12-42-27-57 -> V13 12-42-27-57
+5	2F4A	0	8506	F35 ok	lines differing 375, all RFCH; V11 15-45-30-61 -> V13 15-61-45-30
+5	2F4A	1	8524	F35 ok	lines differing 372, all RFCH; V11 15-45-30-61 -> V13 15-61-45-30
+5	2F4B	0	8506	F35 ok	lines differing 250, all RFCH; V11 18-49-33-65 -> V13 18-33-49-65
+5	2F4B	1	8524	F35 ok	lines differing 248, all RFCH; V11 18-49-33-65 -> V13 18-33-49-65
+5	2F4C	0	8506	F35 ok	lines differing 250, all RFCH; V11 21-52-36-68 -> V13 21-68-36-52
+5	2F4C	1	8524	F35 ok	lines differing 248, all RFCH; V11 21-52-36-68 -> V13 21-68-36-52
+5	2F4D	0	8506	F35 ok	lines differing 0, all RFCH; V11 24-55-39-71 -> V13 24-55-39-71
+5	2F4D	1	8524	F35 ok	lines differing 0, all RFCH; V11 24-55-39-71 -> V13 24-55-39-71
+5	2F4E	0	8506	F35 ok	lines differing 375, all RFCH; V11 12-42-27-57 -> V13 12-57-42-27
+5	2F4E	1	8524	F35 ok	lines differing 372, all RFCH; V11 12-42-27-57 -> V13 12-57-42-27
+5	2F4F	0	8506	F35 ok	lines differing 250, all RFCH; V11 15-45-30-61 -> V13 15-30-45-61
+5	2F4F	1	8524	F35 ok	lines differing 248, all RFCH; V11 15-45-30-61 -> V13 15-30-45-61
+5	2F50	0	8506	F35 ok	lines differing 250, all RFCH; V11 18-49-33-65 -> V13 18-65-33-49
+5	2F50	1	8524	F35 ok	lines differing 248, all RFCH; V11 18-49-33-65 -> V13 18-65-33-49
