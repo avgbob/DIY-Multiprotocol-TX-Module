@@ -1,0 +1,13 @@
+V13 source: 6a9cb5a7d3ac3492a857e80bd26a43d5c197c3c3 (clean)
+compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; sanitizers: address, undefined
+exhaustive: identities=16777216 mismatches=0 overflowing_sums=13948160 rows=3407872/3342336/3342336/3342336/3342336 selectors=4194304/4194304/4194304/4194304
+generator: identities=65536 mismatches=0 (bind payload bytes 5-7 = flight address bytes 1-3, CRC, 8 flight hops)
+reinit: cases=14 failures=0
+Result: ALL PASS
+F22   runs=60 ok=60
+F22S  runs=60 ok=60
+J20   runs=60 ok=60
+CX10  runs=60 ok=60
+T28   runs=60 ok=60
+F35   runs=60 ok=60
+comparison failures: 0

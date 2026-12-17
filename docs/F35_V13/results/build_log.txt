@@ -1,0 +1,15 @@
+V11 AETR reproduces the released binary (c47958a66827f7354a88a8c58f958809302f42d0460d2cdb738d9bc67eafa14d)
+V11 RETA reproduces the released binary (9e90c44d5dc3db10a737f60f23be8c42d18285903061e5b9cd22b2dde6d64525)
+V11 TAER reproduces the released binary (0b8dcb674ad47bd9eb985b4acdc21459e49888ccefe8671cf8ba5d2c7f7460f0)
+3276faf48a9f87918a648f5951cc55c4db91ed282872b92d1c497f0f5565ab34  F35_V13_AETR.bin
+eec32c93547929e6becf52911e45e93853ba5352826acbbbdc5e7e39596761cc  F35_V13_RETA.bin
+c7e5c3fb1ca13729bfc681f17187e5a30b2b3dcceb80aa06764b36aaa9cd0325  F35_V13_TAER.bin
+== AETR: functions differing between V11 and V13 (normalised disassembly)
+~ SGF22_init() (324 -> 376 B)
+~ __stm32_vector_table (236 -> 236 B)
+== RETA: functions differing between V11 and V13 (normalised disassembly)
+~ SGF22_init() (324 -> 376 B)
+~ __stm32_vector_table (236 -> 236 B)
+== TAER: functions differing between V11 and V13 (normalised disassembly)
+~ SGF22_init() (324 -> 376 B)
+~ __stm32_vector_table (236 -> 236 B)
