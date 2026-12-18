@@ -404,6 +404,10 @@
 	#undef	WPL_NRF24L01_INO
 #endif
 
+#ifdef MULTI_5IN1_INTERNAL
+	#undef	KF8XX_NRF24L01_INO		// Experimental, does not fit in the 5-in-1 air builds
+#endif
+
 #if defined(MULTI_AIR) || defined(MCU_STM32F103C8)
 	// Save flash space...
 	#undef	ARES_CC2500_INO

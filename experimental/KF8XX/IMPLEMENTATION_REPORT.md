@@ -88,7 +88,7 @@ See `BUILD_VALIDATION.md` for numbers and `results/` for the logs.
 | Initialisation, reset, failsafe | T16 | Restart returns to the link phase. No failsafe frame exists |
 | Radio configuration | T08 | 250 kbit/s, 5-byte address, no CRC, 30 bytes |
 | EEPROM | T14 | 64 slots, inside 1783..1974 |
-| Regression against other protocols | Build comparison | Disabled build identical to upstream. Enabled build changes one table |
+| Regression against other protocols | Build comparison, upstream CI | Disabled build identical to upstream. Enabled build changes one table. KF8XX does not fit the T18 / T-Lite 5-in-1 air builds and is excluded there, which keeps them identical to upstream |
 | Flash and RAM | Build | +1,420 bytes, +8 bytes. 68 bytes left |
 | Compiler output, scheduler load | Symbol table, disassembly | Estimate only, not measured on a target |
 | AETR, RETA, TAER binaries | `binaries/` | Built, marked UNTESTED |

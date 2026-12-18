@@ -47,7 +47,17 @@ experimental/KF8XX/tests/run_tests.sh <out dir>
 | Shared files touched | `Multiprotocol.h` (enum value 125, EEPROM offset 1783, comment), `Multi_Protos.ino` (name, table entry), `_Config.h` (enable line, comment), `Validate.h` (two exclusion lists), `Multi.txt`, `Protocols_Details.md`. No existing line of code is changed. |
 | Not touched | SGF22, F35, XN297 emulation, XN297Dump, the nRF24L01 driver, releases, upstream master, PR #1231, PR #1235. |
 
+| T18 5-in-1 air build (`multi5in1t18int`) | First push: failed, 880 bytes too large with KF8XX. Fixed by excluding KF8XX from `MULTI_5IN1_INTERNAL` builds in `Validate.h`. That build is now byte-identical to upstream (`311199f4…`, 120,264 bytes). The IRX4 Plus hashes did not change. |
+
 Running other protocols on hardware is not part of this validation.
+
+## Continuous integration on the fork
+
+| Workflow | Commit | Result |
+|---|---|---|
+| `KF8XX experimental checks` (host tests, pinned build on a GitHub runner with the stock `ctags`, hash comparison) | `e823b7a` | Success: the three committed hashes were reproduced on the runner |
+| Upstream `MULTI Test, Build, Deploy, Release` | `e823b7a` | 20 jobs passed, 2 failed: the T18 and T-Lite 5-in-1 release builds, for the size reason above |
+| Both workflows | the commit that adds the 5-in-1 exclusion | See the final report of the session; not recorded here because this file is part of that commit |
 
 ## Flash by symbol (AETR)
 

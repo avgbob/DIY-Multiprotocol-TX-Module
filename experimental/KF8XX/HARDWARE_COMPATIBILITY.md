@@ -20,9 +20,9 @@ Decision: nRF24L01 only. The radio access is isolated in `KF8XX_RF_init`, `KF8XX
 | Hardware | Status |
 |---|---|
 | iRangeX IRX4 Plus and other STM32F103CB 4-in-1 modules | **Compiled, never flashed.** Three binaries in `binaries/`. Air protocol set, serial input. 68 to 52 bytes of flash left. |
-| STM32F103C8 (64 KB) modules | Not built. |
-| Jumper T18 / T-Lite internal 5-in-1 | Not built. |
-| ATmega328P modules | Not built. The coding loop is plain 8/16-bit C and should compile; flash space is the obstacle. |
+| STM32F103C8 (64 KB) modules | Compiles in the upstream CI test job (default configuration and each protocol alone). No binary kept, never flashed. |
+| Jumper T18 / T-Lite internal 5-in-1 | **Excluded.** Their air build has 544 bytes of flash left upstream and KF8XX needs 1,420. `Validate.h` removes KF8XX when `MULTI_5IN1_INTERNAL` is set, which leaves those builds identical to upstream. |
+| ATmega328P modules | Not built with KF8XX: the upstream CI enables four protocols only on this board. The coding loop is plain 8/16-bit C; flash space is the obstacle. |
 | OrangeRX (CYRF6936 only) | Not possible, no nRF24L01. |
 | Modules whose nRF24L01 is the old non-plus version | Not possible, no 250 kbit/s. |
 | nRF24L01+ clones (Si24R1 and similar) | Unknown. Behaviour with CRC off and at 250 kbit/s varies between clones. |
