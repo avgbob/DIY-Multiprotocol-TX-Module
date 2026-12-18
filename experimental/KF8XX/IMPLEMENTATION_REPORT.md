@@ -109,6 +109,7 @@ Limits of the simulation: SPI transfer time is not modelled, so the real spacing
 | `HARDWARE_COMPATIBILITY.md` | nRF24L01 against CC2500, modules |
 | `SHA256SUMS.txt` | Every file of this directory and the firmware files |
 | `tests/`, `build/`, `vectors/`, `results/`, `binaries/` | Harness, scripts, vectors, logs, UNTESTED binaries |
+| `diagnostics/` | Reduced AETR build, padded control builds and the plan for the protocol-enumeration problem seen with near-full images. Cause not established |
 
 ## Privacy audit
 

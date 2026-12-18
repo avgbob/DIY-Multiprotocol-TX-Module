@@ -36,6 +36,7 @@ experimental/KF8XX/tests/run_tests.sh <out dir>
 
 - **Reproducibility.** The enabled builds were made twice in different directories. The hashes are identical.
 - **Cost of KF8XX.** 1,420 bytes of flash (1,436 with TAER), 8 bytes of RAM.
+- **Near-full image.** A build of this size class (F35 Review 2, 120,660 bytes) lost protocol enumeration on the owner's IRX4 Plus on 10 December. The cause is not established. A reduced AETR build with 7,500 bytes free and two padded control builds are in `diagnostics/`, see `diagnostics/FLASH_FOOTPRINT_DIAGNOSTICS.md`.
 - **Headroom.** 68 bytes of flash left (52 with TAER). Upstream alone is at 98.8%. Any upstream growth of more than that will stop this configuration from linking; the first draft of this protocol was 156 bytes too large and was reduced.
 
 ## Regression against the other protocols
@@ -57,7 +58,7 @@ Running other protocols on hardware is not part of this validation.
 |---|---|---|
 | `KF8XX experimental checks` (host tests, pinned build on a GitHub runner with the stock `ctags`, hash comparison) | `e823b7a` | Success: the three committed hashes were reproduced on the runner |
 | Upstream `MULTI Test, Build, Deploy, Release` | `e823b7a` | 20 jobs passed, 2 failed: the T18 and T-Lite 5-in-1 release builds, for the size reason above |
-| Both workflows | the commit that adds the 5-in-1 exclusion | See the final report of the session; not recorded here because this file is part of that commit |
+| Both workflows | `ab875ef` (adds the 5-in-1 exclusion) | Both succeeded |
 
 ## Flash by symbol (AETR)
 
