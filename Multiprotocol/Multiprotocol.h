@@ -138,6 +138,7 @@ enum PROTOCOLS
 	PROTO_ARES		= 108,	// =>CC2500
 	PROTO_MOFLY		= 109,	// =>CC2500 & NRF24L01
 	PROTO_FRSKYA	= 112,	// =>CC2500
+	PROTO_KF8XX		= 125,	// =>NRF24L01, experimental, provisional number
 	
 	PROTO_NANORF	= 126,	// =>NRF24L01
 	PROTO_TEST		= 127,	// =>CC2500
@@ -910,7 +911,8 @@ enum {
 #define XK2_EEPROM_OFFSET		1271	// RX ID checksum, 1 byte per model, end is 1271+64=1335
 #define JIABAILE_EEPROM_OFFSET	1335	// RX ID, 3 bytes per model, end is 1335+64*3=1527
 #define TFHSS_EEPROM_OFFSET		1527	// RX ID, 4 bytes per model, end is 1527+64*4=1783
-//#define CONFIG_EEPROM_OFFSET 	1783	// Current configuration of the multimodule
+#define KF8XX_EEPROM_OFFSET		1783	// RX ID, 3 bytes per model, end is 1783+64*3=1975
+//#define CONFIG_EEPROM_OFFSET 	1975	// Current configuration of the multimodule
 
 /* STM32 Flash Size */
 #ifndef DISABLE_FLASH_SIZE_CHECK
@@ -988,6 +990,7 @@ Serial: 100000 Baud 8e2      _ xxxx xxxx p --
 				GD00X		47
 				V761		48
 				KF606		49
+				KF8XX		125
 				REDPINE		50
 				POTENSIC	51
 				ZSX			52

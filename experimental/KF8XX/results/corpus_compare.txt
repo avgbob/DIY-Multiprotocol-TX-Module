@@ -1,0 +1,33 @@
+distinct frames: handoff 448, re-decode 448, same set True
+zero-error captured block identical for 448 of 448
+valid frames: handoff 60913 (capped at 3000 raw lines per segment), re-decode 67027 (no cap)
+transmitter frames 51916, zero corrected bits 51414 (99.03%)
+receiver frames 15111, zero corrected bits 14527 (96.14%)
+second copy: bind 22E456 at 298 bits (1192 us): 1
+second copy: bind 22E456 at 307 bits (1228 us): 1
+second copy: bind 22E456 at 329 bits (1316 us): 1
+second copy: bind 43446B at 301 bits (1204 us): 1
+second copy: bind 43446B at 305 bits (1220 us): 1
+second copy: bind 43446B at 306 bits (1224 us): 1
+second copy: bind 43446B at 315 bits (1260 us): 1
+second copy: bind 43446B at 316 bits (1264 us): 1
+second copy: bind 43446B at 317 bits (1268 us): 1
+second copy: bind 43446B at 321 bits (1284 us): 2
+second copy: bind 43446B at 326 bits (1304 us): 1
+second copy: bind 43446B at 331 bits (1324 us): 1
+second copy: operational 17B179 at 329 bits (1316 us): 27
+second copy: operational 85C53D at 329 bits (1316 us): 10507
+second copy: receiver 63E1E7 at 297 bits (1188 us): 1
+second copy: receiver 63E1E7 at 308 bits (1232 us): 1
+second copy: receiver 63E1E7 at 319 bits (1276 us): 1
+second copy: receiver 63E1E7 at 322 bits (1288 us): 1
+second copy: receiver 63E1E7 at 326 bits (1304 us): 1
+second copy: receiver 63E1E7 at 328 bits (1312 us): 2
+second copy: receiver 63E1E7 at 332 bits (1328 us): 1
+spacing: bind 43446B median per segment 5340..5343 us over 3 segments
+spacing: operational 85C53D median per segment 4999..5011 us over 10 segments
+spacing: receiver 63E1E7 median per segment 6386..6390 us over 7 segments
+spacing: receiver 7825AB median per segment 6383..6388 us over 4 segments
+spacing: receiver FDB451 median per segment 6411..6411 us over 1 segments
+S lines=105554 valid=67027 distinct=448
+S captures long enough to hold a second copy / second copy found: operational 10704/10534 bind 8041/13 receiver 15033/8

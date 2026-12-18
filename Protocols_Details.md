@@ -119,6 +119,7 @@ CFlie|AIR|38|CFlie||||||||NRF24L01|
 [JOYSWAY](Protocols_Details.md#JOYSWAY---84)||84|||||||||NRF24L01|XN297
 [KAMTOM](Protocols_Details.md#KAMTOM---104)||104|||||||||NRF24L01|XN297
 [KF606](Protocols_Details.md#KF606---49)||49|KF606|MIG320|ZCZ50||||||NRF24L01|XN297
+[KF8XX](Protocols_Details.md#KF8XX---125)||125|||||||||NRF24L01|
 [KN](Protocols_Details.md#KN---9)||9|WLTOYS|FEILUN|||||||NRF24L01|
 [Kyosho](Protocols_Details.md#Kyosho---73)||73|FHSS|Hype|||||||A7105|
 [Kyosho2](Protocols_Details.md#Kyosho2---93)||93|KT-17||||||||NRF24L01|
@@ -2202,6 +2203,21 @@ Failsafe supported
 CH1|CH2|CH3|CH4|CH5
 ---|---|---|---|---
 | | |T|R|AUX
+
+## KF8XX - *125*
+**Experimental and untested on hardware.** KF8XX is a provisional name and 125 a provisional number. The protocol has been written from receive-only captures of 2 motors (differential thrust) toy aircraft sold as KF800/KF801/KF804. Which models it works with, if any, is not established.
+
+Details, evidence and open questions: [experimental/KF8XX](experimental/KF8XX/IMPLEMENTATION_REPORT.md)
+
+CH1|CH2|CH3
+---|---|---
+A||T
+
+ - A: steering. T: throttle, kept at 0 after the link is established until the throttle stick has been low once.
+ - Bind: the module stores the ID of the aircraft which answers. Use a different RX number for each aircraft and bind with only one aircraft powered.
+ - The aircraft has to be linked after each of its power up: select the model (or restart the module) then power the aircraft close to the module.
+ - Option: operational channel schedule, 0 by default. 1 to 4 are untested experiments, see the report.
+ - No trim, rate or auxiliary function: the bytes which could carry them are not understood and are sent at their usual values.
 
 ## KN - *9*
 CH1|CH2|CH3|CH4|CH5|CH6|CH7|CH8|CH9|CH10|CH11|CH12|CH13

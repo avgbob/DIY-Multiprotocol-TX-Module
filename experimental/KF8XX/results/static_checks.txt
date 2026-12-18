@@ -1,0 +1,2 @@
+8 captured identities checked, none in the firmware source
+evidence tags in the source: measured 18, derived 4, inferred 7, unresolved 14

@@ -1,0 +1,57 @@
+id,statement,class,source,independent_check,firmware_use,configurable
+PHY-1,250 kbit/s 2-level FSK/GFSK,MEASURED,e442fa7 handoff 2.1,Frames decode at 4 us per bit in the re-decode,NRF24L01 250 kbps,no
+PHY-2,"On air: AA, E6 E7 E7 E7 E7, 30 coded bytes, MSB first, no trailer",MEASURED,e442fa7 handoff 2.1-2.3; Grok f8b09b2,T03: simulated driver output equals the 16 captured on-air frames,"Address registers, 30-byte payload, chip CRC off",no
+PHY-3,"Deviation, modulation index and filter of the stock devices",UNRESOLVED,e442fa7 handoff 2.1,None possible offline,nRF24L01 defaults,no
+PHY-4,An nRF24L01 receives stock frames (XN297Dump on the IRX4),INFERRED,"e442fa7 handoff 8, capture not in the corpus",Not checked,Choice of transport,no
+COD-1,"Rate 1/2 K=3 code (7,5), zero start, no tail",DERIVED,e442fa7 handoff 2.2; Grok f8b09b2,"448/448 frames re-encode byte exact with the firmware encoder and with a separate reference encoder (T04); 67,027 raw frames decode (re-decode)",KF8XX_encode,no
+COD-2,4x4 bit interleaver per 16-bit group,DERIVED,e442fa7 handoff 2.2,T02 all 65536 words; T04,KF8XX_interleave,no
+COD-3,"PN9 x^9+x^5+1 seed 1FF, bytes bit reversed, applied after interleaving",DERIVED,e442fa7 handoff 2.2,T01 table equals generator; T04,KF8XX_whitening,no
+CHK-1,Outer CRC-16/CCITT-FALSE over address + pt[0..12] in pt[13..14],DERIVED,e442fa7 handoff 3.1,448/448 (T04); seed 130F equals CRC of the address (T07),KF8XX_outer_crc,no
+CHK-2,"Inner CRC-16/MODBUS over pt[5..11], high byte pt[1], low byte pt[12], transmitter frames",DERIVED,e442fa7 handoff 3.2,445/445 (T04),KF8XX_inner_crc,no
+CHK-3,"Aircraft frames: pt[6] = sum of pt[1..5], pt[7..12] zero, no inner CRC",DERIVED,e442fa7 handoff 3.3,3/3 (T04),KF8XX_parse_rx_packet,no
+FRM-1,pt[0] = 20 in every frame,MEASURED,e442fa7 handoff 2.4,448/448 (T04),Constant,no
+FRM-2,Meaning of pt[0],UNRESOLVED,e442fa7 handoff 7,-,Sent as captured,no
+FRM-3,"Bind frame: transmitter ID, 4 table bytes, ED ED ED or aircraft ID",MEASURED,e442fa7 handoff 2.4,4/4 bind frames rebuilt from fields (T05),KF8XX_build_bind_packet,no
+FRM-4,"Operational frame: operational ID, throttle, 80, 80, steering, 00 20 60",MEASURED,e442fa7 handoff 2.4,399 frames rebuilt from IDs and channel values (T05),KF8XX_build_data_packet,no
+FRM-5,pt[6] = pt[7] = 80 in every operational frame,MEASURED,e442fa7 handoff 2.4,441/441 distinct frames,Constant,no
+FRM-6,"Meaning of pt[6], pt[7]",UNRESOLVED,e442fa7 handoff 2.4 (unused axes suspected),-,Sent as captured,no
+FRM-7,"Tail pt[9..11] is 00 20 60 in 99.1% of operational frames, 00 20 A0 in 299, 00 1F 60 in 98",MEASURED,e442fa7 handoff 2.4; Grok f8b09b2,"Re-decode without the per-segment cap: 43,475 / 299 / 98",Always 00 20 60,no
+FRM-8,Cause of the tail variants,UNRESOLVED,e442fa7 handoff 7; Grok f8b09b2 capture C1,-,No trim or auxiliary function implemented,no
+CTL-1,pt[5] is throttle,INFERRED,"e442fa7 handoff 2.4 (operator stick markers, no motor measurement)",-,THROTTLE channel to pt[5],no
+CTL-2,Throttle byte range 00..FF,MEASURED,"Re-decode: 142 distinct values, FF in 306 frames. The handoff text says 00..FD",Frames in vectors/observed_frames.json,"convert_channel_8b, T06",no
+CTL-3,"pt[8] is steering, low = left, 80 centre",INFERRED,e442fa7 handoff 2.4 (operator stick markers),-,AILERON channel to pt[8],no
+CTL-4,Steering byte range 0B..F8,MEASURED,Re-decode. The handoff text says about 0F..F3,Frames in vectors/observed_frames.json,"Mapped to 0B..F5, symmetric around 80, inside the captured range (T06)",source constant
+CTL-5,Motor mixing in the aircraft,UNRESOLVED,e442fa7 handoff 2.4,-,Bytes passed through,no
+ID-1,Aircraft ID fixed per aircraft,MEASURED,e442fa7 handoff 4.2,Same ID in several capture files per aircraft (re-decode),Stored per RX number,no
+ID-2,Operational ID = transmitter ID + aircraft ID byte wise mod 256,DERIVED,"e442fa7 handoff 4.1 (2 pairings, one predicted before capture); Grok f8b09b2",T07: arithmetic incl. every overflow; both measured IDs present in the captured frames,KF8XX_operational_id,no
+ID-3,The rule holds for every pairing,INFERRED,e442fa7 handoff 4.1,-,Used,no
+ID-4,The aircraft accepts any transmitter ID,UNRESOLVED,Not tested by any capture,-,ID from module ID and RX number,no
+ID-5,Stock transmitter ID across a power cycle,UNRESOLVED,e442fa7 handoff 4.2; capture E6,-,Not relevant to the module,no
+CH-1,Transmitter bind frames on channel 50 (3 transmitters),MEASURED,Grok f8b09b2 (per-channel RSSI and continuity),Bind frames found in channel 50 captures (re-decode),KF8XX_BIND_TX_CHANNEL,source constant
+CH-2,Aircraft frames on channel 51 (3 aircraft),MEASURED,Grok f8b09b2 CH51 sweep,Not re-analysed per channel,KF8XX_BIND_RX_CHANNEL,source constant
+CH-3,"Advertised table base, +3, +25, +29; base 52 (TX1, TX3) or 51 (TX2)",MEASURED,e442fa7 handoff 4.3,4 bind frames (T05),KF8XX_initialize_txid,KF8XX_BASE_CHANNEL
+CH-4,How the base channel is chosen,UNRESOLVED,e442fa7 handoff 4.3; Grok f8b09b2 (do not infer from 3 units),-,52,KF8XX_BASE_CHANNEL
+CH-5,TX1 and TX3 operate continuously on the first table entry,MEASURED,Grok f8b09b2 hop validation,Operational frames with their second copy in channel 52 captures (re-decode),Schedule option 0,option
+CH-6,Frames on 55/63/77/81 are leakage gated at 102.4 ms,INFERRED,Grok f8b09b2,Not re-analysed,No hopping by default,option
+CH-7,Use of table entries 2 to 4,UNRESOLVED,e442fa7 handoff 6; Grok f8b09b2,-,"Options 1..4, untested",option
+CH-8,TX2 operational channel (its base 51 is the aircraft bind channel),UNRESOLVED,Grok f8b09b2 capture E7,-,Base 51 not used,KF8XX_BASE_CHANNEL
+TIM-1,Operational period 5.00 ms,MEASURED,e442fa7 handoff 6; 5002.6 us on a second instrument,"Re-decode: median per segment 4999..5011 us, 10 segments",KF8XX_PACKET_PERIOD 5003,source constant
+TIM-2,Second copy of each operational frame at 329 bits (1316 us),MEASURED,"Re-decode: 10,534 of 10,704 captures long enough, all at 329 bits, TX1 and TX3. Grok f8b09b2 reports 328 bits for TX1: not reproduced (0 at 328)",tests/corpus_scan.cpp,KF8XX_DUP_SPACING 1316,"source constant, 0 disables"
+TIM-3,Bind frames are single copies,MEASURED,Grok f8b09b2,"Re-decode: second address found after 13 of 8,041 bind frames, at scattered offsets",Single copy,no
+TIM-4,Bind period 5340..5359 us,MEASURED,e442fa7 handoff 6; Grok f8b09b2,Re-decode: TX2 5340..5343 us,KF8XX_BIND_PERIOD 5340,source constant
+TIM-5,5.42..5.46 ms regime,UNRESOLVED,"e442fa7 handoff 6; Grok f8b09b2 (capture artifact likely, not established)",-,Not modelled,KF8XX_PACKET_PERIOD
+TIM-6,Aircraft frame spacing 6.38..6.41 ms,MEASURED,e442fa7 handoff 6,Re-decode: 6383..6411 us over 12 segments,Simulated aircraft only,no
+TIM-7,"Aircraft cycle 109.7 ms: 12 frames, RF silence about 37.6 ms",MEASURED,Grok f8b09b2 (corrects the handoff's 77.2 + 38.8 ms accounting),Arithmetic checked: 11 x 6.388 + 38.8 = 109.1..109.7 ms,Simulated aircraft; lower bound of KF8XX_LINK_QUIET,no
+TIM-8,The aircraft listens on channel 50 while silent,INFERRED,e442fa7 handoff 6,-,Bind frames sent continuously,no
+LNK-1,An unlinked aircraft sends its frames before any transmitter is on,MEASURED,Grok f8b09b2 fresh bind,-,Module listens on channel 51 between bind frames,no
+LNK-2,The transmitter learns the aircraft ID from the aircraft frames,INFERRED,Grok f8b09b2,-,Learnt during a bind request only,no
+LNK-3,What ends the bind phase,UNRESOLVED,Grok f8b09b2 (4.9 s and 12.3 s observed),-,Aircraft silent for KF8XX_LINK_QUIET periods,KF8XX_LINK_QUIET
+LNK-4,Stock bind frames stop 0.14 s and 0.56 s after the last aircraft frame,MEASURED,"Grok f8b09b2 fresh bind (2 sessions, aircraft heard weakly)",-,Basis of KF8XX_LINK_QUIET = 250 ms,KF8XX_LINK_QUIET
+LNK-5,Unpaired/paired alternation once the aircraft is known,UNRESOLVED,e442fa7 handoff 6; Grok f8b09b2,-,Paired only,KF8XX_BIND_ALTERNATE
+LNK-6,The aircraft must be linked after each of its power cycles,INFERRED,No capture shows an aircraft linking without bind frames,-,Every protocol start begins with bind frames,no
+LNK-7,Link loss behaviour of aircraft and transmitter,UNRESOLVED,e442fa7 handoff 7; capture C3,-,None,no
+DSN-1,Throttle held at 00 after link-up until the throttle channel has been low,DESIGN,Not part of the protocol,T16,KF8XX_THROTTLE_GATE,KF8XX_THROTTLE_GATE
+DSN-2,No operational frame before the bound aircraft has been heard,DESIGN,Not part of the protocol,"T11, T12, T16",KF8XX_callback,no
+DSN-3,Received aircraft frames accepted only when bit exact (no error correction),DESIGN,Flash size; 96% of captured aircraft frames needed no correction,"T13: all single and double bit errors and 2,000,000 random payloads rejected",KF8XX_parse_rx_packet,no
+DSN-4,Link phase at bind power,DESIGN,Upstream convention while the bind flag is set,"T08, T11",NRF24L01_SetPower,no
+DSN-5,Second copy written by a callback 1316 us after the first,DESIGN,Actual spacing on a real nRF24L01 not measured,Simulation checks the callback timing only (T15),KF8XX_DUP_SPACING,source constant

@@ -73,6 +73,7 @@ const char STR_V911S[]		="V911S";
 const char STR_GD00X[]		="GD00x";
 const char STR_V761[]		="V761";
 const char STR_KF606[]		="KF606";
+const char STR_KF8XX[]		="KF8XX";
 const char STR_REDPINE[]	="Redpine";
 const char STR_POTENSIC[]	="Potensi";
 const char STR_ZSX[]		="ZSX";
@@ -421,6 +422,9 @@ const mm_protocol_definition multi_protocols[] = {
 	#endif
 	#if defined(KF606_CCNRF_INO)
 		{PROTO_KF606,      STR_KF606,     STR_SUBTYPE_KF606,     3, OPTION_RFTUNE,  0, 0, SW_NRF,    KF606_init,      KF606_callback      },
+	#endif
+	#if defined(KF8XX_NRF24L01_INO)
+		{PROTO_KF8XX,      STR_KF8XX,     NO_SUBTYPE,            0, OPTION_OPTION,  0, 0, SW_NRF,    KF8XX_init,      KF8XX_callback      },
 	#endif
 	#if defined(KN_NRF24L01_INO)
 		{PROTO_KN,         STR_KN,        STR_SUBTYPE_KN,        2, OPTION_NONE,    0, 0, SW_NRF,    KN_init,         KN_callback         },

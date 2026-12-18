@@ -1,0 +1,52 @@
+# Experimental KF8XX branch only: host tests, pinned build, checksum comparison. Publishes nothing.
+name: KF8XX experimental checks
+
+on:
+  push:
+    branches:
+      - 'experimental/kf8xx'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kf8xx:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Host tests (simulation only)
+        run: experimental/KF8XX/tests/run_tests.sh "$RUNNER_TEMP/tests"
+
+      - name: Pinned Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "0.32.2"
+
+      - name: Pinned board package
+        run: |
+          set -euo pipefail
+          arduino-cli config init --additional-urls https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/master/package_multi_4in1_board_index.json
+          arduino-cli core update-index
+          arduino-cli core install multi4in1:STM32F1@1.3.1
+
+      - name: Build AETR TAER RETA and compare with the committed checksums
+        run: |
+          set -euo pipefail
+          experimental/KF8XX/build/build_irx4plus.sh . "$RUNNER_TEMP/out" kf8xx-UNTESTED enabled
+          cd "$RUNNER_TEMP/out"
+          for o in AETR TAER RETA; do
+            want=$(grep "binaries/kf8xx-UNTESTED-irx4plus-$o.bin" "$GITHUB_WORKSPACE/experimental/KF8XX/SHA256SUMS.txt" | cut -d' ' -f1)
+            got=$(sha256sum "kf8xx-UNTESTED-$o.bin" | cut -d' ' -f1)
+            echo "$o committed $want built $got"
+            test "$want" = "$got"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kf8xx-UNTESTED-experimental-build
+          path: |
+            ${{ runner.temp }}/out/*.bin
+            ${{ runner.temp }}/tests/*.txt
