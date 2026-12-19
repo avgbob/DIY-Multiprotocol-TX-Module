@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Builds and runs every host test of KF8XX. Simulation only: no radio, no hardware.
+# The main suite runs the corrected RF transport (KF8XX_RF_FIX=3, set in harness.h). The firmware default is still 0.
 #   run_tests.sh [output dir]
 # Optional: RC_PROTOCOL_LAB=<checkout of avgbob/RC-Protocol-Lab at e442fa7> also re-decodes the raw captures.
 set -euo pipefail
@@ -13,6 +14,8 @@ for ORDER in AETR TAER RETA; do
 	"$OUT/test_kf8xx_$ORDER" "$OUT/data.txt" "$OUT/results_$ORDER.json" > "$OUT/results_$ORDER.txt" || rc=1
 	tail -1 "$OUT/results_$ORDER.txt"
 done
+echo "== RF transport variants against the radio models"
+python3 -I "$HERE/rf_transport_matrix.py" "$ROOT" "$OUT" | tee "$OUT/rf_transport_matrix.txt" || rc=1
 echo "== bench helper self test"
 python3 -I "$HERE/kf8xx_tool.py" selftest | tee "$OUT/tool_selftest.txt" || rc=1
 echo "== static checks"

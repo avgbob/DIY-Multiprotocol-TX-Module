@@ -12,7 +12,9 @@ detected  tail byte                                  by T05,T06,T09,T16
 detected  unused byte                                by T05,T06,T09,T16
 detected  address order                              by T03,T08,T09,T10,T11,T15,T16
 detected  CRC left on                                by T08
-detected  1Mbps                                      by T08
+detected  no power down when leaving RX              by T08,T09,T10,T11,T15,T16
+detected  no wait before leaving TX                  by T08,T09,T10,T11,T15,T16
+detected  1Mbps                                      by T08,T15
 detected  bind listen channel                        by T09,T10,T11,T12,T13,T15,T16
 detected  operational before the aircraft is heard   by T11,T16
 detected  learn without bind request                 by T12,T13
@@ -20,6 +22,6 @@ detected  accept other aircraft                      by T11
 detected  additive check                             by T04,T09,T10,T11,T15,T16
 detected  throttle gate removed                      by T16
 detected  period                                     by T15
-detected  second copy on next channel                by T09,T15
+detected  second copy on next channel                by T09,T10,T15
 detected  EEPROM slot                                by T09,T10,T14
-24 of 24 mutations detected
+26 of 26 mutations detected

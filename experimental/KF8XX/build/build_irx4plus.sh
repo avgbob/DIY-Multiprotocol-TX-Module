@@ -6,7 +6,7 @@
 #
 #   build_irx4plus.sh <source tree> <output dir> <label> [variant]
 #     variant: enabled (default) | disabled (KF8XX_NRF24L01_INO commented out) | asis (no KF8XX edit, for upstream trees)
-# Builds AETR, TAER and RETA unless ORDERS is set. DISABLE_PROTOCOLS="A_INO B_INO" leaves protocols out (reduced build). The source tree is not modified: each build works on a copy.
+# Builds AETR, TAER and RETA unless ORDERS is set. DISABLE_PROTOCOLS="A_INO B_INO" leaves protocols out (reduced build). RF_FIX=1|2|3 selects an RF transport variant. The source tree is not modified: each build works on a copy.
 set -euo pipefail
 SRC=$(cd "$1" && pwd); OUT=$(mkdir -p "$2" && cd "$2" && pwd); LABEL=$3; VARIANT=${4:-enabled}
 CLI=${ARDUINO_CLI:-arduino-cli}
@@ -31,6 +31,7 @@ for ORDER in ${ORDERS:-AETR TAER RETA}; do
 		[ "$(grep -c "^#define[[:blank:]]*$P\b" "$C")" = 1 ] || { echo "$P is not enabled in _Config.h" >&2; exit 1; }
 		sed -i "s/^\(#define[[:blank:]]*$P\b\)/\/\/\1/" "$C"
 	done
+	[ -z "${RF_FIX:-}" ] || echo "#define KF8XX_RF_FIX $RF_FIX" >> "$C"	# optional: RF transport variant 1, 2 or 3 (diagnostic builds)
 	"$CLI" compile -b "$FQBN" --build-path "$T/build" "$T/Multiprotocol/Multiprotocol.ino" > "$T/compile.log" 2>&1 || { tail -30 "$T/compile.log" >&2; exit 1; }
 	cp "$T/build/Multiprotocol.ino.bin" "$OUT/$LABEL-$ORDER.bin"
 	cp "$T/build/Multiprotocol.ino.elf" "$OUT/$LABEL-$ORDER.elf"

@@ -112,10 +112,11 @@ static bool ac_listening(const Aircraft &a, uint64_t t0, uint64_t t1)
 struct Cb { uint64_t t; uint8_t phase_before; uint16_t ret; };
 static std::vector<Cb> cblog;
 static std::vector<Aircraft> fleet;
+static size_t heard_idx = 0;
 
 static void sim_reset_all()
 {
-	sim_now = 1000; cblog.clear(); fleet.clear(); sim_nrf_reset();
+	sim_now = 1000; cblog.clear(); fleet.clear(); sim_nrf_reset(); heard_idx = 0;
 	memset(sim_ee, 0xFF, sizeof(sim_ee)); sim_ee_writes = 0; sim_ee_oob = 0;
 	for(int i = 0; i < NUM_CHN; i++) Channel_data[i] = CHANNEL_MID;
 	Channel_data[THROTTLE] = CHANNEL_MIN_100;
@@ -141,14 +142,34 @@ static void sim_run(uint64_t until)
 {
 	while(sim_now < until)
 	{
-		size_t ntx = nrf.tx.size();
+		sim_busy = 0;
 		uint8_t ph = phase;
 		uint16_t d = KF8XX_callback();
 		cblog.push_back(Cb{ sim_now, ph, d });
-		for(size_t i = ntx; i < nrf.tx.size(); i++)
-		{// what the aircraft hear
-			const SimTx &t = nrf.tx[i];
-			uint64_t t0 = t.t + 130, t1 = t0 + AIR;
+		uint64_t next = sim_now + d, from = sim_time();
+		for(size_t k = 0; k < fleet.size(); k++)
+		{// what the module hears: the radio does not change between the end of this callback and the next one
+			Aircraft &a = fleet[k];
+			if(!a.on) continue;
+			for(;;)
+			{
+				uint64_t t0 = ac_frame_time(a, a.next_frame);
+				if(t0 + AIR > next) break;
+				a.next_frame++;
+				if(a.linked && t0 >= a.t_linked) continue;
+				if(t0 < from) continue;							// radio was reconfigured during the frame
+				uint8_t pl[30]; memcpy(pl, a.coded, 30);
+				if(a.corrupt) { uint32_t r = rng() % 240; pl[r / 8] ^= 1 << (r % 8); }
+				a.offered++;
+				if(sim_rx_offer(t0, 51, REF_ADDR, pl, 30)) a.received++;
+			}
+		}
+		sim_busy = 0; sim_now = next;
+		sim_advance(sim_now);
+		for(; heard_idx < nrf.tx.size(); heard_idx++)
+		{// what the aircraft hear: frames that went on air completely
+			const SimTx &t = nrf.tx[heard_idx];
+			uint64_t t0 = t.t_air, t1 = t0 + AIR;
 			for(size_t k = 0; k < fleet.size(); k++)
 			{
 				Aircraft &a = fleet[k];
@@ -159,25 +180,6 @@ static void sim_run(uint64_t until)
 				if(++a.accepted >= a.accept_needed) { a.linked = true; a.t_linked = t1; }
 			}
 		}
-		uint64_t next = sim_now + d;
-		for(size_t k = 0; k < fleet.size(); k++)
-		{// what the module hears
-			Aircraft &a = fleet[k];
-			if(!a.on) continue;
-			for(;;)
-			{
-				uint64_t t0 = ac_frame_time(a, a.next_frame);
-				if(t0 + AIR > next) break;
-				a.next_frame++;
-				if(a.linked && t0 >= a.t_linked) continue;
-				if(t0 < sim_now) continue;						// radio was reconfigured during the frame
-				uint8_t pl[30]; memcpy(pl, a.coded, 30);
-				if(a.corrupt) { uint32_t r = rng() % 240; pl[r / 8] ^= 1 << (r % 8); }
-				a.offered++;
-				if(sim_rx_offer(t0, 51, REF_ADDR, pl, 30)) a.received++;
-			}
-		}
-		sim_now = next;
 	}
 }
 static long first_tx_on_channel_not(uint8_t ch) { for(size_t i = 0; i < nrf.tx.size(); i++) if(nrf.tx[i].ch != ch) return i; return -1; }
@@ -213,6 +215,7 @@ int main(int argc, char **argv)
 		CHECK(fast_decode(v.coded, a) && memcmp(a, v.pt, 15) == 0);
 		// through the radio driver: preamble + address + payload as the NRF24L01 would send them
 		sim_reset_all(); KF8XX_RF_init(); memcpy(packet, v.coded, 30); KF8XX_send(52);
+		sim_now += 3000; sim_advance(sim_now);
 		CHECK(nrf.tx.size() == 1);
 		if(nrf.tx.size() == 1)
 		{
@@ -380,7 +383,7 @@ int main(int argc, char **argv)
 	begin("T08 radio configuration: 250kbps, 5 byte address, no CRC, no auto ack, 30 byte payload");
 	{
 		sim_reset_all(); sim_start(true); sim_run(sim_now + 200000);
-		CHECK(nrf.bad_cmd == 0); CHECK(nrf.tx_while_not_ready == 0); CHECK(nrf.tx.size() > 30);
+		CHECK(nrf.bad_cmd == 0); CHECK(nrf.dropped_fifo_full == 0 && nrf.aborted == 0 && nrf.flushed_unsent == 0); CHECK(nrf.tx.size() > 30);
 		CHECK(nrf.reg[0x11] == 30); CHECK(nrf.reg[0x02] == 0x01); CHECK(nrf.reg[0x1C] == 0x00);
 		for(size_t i = 0; i < nrf.tx.size(); i++)
 		{
@@ -566,6 +569,9 @@ int main(int argc, char **argv)
 				uint8_t want = opt == 4 ? table[slots % 4] : (opt >= 1 && opt <= 3) ? table[opt] : 52;
 				CHECK(x.ch == want && y.ch == want);
 				CHECK(y.t - x.t == KF8XX_DUP_SPACING);
+				// On air, as far as the model goes (SPI time is not modelled). The first pair follows the power up of the
+				// transmitter: its first copy starts late, the second is still waiting when it ends and follows 130us after it.
+				if(slots) CHECK(y.t_air - x.t_air == KF8XX_DUP_SPACING); else CHECK(y.t_air - x.t_air >= 1152 + 130 && y.t_air - x.t_air <= KF8XX_DUP_SPACING);
 				CHECK(memcmp(x.pl, y.pl, 30) == 0);			// second copy is the same frame
 				CHECK(x.t - tfirst == (uint64_t)slots * KF8XX_PACKET_PERIOD);	// no drift
 				slots++;

@@ -1,0 +1,16 @@
+model: CE tied high
+  variant 0 original    frames in 5 s alone    0..1    paired    0..0    aircraft ID learnt yes  -> silent after the first frame
+  variant 1 power down  frames in 5 s alone  936..937  paired  934..936  aircraft ID learnt yes  -> transmits every period
+  variant 2 flush       frames in 5 s alone    0..1    paired    0..0    aircraft ID learnt yes  -> silent after the first frame
+  variant 3 both        frames in 5 s alone  936..937  paired  934..936  aircraft ID learnt yes  -> transmits every period
+model: CE tied high, chip leaves RX on a CONFIG write
+  variant 0 original    frames in 5 s alone  936..937  paired  935..936  aircraft ID learnt yes  -> transmits every period
+  variant 1 power down  frames in 5 s alone  936..937  paired  934..936  aircraft ID learnt yes  -> transmits every period
+  variant 2 flush       frames in 5 s alone  936..937  paired  936..936  aircraft ID learnt yes  -> transmits every period
+  variant 3 both        frames in 5 s alone  936..937  paired  934..936  aircraft ID learnt yes  -> transmits every period
+model: CE driven by the firmware (first model)
+  variant 0 original    frames in 5 s alone  937..937  paired  936..936  aircraft ID learnt yes  -> transmits every period
+  variant 1 power down  frames in 5 s alone  937..937  paired  936..936  aircraft ID learnt yes  -> transmits every period
+  variant 2 flush       frames in 5 s alone  937..937  paired  936..936  aircraft ID learnt yes  -> transmits every period
+  variant 3 both        frames in 5 s alone  937..937  paired  936..936  aircraft ID learnt yes  -> transmits every period
+start-up times after power down swept: 0, 150, 700, 1500 us

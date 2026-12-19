@@ -13,17 +13,17 @@ ok   T07 identity arithmetic: byte wise sum, every overflow case, no carry betwe
        3 x 65536 byte pairs; 2 measured pairings; 2 predictions still unverified on air
 ok   T08 radio configuration: 250kbps, 5 byte address, no CRC, no auto ack, 30 byte payload  (196 checks)
 ok   T09 bind: learn an aircraft, store it, paired frames, go operational  (3301 checks)
-       59 unpaired, 159 paired, 734 operational frames; aircraft frames offered 39 received 37; module went operational 212 ms after the aircraft stopped
+       59 unpaired, 159 paired, 734 operational frames; aircraft frames offered 38 received 37; module went operational 212 ms after the aircraft stopped
 ok   T10 bind robustness: 300 random aircraft phases, IDs and acceptance delays  (301 checks)
-       300/300 linked, 0 went operational while the aircraft was still sending bind frames; aircraft power up to first operational frame: mean 2558 ms, max 5149 ms (includes the simulated acceptance delay)
+       300/300 linked, 0 went operational while the aircraft was still sending bind frames; aircraft power up to first operational frame: mean 2561 ms, max 5149 ms (includes the simulated acceptance delay)
 ok   T11 link with a stored aircraft ID, without a bind request  (52 checks)
 ok   T12 no stored ID and no bind request: unpaired frames only, nothing learnt, never operational  (40 checks)
 ok   T13 bind rejects corrupted frames, noise and alternating aircraft  (9 checks)
        28920 single and double bit errors rejected, 2000000 random payloads rejected
 ok   T14 EEPROM slots: one per RX number, inside the reserved area, no overlap with the previous area  (450 checks)
-ok   T15 scheduler and timing: periods, duplicate spacing, no drift, option selects the schedule  (305400 checks)
+ok   T15 scheduler and timing: periods, duplicate spacing, no drift, option selects the schedule  (355968 checks)
        options -3..8, 4000 periods each: period 5003 us, copies 1316 us apart, bind period 5340 us
 ok   T16 initialisation, restart and safe defaults  (1424 checks)
        the protocol has no failsafe frame (none observed): none is sent, failsafe support is off in the protocol table
 
-16 tests, 5415636 checks, 0 failed
+16 tests, 5466204 checks, 0 failed

@@ -40,6 +40,17 @@
 //#define KF8XX_BIND_ALTERNATE			// [U] alternate unpaired and paired bind frames once the aircraft ID is known (seen on one capture)
 #define KF8XX_THROTTLE_GATE				// not part of the protocol: throttle stays at 0 until the throttle channel has been seen low once
 
+// RF transport corrections under test, see experimental/KF8XX/diagnostics/RF_TRANSPORT_FIX.md
+// CE of the NRF24L01 is tied high on the STM32 modules: NRF_CE_on/off do nothing there.
+// bit 0: power down before going from RX to TX, and wait for the frame to be sent before going from TX to RX
+// bit 1: flush the TX FIFO before each new frame
+// 0 is the transport of the first experimental binaries, kept as the default until one variant is verified on a module.
+#ifndef KF8XX_RF_FIX
+	#define KF8XX_RF_FIX		0
+#endif
+#define KF8XX_FIX_POWERDOWN		1
+#define KF8XX_FIX_FLUSH			2
+
 // Operational channel schedule selected by the protocol option. [U] the captures do not show the link hopping.
 enum {
 	KF8XX_SCHED_BASE=0,					// [M] stay on the first channel of the advertised table
@@ -271,12 +282,39 @@ static bool __attribute__((unused)) KF8XX_parse_rx_packet(const uint8_t *coded, 
 //
 // Radio: NRF24L01 at 250kbps, 5 bytes address, no CRC, no auto ack, 30 bytes payload. On air: AA E6 E7 E7 E7 E7 + 30 bytes.
 //
+#if KF8XX_RF_FIX & KF8XX_FIX_POWERDOWN
+	static uint8_t kf8xx_rf_mode;		// direction the radio was last set to
+
+	// Let the frame finish before the channel and the direction change, as BAYANG does.
+	// 1.5ms covers the longest start up after power down given by the datasheet.
+	static void __attribute__((unused)) KF8XX_wait_sent()
+	{
+		uint16_t start=(uint16_t)micros();
+		while((uint16_t)((uint16_t)micros()-start) < 1500)
+			if(NRF24L01_ReadReg(NRF24L01_07_STATUS) & _BV(NRF24L01_07_TX_DS))
+				break;
+	}
+#endif
+
 static void __attribute__((unused)) KF8XX_SetTxRxMode(enum TXRX_State mode)
 {
+	#if KF8XX_RF_FIX & KF8XX_FIX_POWERDOWN
+		if(mode!=kf8xx_rf_mode)
+		{
+			if(mode==TX_EN)
+				NRF24L01_WriteReg(NRF24L01_00_CONFIG, 0);											// power down: the only way out of RX with CE high
+			kf8xx_rf_mode=mode;
+		}
+	#endif
 	NRF_CE_off;
 	NRF24L01_WriteReg(NRF24L01_07_STATUS, _BV(NRF24L01_07_RX_DR) | _BV(NRF24L01_07_TX_DS) | _BV(NRF24L01_07_MAX_RT));
 	if(mode==TX_EN)
+	{
+		#if KF8XX_RF_FIX & KF8XX_FIX_FLUSH
+			NRF24L01_FlushTx();
+		#endif
 		NRF24L01_WriteReg(NRF24L01_00_CONFIG, _BV(NRF24L01_00_PWR_UP));								// no CRC
+	}
 	else
 	{
 		NRF24L01_FlushRx();
@@ -296,6 +334,9 @@ static void __attribute__((unused)) KF8XX_send(uint8_t ch)
 static void __attribute__((unused)) KF8XX_RF_init()
 {
 	NRF24L01_Initialize();
+	#if KF8XX_RF_FIX & KF8XX_FIX_POWERDOWN
+		kf8xx_rf_mode=TXRX_OFF;												// whatever state the radio is in, the first use powers it down
+	#endif
 	NRF24L01_SetBitrate(NRF24L01_BR_250K);									// [M] 250kbps
 	// The NRF24L01 sends the address last byte first
 	NRF24L01_WriteRegisterMulti(NRF24L01_10_TX_ADDR,    (uint8_t*)"\xE7\xE7\xE7\xE7\xE6", 5);
@@ -338,6 +379,9 @@ uint16_t KF8XX_callback()
 	switch(phase)
 	{
 		case KF8XX_BIND_LISTEN:
+			#if KF8XX_RF_FIX & KF8XX_FIX_POWERDOWN
+				KF8XX_wait_sent();
+			#endif
 			NRF24L01_WriteReg(NRF24L01_05_RF_CH, KF8XX_BIND_RX_CHANNEL);
 			KF8XX_SetTxRxMode(RX_EN);
 			phase=KF8XX_BIND_TX;
