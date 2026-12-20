@@ -1,0 +1,59 @@
+name: P51 Experimental Build
+
+on:
+  push:
+    branches:
+      - experimental/p51-stock-compatibility
+    paths:
+      - .github/workflows/p51-experiment.yml
+      - tools/f35_v13_build/**
+      - tools/p51_experiment/**
+      - Multiprotocol/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      ARDUINO_DATA: ${{ runner.temp }}/arduino-data
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Checkout pinned P51 validation history
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/avgbob/RC-Protocol-Lab.git "$RUNNER_WORKSPACE/RC-Protocol-Lab"
+          git -C "$RUNNER_WORKSPACE/RC-Protocol-Lab" cat-file -e 63c8ff0a5a84cc9e3244033c80766387421e1546^{commit}
+          git -C "$RUNNER_WORKSPACE/RC-Protocol-Lab" cat-file -e dc56677c30e2347521e3fee79bf53c3c4a317fd1^{commit}
+
+      - name: Install Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "0.32.2"
+
+      - name: Install pinned Arduino packages
+        run: |
+          mkdir -p "$ARDUINO_DATA"
+          arduino-cli config init --additional-urls https://raw.githubusercontent.com/pascallanger/DIY-Multiprotocol-TX-Module-Boards/master/package_multi_4in1_board_index.json
+          arduino-cli config set directories.data "$ARDUINO_DATA"
+          arduino-cli core update-index
+          arduino-cli core install multi4in1:STM32F1@1.3.1
+          test -x "$ARDUINO_DATA/packages/multi4in1/tools/xpack-arm-none-eabi-gcc/8.3.1-1.4/bin/arm-none-eabi-g++"
+
+      - name: Build P51 experimental firmware
+        run: bash tools/p51_experiment/build.sh "$RUNNER_TEMP/p51-output"
+
+      - name: Upload experimental build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: P51-EXPERIMENTAL-UNVALIDATED-AETR
+          path: |
+            ${{ runner.temp }}/p51-output/P51_EXPERIMENTAL_UNVALIDATED_AETR.bin
+            ${{ runner.temp }}/p51-output/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
