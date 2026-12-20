@@ -1,0 +1,46 @@
+firmware source members []
+variant stock-handshake
+v13_commit 6a9cb5a7d3ac3492a857e80bd26a43d5c197c3c3
+source_sha256 06c733b44d47b2b570e577d1aa54e8cd7cb23cadf0ac01a3b30f2da70d3a0692
+diagnostic_sha256 168059f34a703236194c37ffbc49ccc649ec6fb3cf234ef1aaf2adb6652eac48
+sha256 ea2547ea0f10b2e1b592fc462b6cb9f80f353adb0a2e0f5ae51d98d7e915efd9
+STOCK_HANDSHAKE ea2547ea0f10b2e1b592fc462b6cb9f80f353adb0a2e0f5ae51d98d7e915efd9
+3150 f643 6026 movw r0, #15910
+3170 20a0 movs r0, #160
+31d2 f640 7082 movw r0, #3970
+31ee f44f 702f mov.w r0, #700
+3240 b1fe cbz r6, 0x3282
+3250 3b01 subs r3, #1
+3256 b98b cbnz r3, 0x327c
+3258 2303 movs r3, #3
+325a 220e movs r2, #14
+326a f643 6325 movw r3, #15909
+3270 d91e bls.n 0x32b0
+3294 2102 movs r1, #2
+329e 7039 strb r1, [r7, #0]
+32ae e7dc b.n 0x326a
+32b0 f5c0 5078 rsb r0, r0, #15872
+32b4 3026 adds r0, #38
+32ca 20a1 movs r0, #161
+32cc f7fe fdd2 bl 0x1e74
+32e4 3b01 subs r3, #1
+32ec f47f af30 bne.w 0x3150
+32f0 e729 b.n 0x3146
+34b8 f640 7381 movw r3, #3969
+34c2 f5c0 6078 rsb r0, r0, #3968
+34c6 3002 adds r0, #2
+34c8 e681 b.n 0x31ce
+31ca 8832 ldrh r2, [r6, #0]
+31cc 1a80 subs r0, r0, r2
+325c 7023 strb r3, [r4, #0]
+3266 f8b8 0000 ldrh.w r0, [r8]
+327c 2300 movs r3, #0
+3280 e7ef b.n 0x3262
+32aa f8b9 0000 ldrh.w r0, [r9]
+32b6 e78a b.n 0x31ce
+GENERATED 1b6247f33858792c5ce8dfe0d2b3aa6e3483d76671f2736548fdbf10869cf769
+323c 2064 movs r0, #100
+3236 220e movs r2, #14
+3262 20a1 movs r0, #161
+STOCK_ID 5c2772aacfa46c056efb48ab847a1181cbd09258b63011028e1c60291a262547
+CONFIRM_LISTEN a3923151175a0ef88b49a191825baf5213284634a98d7063fe6774315afa0b04

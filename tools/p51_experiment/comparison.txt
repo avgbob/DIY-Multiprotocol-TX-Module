@@ -1,0 +1,167 @@
+P51-R1-20261220-100101 44352 verified events
+bind radio Counter({(28, 'c7953cbba5', 'a0090b8100080014', 0): 1350, (28, 'c7953cbba5', 'a100000000080014', 0): 2})
+A0 intervals 742 15915.0
+observed control channels Counter({36: 42130, 21: 443, 68: 195, 52: 176, 20: 22})
+control NO_ACK Counter({0: 42944}) suffix Counter({'42': 36388, 'd2': 4680, '32': 1008, '3e': 203, '36': 199, '3a': 190, 'ca': 99, 'ce': 89, 'c6': 88})
+sequence values [0, 1, 4, 5, 8, 9, 12, 13, 16, 17, 20, 21, 24, 25, 28, 29, 32, 33, 36, 37, 40, 41, 44, 45, 48, 49, 52, 53, 56, 57]
+PID minus inferred index mod 4 Counter({0: 36396, 2: 6548})
+throttle endpoints, counts 1 255 38523 963
+projected first control vector seen later on same channel 1
+last visible bind TX, first visible control, separation 2295983875 2343173248 47189373
+first visible control A049 21 0 b00180808118001042 96
+order scores 1048 [(877, (21, 52, 36, 68)), (712, (21, 68, 36, 52)), (676, (21, 52, 68, 36)), (543, (21, 36, 52, 68)), (540, (21, 68, 52, 36)), (514, (21, 36, 68, 52))]
+flight fit, bind-normalized to V13, candidate 3979.3525 3978.1023 3979.8526
+ratio ppm excess vs V13 2041
+same channel slots 1 n 17751 median 3972
+same channel slots 7 n 12050 median 27881.0
+same channel slots 8 n 969 median 31851
+from first recorded A1, assuming uninterrupted PID and index zero at entry
+remaining A1 slots 3 required average flight us 3977.525
+remaining A1 slots 7 required average flight us 3972.1555
+remaining A1 slots 11 required average flight us 3966.7861
+remaining A1 slots 15 required average flight us 3961.4167
+remaining A1 slots 19 required average flight us 3996.4976
+remaining A1 slots 23 required average flight us 3991.0733
+remaining A1 slots 27 required average flight us 3985.6489
+remaining A1 slots 31 required average flight us 3980.2246
+visible + 0 ch 21 payload b00180808118001042 PID 0 candidate b00180808018001042 time delta error 0
+visible + 1 ch 21 payload b10180808118001042 PID 1 candidate b10180808018001042 time delta error 0
+visible + 8 ch 21 payload b40180808118001042 PID 0 candidate b40180808018001042 time delta error -1
+visible + 9 ch 21 payload b50180808118001042 PID 1 candidate b50180808018001042 time delta error -9
+visible + 16 ch 21 payload b80180808118001042 PID 0 candidate b80180808018001042 time delta error 9
+visible + 17 ch 21 payload b90180808118001042 PID 1 candidate b90180808018001042 time delta error 10
+V13 recorder-adjusted cycle error us -64.84
+P51 recorder-adjusted cycle error us 1.18
+P51-R2-20261220-105630 26093 verified events
+bind radio Counter({(28, 'c7953cbba5', 'a0090b8100080014', 0): 1133, (28, 'c7953cbba5', 'a100000000080014', 0): 9})
+A0 intervals 810 15919.0
+R2 from ACK-eliciting A0: slot, type, observed, expected, residual us
+0 A0 0 0 0
+0 reply empty 480
+1 A0 15922 15917 5
+2 A0 31874 31834 40
+3 A1 47752 47751 1
+4 A1 63671 63668 3
+5 A1 79595 79585 10
+6 A1 95512 95502 10
+7 A1 111431 111419 12
+8 A1 127356 127336 20
+9 reply 510000080014 143752
+10 A1 159186 159170 16
+11 A1 175113 175087 26
+12 A1 191062 191004 58
+STOCK_HANDSHAKE nominal slot errors vs R2 (us) [(0, 0), (1, -12), (2, -54), (3, -22), (4, -31), (5, -45), (6, -52), (7, -61), (8, -76), (10, -86), (11, -103), (12, -142)]
+observed control channels Counter({21: 22735, 36: 219, 52: 171, 68: 171, 20: 39, 53: 38})
+control NO_ACK Counter({0: 23296}) suffix Counter({'42': 23296})
+sequence values [0, 1, 4, 5, 8, 9, 12, 13, 16, 17, 20, 21, 24, 25, 28, 29, 32, 33, 36, 37, 40, 41, 44, 45, 48, 49, 52, 53, 56, 57]
+PID minus inferred index mod 4 Counter({3: 23214, 1: 82})
+throttle endpoints, counts 1 255 19719 966
+projected first control vector seen later on same channel 68
+last visible bind TX, first visible control, separation 1351979207 1433059821 81080614
+first visible control A050 21 3 ac0180808018001042 88
+order scores 1010 [(898, (21, 52, 36, 68)), (670, (21, 68, 36, 52)), (646, (21, 52, 68, 36)), (592, (21, 36, 52, 68)), (511, (21, 68, 52, 36)), (499, (21, 36, 68, 52))]
+flight fit, bind-normalized to V13, candidate 3981.0979 3978.8472 3980.5978
+ratio ppm excess vs V13 2229
+same channel slots 1 n 11381 median 3974
+same channel slots 7 n 11317 median 27879
+same channel slots 8 n 328 median 31853.0
+from first recorded A1, assuming uninterrupted PID and index zero at entry
+remaining A1 slots 10 required average flight us 3980.0046
+remaining A1 slots 14 required average flight us 3976.8783
+remaining A1 slots 18 required average flight us 3973.7521
+remaining A1 slots 22 required average flight us 3970.6258
+remaining A1 slots 26 required average flight us 3991.0129
+remaining A1 slots 30 required average flight us 3987.8681
+remaining A1 slots 34 required average flight us 3984.7233
+visible + 0 ch 21 payload ac0180808018001042 PID 3 candidate ac0180808018001042 time delta error 0
+visible + 1 ch 21 payload ad0180808018001042 PID 0 candidate ad0180808018001042 time delta error 3
+visible + 8 ch 21 payload b00180808118001042 PID 3 candidate b00180808018001042 time delta error 0
+visible + 16 ch 21 payload b40180808118001042 PID 3 candidate b40180808018001042 time delta error -17
+visible + 17 ch 21 payload b50180808118001042 PID 0 candidate b50180808018001042 time delta error -25
+V13 recorder-adjusted cycle error us -70.82
+P51 recorder-adjusted cycle error us -4.78
+wide-free R1 3149 first 12 [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] 10/14 True True
+wide-free R2 5405 first 12 [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] 10/14 True True
+wide-free common 3141 first 12 [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] 10/14 True True
+sensitivity-free R1 2970 first 12 [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] 10/14 True True
+sensitivity-free R2 5099 first 12 [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] 10/14 True True
+sensitivity-free common 2962 first 12 [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] 10/14 True True
+sensitivity-phase R1 986 first 12 [2, 3, 4, 5, 6, 7, 28, 29, 30, 31, 32, 33] 10/14 False False
+sensitivity-phase R2 2090 first 12 [10, 11, 12, 13, 14, 15, 34, 35, 36, 37, 38, 39] 10/14 True True
+sensitivity-phase common 392 first 12 [34, 35, 36, 37, 64, 65, 66, 67, 94, 95, 96, 97] 10/14 False False
+sensitivity-phase-pid R1 592 first 12 [3, 4, 5, 6, 31, 32, 33, 34, 59, 60, 61, 62] 10/14 False False
+sensitivity-phase-pid R2 537 first 12 [10, 14, 34, 38, 42, 66, 70, 74, 94, 98, 102, 126] 10/14 True True
+sensitivity-phase-pid common 98 first 12 [34, 66, 94, 126, 154, 186, 214, 246, 274, 306, 334, 366] 10/14 False False
+tight-phase-pid R1 460 first 12 [31, 32, 33, 34, 91, 92, 93, 94, 151, 152, 153, 154] 10/14 False False
+tight-phase-pid R2 352 first 12 [10, 38, 70, 98, 130, 158, 190, 218, 250, 278, 310, 338] 10/14 True False
+tight-phase-pid common 18 first 12 [1926, 1986, 2046, 2106, 2166, 2226, 2286, 2346, 2406, 2466, 2526, 2586] 10/14 False False
+V13 A1/last/control 1300 208130 224040
+aligned A1 0 at least 10/11/14 [False, False, False]
+receiver 10 250 us hits by rotation [0, 0, 0, 0] 1000 us aligned 0
+ch21 wait us 17119 32/80 ms True True index zero within 250 us False
+receiver 14 250 us hits by rotation [0, 0, 0, 0] 1000 us aligned 0
+ch21 wait us 16971 32/80 ms True True index zero within 250 us False
+SH A1/last/control 47730 254560 270470
+aligned A1 14 at least 10/11/14 [True, True, True]
+receiver 10 250 us hits by rotation [12, 0, 0, 0] 1000 us aligned 16
+ch21 wait us 63549 32/80 ms False True index zero within 250 us False
+receiver 14 250 us hits by rotation [14, 0, 0, 0] 1000 us aligned 32
+ch21 wait us 3851 32/80 ms True True index zero within 250 us True
+C10 A1/last/control 47751 191004 206921
+aligned A1 10 at least 10/11/14 [True, False, False]
+receiver 10 250 us hits by rotation [32, 0, 0, 0] 1000 us aligned 32
+ch21 wait us 0 32/80 ms True True index zero within 250 us True
+receiver 14 250 us hits by rotation [16, 0, 0, 0] 1000 us aligned 16
+ch21 wait us 12 32/80 ms True True index zero within 250 us False
+C14 A1/last/control 47751 254672 270589
+aligned A1 14 at least 10/11/14 [True, True, True]
+receiver 10 250 us hits by rotation [16, 0, 0, 0] 1000 us aligned 16
+ch21 wait us 63668 32/80 ms False True index zero within 250 us False
+receiver 14 250 us hits by rotation [32, 0, 0, 0] 1000 us aligned 32
+ch21 wait us 0 32/80 ms True True index zero within 250 us True
+iid 0.5 threshold 1 10/14 [0.999023, 0.999939]
+iid 0.5 threshold 7 10/14 [0.171875, 0.604736]
+iid 0.5 threshold 10 10/14 [0.000977, 0.089783]
+iid 0.5 threshold 11 10/14 [0, 0.028687]
+iid 0.5 threshold 14 10/14 [0, 6.1e-05]
+iid 0.9 threshold 1 10/14 [1.0, 1.0]
+iid 0.9 threshold 7 10/14 [0.987205, 0.999983]
+iid 0.9 threshold 10 10/14 [0.348678, 0.99077]
+iid 0.9 threshold 11 10/14 [0, 0.955867]
+iid 0.9 threshold 14 10/14 [0, 0.228768]
+drift R 1 V13+SH observed-clock us -64.8 -648.4 -6483.9 -64838.7
+raw nominal us -74.8 -748.2 -7482.0 -74819.8
+reset 1 missed boundaries at 250 us 0
+reset 10 missed boundaries at 250 us 997
+reset 100 missed boundaries at 250 us 997
+reset None missed boundaries at 250 us 997
+drift R 1 prototype observed-clock us 9.2 91.8 917.8 9178.4
+raw nominal us 13.2 131.8 1318.0 13180.2
+reset 1 missed boundaries at 250 us 0
+reset 10 missed boundaries at 250 us 0
+reset 100 missed boundaries at 250 us 973
+reset None missed boundaries at 250 us 973
+drift R 1 revised observed-clock us 1.2 11.8 117.9 1179.4
+raw nominal us 5.2 51.8 518.0 5180.2
+reset 1 missed boundaries at 250 us 0
+reset 10 missed boundaries at 250 us 0
+reset 100 missed boundaries at 250 us 0
+reset None missed boundaries at 250 us 789
+drift R 2 V13+SH observed-clock us -70.8 -708.2 -7081.7 -70817.3
+raw nominal us -88.8 -887.8 -8878.3 -88783.4
+reset 1 missed boundaries at 250 us 0
+reset 10 missed boundaries at 250 us 997
+reset 100 missed boundaries at 250 us 997
+reset None missed boundaries at 250 us 997
+drift R 2 prototype observed-clock us 3.2 32.2 321.8 3218.4
+raw nominal us -0.8 -7.8 -78.3 -783.4
+reset 1 missed boundaries at 250 us 0
+reset 10 missed boundaries at 250 us 0
+reset 100 missed boundaries at 250 us 923
+reset None missed boundaries at 250 us 923
+drift R 2 revised observed-clock us -4.8 -47.8 -478.3 -4782.6
+raw nominal us -8.8 -87.8 -878.3 -8783.4
+reset 1 missed boundaries at 250 us 0
+reset 10 missed boundaries at 250 us 0
+reset 100 missed boundaries at 250 us 948
+reset None missed boundaries at 250 us 948
