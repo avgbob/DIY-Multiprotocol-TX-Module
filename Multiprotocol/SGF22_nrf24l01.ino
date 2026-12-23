@@ -171,6 +171,18 @@ static void __attribute__((unused)) SGF22_initialize_txid()
 	  { 0, 2, 1, 3 },
 	  { 0, 3, 2, 1 } };
 	uint8_t sum = rx_tx_addr[2] + rx_tx_addr[3];
+	if(sub_protocol == SGF22_F35)
+	{//Address 55 ID0 ID1 ID2 CRC8, the plane uses the sum of the 3 ID bytes
+		rx_tx_addr[0] = 0x55;
+		rx_tx_addr[1] = rx_tx_addr[2];
+		rx_tx_addr[2] = 0x00;
+		crc8 = 0x00;
+		crc8_polynomial = 0x07;
+		for(uint8_t i = 0; i < 4; i++)
+			crc8_update(rx_tx_addr[i]);
+		rx_tx_addr[4] = crc8;
+		sum = rx_tx_addr[1] + rx_tx_addr[2] + rx_tx_addr[3];
+	}
 	for(uint8_t i = 0; i < SGF22_RF_NUM_CHANNELS; ++i)
 		hopping_frequency[i] = hop[sum % 5][order[sum & 3][i]];
 
@@ -217,7 +229,7 @@ static void __attribute__((unused)) SGF22_RF_init()
 }
 
 // F35: 8 bytes bind packets A0 on the bind address until the plane answers with an empty packet, then A1 packets.
-// 9 bytes flight packets on the address 55 ID0 00 ID1 CRC8, 2 packets per RF channel, the plane answers some of them with 1 byte.
+// 9 bytes flight packets on the address 55 ID0 ID1 ID2 CRC8, 2 packets per RF channel, the plane answers some of them with 1 byte.
 static void __attribute__((unused)) SGF22_F35_send_packet()
 {
 	uint8_t len = 8;
@@ -336,16 +348,6 @@ static uint16_t __attribute__((unused)) SGF22_F35_callback()
 
 static void __attribute__((unused)) SGF22_F35_init()
 {
-	//The 3 ID bytes sent to the plane are rx_tx_addr[2], 0 and rx_tx_addr[3]: the RF channels from SGF22_initialize_txid() are the ones of the plane
-	rx_tx_addr[0] = 0x55;
-	rx_tx_addr[1] = rx_tx_addr[2];
-	rx_tx_addr[2] = 0x00;
-	crc8 = 0x00;
-	crc8_polynomial = 0x07;
-	for(uint8_t i = 0; i < 4; i++)
-		crc8_update(rx_tx_addr[i]);
-	rx_tx_addr[4] = crc8;
-
 	if(IS_BIND_IN_PROGRESS)
 		XN297_SetRXAddr((uint8_t*)"\xC7\x95\x3C\xBB\xA5", 0);
 	else
