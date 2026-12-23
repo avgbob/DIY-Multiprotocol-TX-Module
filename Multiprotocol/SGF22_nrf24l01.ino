@@ -12,7 +12,7 @@ Multiprotocol is distributed in the hope that it will be useful,
  You should have received a copy of the GNU General Public License
  along with Multiprotocol.  If not, see <http://www.gnu.org/licenses/>.
  */
-// Compatible with SGF22, ParkTen F22S, KF700 J20
+// Compatible with SGF22, ParkTen F22S, KF700 J20, SAYZON F35
 
 #if defined(SGF22_NRF24L01_INO)
 
@@ -31,6 +31,13 @@ Multiprotocol is distributed in the hope that it will be useful,
 #define SGF22_J20_BIND_RF_CHANNEL  		28
 #define SGF22_CX10_BIND_RF_CHANNEL		48
 #define SGF22_T28_BIND_RF_CHANNEL  		28
+#define SGF22_F35_BIND_RF_CHANNEL		28
+
+#define SGF22_F35_PACKET_PERIOD			3970
+#define SGF22_F35_BIND_PERIOD			15910
+#define SGF22_F35_WRITE_TIME			520		// Packet is sent before 510us on a STM32
+#define SGF22_F35_RX_TIME				700		// The answer is received 940us after the start of the packet
+#define SGF22_F35_BIND_COUNT			14		// Number of A1 packets ending the bind, must be lower than SGF22_BIND_COUNT
 
 //packet[8]
 #define SGF22_FLAG_3D					0x00
@@ -61,6 +68,12 @@ enum {
 	SGF22_DATA2,
 	SGF22_DATA3,
 	SGF22_RX,
+};
+
+enum {
+	SGF22_F35_DATA,
+	SGF22_F35_SENT,
+	SGF22_F35_RX,
 };
 
 static void __attribute__((unused)) SGF22_send_packet()
@@ -199,12 +212,151 @@ static void __attribute__((unused)) SGF22_RF_init()
 		XN297_SetRXAddr((uint8_t*)"\xC7\x95\x3C\xBB\xA5", SGF22_PAYLOAD_SIZE);
 	#endif
 
-	const uint8_t bind_chan[] = {SGF22_BIND_RF_CHANNEL, SGF22_F22S_BIND_RF_CHANNEL, SGF22_J20_BIND_RF_CHANNEL, SGF22_CX10_BIND_RF_CHANNEL, SGF22_T28_BIND_RF_CHANNEL};
+	static const uint8_t bind_chan[] = {SGF22_BIND_RF_CHANNEL, SGF22_F22S_BIND_RF_CHANNEL, SGF22_J20_BIND_RF_CHANNEL, SGF22_CX10_BIND_RF_CHANNEL, SGF22_T28_BIND_RF_CHANNEL, SGF22_F35_BIND_RF_CHANNEL};
 	XN297_RFChannel(bind_chan[sub_protocol]);	// Set bind channel
+}
+
+// F35: 8 bytes bind packets A0 on the bind address until the plane answers with an empty packet, then A1 packets.
+// 9 bytes flight packets on the address 55 ID0 00 ID1 CRC8, 2 packets per RF channel, the plane answers some of them with 1 byte.
+static void __attribute__((unused)) SGF22_F35_send_packet()
+{
+	uint8_t len = 8;
+
+	if(IS_BIND_IN_PROGRESS)
+	{
+		memcpy(packet, bind_counter > SGF22_F35_BIND_COUNT ? "\xA0\x09\x0B\x81\x00" : "\xA1\x00\x00\x00\x00", 5);
+		memcpy(&packet[5], &rx_tx_addr[1], 3);
+	}
+	else
+	{
+		if(CH6_SW)
+			flags = 0;									// the original TX clears the sequence high bit once AUX has been used
+		//hop every 2 packets
+		if((packet_count & 1) == 0)
+			XN297_Hopping((packet_count >> 1) & 0x03);
+		//sequence: 15 times the 4 RF channels
+		packet[0] = ((packet_count >> 1) & 0x3C) | (packet_count & 1) | flags;
+		if(++packet_count == 120)
+			packet_count = 0;
+		packet[1] = convert_channel_8b(THROTTLE);
+		packet[2] = convert_channel_8b(RUDDER);
+		packet[3] = convert_channel_8b(ELEVATOR);
+		packet[4] = convert_channel_8b(AILERON);
+		packet[5] = 0x10;								// CH5 -100%, X-PILOT mode
+		if(Channel_data[CH5] > CHANNEL_MAX_COMMAND)
+			packet[5] = 0x18;							// CH5 100%
+		else if(Channel_data[CH5] > CHANNEL_MIN_COMMAND)
+			packet[5] = 0x14;							// CH5 0%
+		packet[6] = GET_FLAG(CH6_SW, 0x20);				// AUX
+		packet[7] = 0x10;								// no trim
+		packet[8] = 0x42;								// no trim
+		len++;
+	}
+
+	XN297_SetPower();
+	XN297_SetTxRxMode(TX_EN);
+	XN297_WriteEnhancedPayload(packet, len, 0);
+}
+
+static void __attribute__((unused)) SGF22_F35_flight()
+{
+	BIND_DONE;
+	XN297_SetTXAddr(rx_tx_addr, 5);
+	XN297_SetRXAddr(rx_tx_addr, 1);
+	packet_count = 0;
+	flags = 0x80;
+}
+
+static uint16_t __attribute__((unused)) SGF22_F35_callback()
+{
+	uint16_t period = IS_BIND_IN_PROGRESS ? SGF22_F35_BIND_PERIOD : SGF22_F35_PACKET_PERIOD;
+
+	switch(phase)
+	{
+		case SGF22_F35_DATA:
+			SGF22_F35_send_packet();
+			if(IS_BIND_IN_PROGRESS)
+			{
+				if(bind_counter <= SGF22_F35_BIND_COUNT)
+				{//A1 packets, also reached when the bind is ended from the radio
+					if(--bind_counter == 0)
+						SGF22_F35_flight();
+					return period;
+				}
+			}
+	#ifdef SGF22_HUB_TELEMETRY
+			else if(packet_sent > 251)					// Around 1sec with no telemetry
+				telemetry_lost = 1;
+			else
+				packet_sent++;
+	#endif
+			phase++;
+			return SGF22_F35_WRITE_TIME;
+		case SGF22_F35_SENT:
+			if(XN297_IsPacketSent())
+			{//Switch to RX, the radio must not be powered down in between or the answer is missed
+				XN297_SetTxRxMode(RX_EN);
+				phase++;
+				return SGF22_F35_RX_TIME;
+			}
+			period += SGF22_F35_RX_TIME;				// Too slow to listen, send only
+			break;
+		default: //SGF22_F35_RX
+			if(XN297_IsRX())
+			{
+				uint8_t len = IS_BIND_IN_PROGRESS ? 0 : 1;
+				if(XN297_ReadEnhancedPayload(packet_in, len) == len)
+				{
+					if(len == 0)
+					{//bind answer
+						bind_counter = SGF22_F35_BIND_COUNT;
+						period = SGF22_F35_WRITE_TIME + SGF22_F35_RX_TIME + 100;
+					}
+	#ifdef SGF22_HUB_TELEMETRY
+					else
+					{//packets: 9x battery ok, 0x battery low, x=battery level
+						v_lipo1 = (packet_in[0] & 0x01) ? 0 : 255;
+						v_lipo2 = (packet_in[0] >> 4) * 17;
+						if(telemetry_lost || packet_sent > 25)
+						{// Around 10 times per sec
+							telemetry_link = 1;
+							packet_sent = 0;
+						}
+						telemetry_lost = 0;
+					}
+	#endif
+				}
+			}
+			XN297_SetTxRxMode(TXRX_OFF);
+			break;
+	}
+	phase = SGF22_F35_DATA;
+	return period - SGF22_F35_WRITE_TIME - SGF22_F35_RX_TIME;
+}
+
+static void __attribute__((unused)) SGF22_F35_init()
+{
+	//The 3 ID bytes sent to the plane are rx_tx_addr[2], 0 and rx_tx_addr[3]: the RF channels from SGF22_initialize_txid() are the ones of the plane
+	rx_tx_addr[0] = 0x55;
+	rx_tx_addr[1] = rx_tx_addr[2];
+	rx_tx_addr[2] = 0x00;
+	crc8 = 0x00;
+	crc8_polynomial = 0x07;
+	for(uint8_t i = 0; i < 4; i++)
+		crc8_update(rx_tx_addr[i]);
+	rx_tx_addr[4] = crc8;
+
+	if(IS_BIND_IN_PROGRESS)
+		XN297_SetRXAddr((uint8_t*)"\xC7\x95\x3C\xBB\xA5", 0);
+	else
+		SGF22_F35_flight();
 }
 
 uint16_t SGF22_callback()
 {
+	if(sub_protocol == SGF22_F35)
+		return SGF22_F35_callback();
+
 	#ifdef SGF22_HUB_TELEMETRY
 		bool rx = false;
 		static uint8_t telem_count = 0;
@@ -292,7 +444,8 @@ uint16_t SGF22_callback()
 
 void SGF22_init()
 {
-	BIND_IN_PROGRESS;	// autobind protocol
+	if(sub_protocol != SGF22_F35)
+		BIND_IN_PROGRESS;	// autobind protocol
 	SGF22_initialize_txid();
 	SGF22_RF_init();
 	bind_counter=SGF22_BIND_COUNT;
@@ -302,6 +455,8 @@ void SGF22_init()
 		RX_RSSI = 100;		// Dummy value
 		telemetry_lost = 1;
 	#endif
+	if(sub_protocol == SGF22_F35)
+		SGF22_F35_init();
 }
 
 #endif
